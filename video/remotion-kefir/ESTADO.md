@@ -4,10 +4,11 @@ Video vertical 1080x1920, 30 fps, **46.1 s**, "Lee la etiqueta conmigo": la voz 
 imagen, título Anton y tarjeta del PDF. Usa las piezas del frutado aprobado (`Linea`, `Cinta`, `Sello`, `Corte`,
 `Subtitulos`, cierre con número gigante). Guion y estructura final: `../GUION-FRUTOS-BOSQUE.md`.
 
-## Archivos
-- `src/KefirFrutosBosque.tsx`: secuencia de escenas, cortes (`Corte` + splash de kéfir en 3 cortes), subtítulos.
-- `src/escenas/frutos-bosque.tsx`: las escenas. `src/componentes/FrutosBosque.tsx`: tarjeta de etiqueta, ícono de probióticos (SVG propio), barrido de luz, sacudón.
-- `src/datos/frutos-bosque.ts`: **todos los tiempos** (`T`, en segundos de la voz), zonas del PDF (`TARJETAS`), ficha (`FICHA`, `DATOS_FICHA`), efectos (`EFECTOS`) y niveles de mezcla (`MEZCLA`).
+## Archivos (rama `videos/base`: plantilla `VideoProducto`)
+- `src/VideoProducto.tsx`: la plantilla (8 escenas, cortes con `Corte` + splash de kéfir, subtítulos). La composición `KefirFrutosBosque` la usa con `propsDe('frutos-bosque')` (`src/Root.tsx`).
+- `src/escenas/producto.tsx`: las escenas, leen el producto de `ProductoCtx`. `src/componentes/PiezasProducto.tsx`: tarjeta de etiqueta, ícono de probióticos (SVG propio), barrido de luz, sacudón.
+- `src/datos/productos/frutos-bosque.ts`: **todo lo variable** de este video (tiempos `T`, textos, imágenes, colores, zonas del PDF, ficha, cierre, efectos y mezcla). Tipos en `tipos.ts`, registro en `index.ts`.
+- Video nuevo: `../PATRON-VIDEOS-TRIALFERI.md`, sección 6. El refactor a plantilla se verificó con 27 fotogramas (uno o más por escena) idénticos píxel a píxel y la mezcla con el mismo md5.
 
 ## Escenas (cortes en golpes de la música, 120 BPM)
 | Tiempo | Escena | Imagen |
@@ -32,7 +33,7 @@ imagen, título Anton y tarjeta del PDF. Usa las piezas del frutado aprobado (`L
 ## Decisiones
 - Recortes (Vision de macOS) y PDF (PDFKit) con `scripts/swift/`, sin dependencias nuevas.
 - Textos de etiqueta siempre desde el PDF (nítidos); "100% fruta" no se usó (no está en la etiqueta).
-- Ficha completa: `fb-ficha.png` a pantalla completa con push-in desde 1.0; los 4 datos a los lados, a ≥ 40 px de la botella, con su línea punteada sobre la zona medida de la etiqueta (`DATOS_FICHA.punto`). La columna derecha llega a x 1032: dentro de la zona segura de TikTok (x ≤ 920) no cabe un dato al lado de la botella.
+- Ficha completa: `fb-ficha.png` a pantalla completa con push-in desde 1.0; los 4 datos a los lados, a ≥ 40 px de la botella, con su línea punteada sobre la zona medida de la etiqueta (`ficha.datos[].punto`). La columna derecha llega a x 1032: dentro de la zona segura de TikTok (x ≤ 920) no cabe un dato al lado de la botella.
 - Subtítulos del frutado, ocultos en el gancho y en la ficha completa. Una frase que termina antes de un corte sale 0.1 s antes de él (`cortes` en `Subtitulos`), así nunca queda sobre la escena siguiente. Sin flashes blancos fuera del gancho.
 - Transcripción: la de la voz original corrida por frase (Whisper sobre la voz espaciada se atrasa al final).
 - Mezcla (`scripts/mezcla.mjs` con `niveles`): voz -14 LUFS, música -24 LUFS bajo la voz y -16 en gancho y cierre.
@@ -47,8 +48,8 @@ npm run render:frutos-bosque       # out/kefir-frutos-bosque.mp4, -sin-musica.mp
 ```
 
 ## Ajustes rápidos
-- **Mover algo en el tiempo:** editar `T` en `src/datos/frutos-bosque.ts`; los efectos y subtítulos ocultos se derivan de `T`.
-- **Cambiar una pausa de la voz:** `FRASES` en `scripts/espaciar-voz.mjs` → correr el script; luego correr la transcripción por frase (mismos cortes) y `node scripts/captions.mjs` (las correcciones con tiempos están en `captions.mjs`), ajustar `T`, la música (compases repetidos en `preparar-frutos-bosque.mjs`) y `DURACION`.
-- **Textos de la ficha:** `DATOS_FICHA` (palabra, líneas, posición y punto de la etiqueta en fracciones de la imagen).
-- **Volumen de un efecto:** `EFECTOS` (tercer valor); niveles de voz y música en `MEZCLA`.
+- **Mover algo en el tiempo:** editar `T` en `src/datos/productos/frutos-bosque.ts`; los efectos y subtítulos ocultos se derivan de `T`.
+- **Cambiar una pausa de la voz:** `FRASES` en `scripts/espaciar-voz.mjs` → correr el script (también rehace la transcripción espaciada) y `node scripts/captions.mjs` (las correcciones con tiempos están en `captions.mjs`); ajustar `T`, la música (compases repetidos en `preparar-frutos-bosque.mjs`) y `duracion`.
+- **Textos de la ficha:** `ficha.datos` (palabra, líneas, posición y punto de la etiqueta en fracciones de la imagen).
+- **Volumen de un efecto:** `EFECTOS` (tercer valor); niveles de voz y música en `mezcla`.
 - **Revisar sin renderizar:** `node scripts/tira.mjs frutos-bosque 27.5:31:0.5` → `out/tira-frutos-bosque.jpg`.

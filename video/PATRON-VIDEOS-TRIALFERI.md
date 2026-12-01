@@ -38,3 +38,18 @@
 
 ## 5. Ramas
 - `main` del repo = web. Videos en una **rama base de videos** con la plantilla; cada video nuevo en su propia rama (`feature/video-<producto>`) que sale de la base y se mergea al terminar.
+
+## 6. Cómo crear un video nuevo (plantilla `VideoProducto`, rama `videos/base`)
+La plantilla está en `remotion-kefir/src/VideoProducto.tsx` (escenas en `src/escenas/producto.tsx`). La estructura y las animaciones no se tocan: un video nuevo es **un archivo de datos** (`src/datos/productos/<producto>.ts`) + sus recursos. Ejemplo completo: `src/datos/productos/frutos-bosque.ts`. Todos los comandos, desde `video/remotion-kefir/` (Node 22).
+
+1. **Rama:** `git checkout videos/base && git checkout -b feature/video-<producto>`.
+2. **Recursos** en `video/assets/` (los mismos que la sección 3): `kefir/etiqueta/<etiqueta>.pdf` + íconos, `kefir/ia/` (gancho, botella heroica, textura, objeción, `…-ficha`, `…-cierre`), `kefir/fotos-<producto>/`, `kefir/clips/` (el `.mov` no se versiona), `sfx/voz-<producto>.mp3`, `sfx/musica-<producto>.mp3`.
+3. **Preparación:** copiar `scripts/preparar-frutos-bosque.mjs` → `scripts/preparar-<producto>.mjs` y cambiar las rutas: tramo del clip (`-ss`/`-to`), fotos reales, imágenes IA y su carpeta en `public/img/<producto>/`, PDF y recorte del frente (`ZONAS`), y la música (inicio del groove y compases repetidos). Correr `node scripts/preparar-<producto>.mjs`.
+4. **Música:** `node scripts/golpes.mjs public/audio/musica-<producto>.mp3 src/datos/golpes-<producto>.json --bpm=100:140` para ubicar los golpes; los cortes y la cuenta del gancho van en esos golpes.
+5. **Voz:**
+   - transcribir la voz original: `npx hyperframes transcribe ../assets/sfx/voz-<producto>.mp3 -e whisper -m medium -l es -d <carpeta temporal>` y copiar el `transcript.json` a `transcripts/voz-<producto>.whisper.json`;
+   - en `scripts/espaciar-voz.mjs` cambiar `VOZ` y `FRASES` (palabra de cada frase, segundo aproximado de su silencio y pausa extra) y correrlo: deja `public/audio/voz-<producto>-espaciada.mp3` y `transcripts/voz-<producto>-espaciada.whisper.json`;
+   - agregar el producto a `scripts/variantes.mjs` (`id` de la composición, `voz: 'voz-<producto>-espaciada'`, `still` con el segundo de la ficha) y sus correcciones a `scripts/captions.mjs` (palabras pegadas, el número de WhatsApp por grupos); correr `node scripts/captions.mjs` y `node scripts/silencios.mjs`.
+6. **Datos:** copiar `src/datos/productos/frutos-bosque.ts` → `src/datos/productos/<producto>.ts` y cambiar, en este orden: `T` (tiempos anclados a la transcripción y a los golpes), `duracion` (voz + ~1.5 s hasta el golpe final), `voz`, `musica`, `captions` (el JSON del paso 5), `color`, `etiqueta`, los textos e imágenes de cada escena (`gancho` … `cierre`), las tarjetas del PDF (zonas `[u0, v0, u1, v1]`), la `ficha` (posiciones y `punto` de cada dato, medidos sobre la imagen) y `efectos`/`mezcla`. Registrarlo en `src/datos/productos/index.ts`.
+7. **Composición:** en `src/Root.tsx`, copiar la línea de `KefirFrutosBosque` con el `id` nuevo y `propsDe('<producto>')`. En `package.json`, `prueba:<producto>` y `render:<producto>` (como los de frutos-bosque).
+8. **Revisión:** `npx tsc --noEmit -p .` → checkpoint con `node scripts/tira.mjs <producto> <segundos…>` → `npm run storyboard <producto>` → `npm run prueba:<producto>` (720p) → ajustes → `npm run render:<producto>` (con y sin música + still de la ficha) → `ESTADO.md` → commit.

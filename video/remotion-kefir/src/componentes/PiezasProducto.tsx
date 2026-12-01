@@ -1,9 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {cl, rampa} from '../anim';
-import {COLOR, ETIQUETA, type Tarjeta} from '../datos/frutos-bosque';
+import type {ProductoVideo, Tarjeta} from '../datos/productos/tipos';
 
-// Piezas propias de KefirFrutosBosque: viñeta, flash, sacudón, tarjeta de etiqueta, ícono de probióticos y barrido de luz.
+// Piezas de la plantilla VideoProducto: viñeta, flash, sacudón, tarjeta de etiqueta, ícono de probióticos y barrido de luz.
 
 // viñeta vino en los bordes (45 % en los clips reales): une las escenas reales con las de IA
 export const Vineta: React.FC<{fuerza?: number}> = ({fuerza = 0.45}) => (
@@ -33,7 +33,7 @@ export const sacudon = (t: number, golpes: number[], px = 6): [number, number] =
   que flota sobre el hero oscurecido. El marcador rosa recorre las líneas en orden con `p` (0 → 1); en el bloque negro de
   ingredientes es un subrayado.
 */
-export const TarjetaEtiqueta: React.FC<{tarjeta: Tarjeta; p: number; cx?: number; cy?: number; entra?: number}> = ({tarjeta, p, cx = 496, cy = 1060, entra = 1}) => {
+export const TarjetaEtiqueta: React.FC<{tarjeta: Tarjeta; etiqueta: ProductoVideo['etiqueta']; rosa: string; p: number; cx?: number; cy?: number; entra?: number}> = ({tarjeta, etiqueta: ETIQUETA, rosa, p, cx = 496, cy = 1060, entra = 1}) => {
   const {lineas, ancho, fondo, marca} = tarjeta;
   const altos = lineas.map(([u0, v0, u1, v1]) => (ancho * (v1 - v0) * ETIQUETA.alto) / ((u1 - u0) * ETIQUETA.ancho));
   const pad = 26, alto = altos.reduce((a, b) => a + b, 0) + pad * 2;
@@ -47,9 +47,9 @@ export const TarjetaEtiqueta: React.FC<{tarjeta: Tarjeta; p: number; cx?: number
           <div key={i} style={{position: 'absolute', left: pad, top, width: ancho, height: h, overflow: 'hidden'}}>
             <Img src={staticFile(ETIQUETA.src)} style={{position: 'absolute', left: -u0 * ETIQUETA.ancho * k, top: -v0 * ETIQUETA.alto * k, width: ETIQUETA.ancho * k, height: ETIQUETA.alto * k, maxWidth: 'none'}} />
             {marca === 'marcador' ? (
-              <div style={{position: 'absolute', left: 0, top: h * 0.24, height: h * 0.56, width: ancho * pl, background: COLOR.rosa, mixBlendMode: 'multiply', borderRadius: 8}} />
+              <div style={{position: 'absolute', left: 0, top: h * 0.24, height: h * 0.56, width: ancho * pl, background: rosa, mixBlendMode: 'multiply', borderRadius: 8}} />
             ) : (
-              <div style={{position: 'absolute', left: ancho * 0.02, top: h * 0.8, height: Math.max(7, h * 0.07), width: ancho * 0.96 * pl, background: COLOR.rosa, borderRadius: 8, boxShadow: `0 0 14px ${COLOR.rosa}`}} />
+              <div style={{position: 'absolute', left: ancho * 0.02, top: h * 0.8, height: Math.max(7, h * 0.07), width: ancho * 0.96 * pl, background: rosa, borderRadius: 8, boxShadow: `0 0 14px ${rosa}`}} />
             )}
           </div>
         );

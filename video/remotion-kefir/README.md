@@ -58,8 +58,8 @@ Las fotos IA de cada sabor (`public/img/*-hero.webp`, `*-bowl.webp`, 1536 px) sa
 `node scripts/preparar-assets.mjs` recorta el margen transparente de las botellas y genera el grano del fondo. `node scripts/medir.mjs` lista el contenido real de cada imagen de `public/img`.
 
 ## Kéfir Frutos del bosque (`KefirFrutosBosque`)
-Composición propia ("Lee la etiqueta conmigo", guion `../GUION-FRUTOS-BOSQUE.md`) con las piezas del frutado: `src/KefirFrutosBosque.tsx`,
-escenas en `src/escenas/frutos-bosque.tsx`, tiempos, efectos y mezcla en `src/datos/frutos-bosque.ts` (todo en segundos de la voz).
+Primer producto de la plantilla `VideoProducto` ("Lee la etiqueta conmigo", guion `../GUION-FRUTOS-BOSQUE.md`): `src/VideoProducto.tsx`,
+escenas en `src/escenas/producto.tsx` y todo lo variable en `src/datos/productos/frutos-bosque.ts` (tiempos en segundos de la voz). Video nuevo: `../PATRON-VIDEOS-TRIALFERI.md`, sección 6.
 ```bash
 npm run preparar:frutos-bosque  # una vez (con caché): proxy del servido, fotos con grade, frutas IA, etiqueta del PDF a 1200 dpi, música editada
 node scripts/espaciar-voz.mjs   # voz v2 con las pausas entre frases → public/audio/voz-frutos-bosque-v2-espaciada.mp3

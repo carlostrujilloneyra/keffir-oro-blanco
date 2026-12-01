@@ -113,7 +113,7 @@ for (const f of ['fb-botella-sola', 'fb-textura-vertido', 'fb-stevia', 'fb-cierr
 /*
   4) Etiqueta desde el PDF a 1200 dpi. Los zooms (frase "no es yogurt", ingredientes, stevia, sello) son una cámara sobre
   un solo recorte del frente a resolución nativa, así se puede pasar de una zona a otra sin cortes; las zonas están en
-  ZONAS_ETIQUETA (src/datos/frutos-bosque.ts). Coordenadas normalizadas sobre la página: [x0, y0, x1, y1].
+  `TARJETAS`/`curiosidad` (src/datos/productos/frutos-bosque.ts). Coordenadas normalizadas sobre la página: [x0, y0, x1, y1].
 */
 const pdf = path.join(A, 'kefir/etiqueta/etiqueta-frutos-bosque-vaca.pdf'), raster = path.join(TMP, 'etiqueta-1200dpi.png');
 if (!vigente(raster, pdf)) correr('swift', [path.join(SWIFT, 'rasterizar-pdf.swift'), pdf, raster, '1200']);
