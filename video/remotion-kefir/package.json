@@ -13,7 +13,10 @@
     "prueba:natural-ecocultivo": "node scripts/render.mjs natural-ecocultivo --prueba",
     "prueba:frutado-ecocultivo": "node scripts/render.mjs frutado-ecocultivo --prueba",
     "render:natural-ecocultivo": "node scripts/render.mjs natural-ecocultivo",
-    "render:frutado-ecocultivo": "node scripts/render.mjs frutado-ecocultivo"
+    "render:frutado-ecocultivo": "node scripts/render.mjs frutado-ecocultivo",
+    "preparar:frutos-bosque": "node scripts/preparar-frutos-bosque.mjs",
+    "prueba:frutos-bosque": "node scripts/render.mjs frutos-bosque --prueba",
+    "render:frutos-bosque": "node scripts/render.mjs frutos-bosque"
   },
   "dependencies": {
     "@react-three/drei": "9.122.0",

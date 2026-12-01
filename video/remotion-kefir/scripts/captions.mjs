@@ -58,6 +58,24 @@ const arreglos = {
     'pídelo.': [['pídelo...']],
     '950-172-732.': [['950', 45.15, 45.93], ['172', 46.12, 47.03], ['732', 47.15, 48.13]],
   },
+  // voz-frutos-bosque-v2-espaciada (scripts/espaciar-voz.mjs). Su transcripción es la de la voz original
+  // (transcripts/voz-frutos-bosque-v2.whisper.json) con cada frase corrida lo que la movió el espaciado: Whisper sobre la voz
+  // espaciada se atrasaba hasta 0.6 s al final. Los grupos del número salen de la envolvente de la voz.
+  'frutos-bosque': {
+    kefir: [['kéfir']],
+    'kefir.': [['kéfir.']],
+    '100%': [['100 %']],
+    yogurte: [['yogurt']],
+    'Primero,': [['Primero:']],
+    'Segundo,': [['Segundo:']],
+    'Tercero,': [['Tercero:']],
+    'fruta.': [['fruta:']],
+    'Ysí,': [['Y', 24.72, 24.85], ['sí,', 24.85, 25.14]],
+    'lotes.¿Separa': [['lotes.', 32.22, 32.65], ['Separa', 32.87, 33.25]],
+    'tuyo?¿Dudas': [['tuyo.', 33.43, 33.64], ['¿Dudas', 34.4, 34.84]],
+    '941-462-492.': [['941', 37.04, 37.85], ['462', 37.9, 38.38], ['492.', 38.56, 39.4]],
+    'Trialferi.': [['TRIALFERI.']],
+  },
 };
 
 for (const [variante, {voz}] of Object.entries(VARIANTES)) {

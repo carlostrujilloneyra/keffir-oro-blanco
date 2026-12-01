@@ -2,14 +2,17 @@
   Detecta los golpes (beats) de la música y los guarda en src/datos/golpes.json.
   Método: envolvente de ataques (subidas de energía, total + graves) → tempo por autocorrelación →
   se afina el periodo y la fase con un peine sobre toda la pista (tempo constante) → compás por energía de graves.
-  Uso: node scripts/golpes.mjs [ruta.mp3]
+  Uso: node scripts/golpes.mjs [ruta.mp3] [salida.json]   (salida por defecto: src/datos/golpes.json)
+  --bpm=110:130 limita el tempo cuando la autocorrelación cae en un múltiplo (ej. 80 en vez de 120).
 */
 import {execFileSync} from 'child_process';
 import {writeFileSync} from 'fs';
 import path from 'path';
 
 const raiz = path.resolve(import.meta.dirname, '..');
-const pista = process.argv[2] ?? path.join(raiz, 'public/audio/musica-kefir.mp3');
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const [bpmMin, bpmMax] = (process.argv.find((a) => a.startsWith('--bpm='))?.slice(6) ?? '70:180').split(':').map(Number);
+const pista = args[0] ?? path.join(raiz, 'public/audio/musica-kefir.mp3');
 const SR = 11025, HOP = 64, FPS = SR / HOP; // ~172 cuadros/s → 5.8 ms de resolución
 
 const pcm = (filtro) => {
@@ -37,9 +40,9 @@ for (let i = 0; i < n; i++) env[i] = total[i] + 1.5 * graves[i];
 const media = env.reduce((a, b) => a + b, 0) / n;
 for (let i = 0; i < n; i++) env[i] = Math.max(0, env[i] - media);
 
-// 1) tempo aproximado: autocorrelación entre 70 y 180 BPM
+// 1) tempo aproximado: autocorrelación entre bpmMin y bpmMax (70 y 180 por defecto)
 let mejor = {lag: 0, v: -1};
-for (let lag = Math.round((FPS * 60) / 180); lag <= Math.round((FPS * 60) / 70); lag++) {
+for (let lag = Math.round((FPS * 60) / bpmMax); lag <= Math.round((FPS * 60) / bpmMin); lag++) {
   let v = 0;
   for (let i = 0; i + lag < n; i++) v += env[i] * env[i + lag];
   v /= n - lag;
@@ -77,6 +80,6 @@ const primero = porTiempo.indexOf(Math.max(...porTiempo));
 // qué tan marcado es el pulso: energía de ataques sobre los golpes frente a la media
 const nitidez = fino.v / (env.reduce((a, b) => a + b, 0) / n);
 const salida = {pista: path.basename(pista), bpm: +(60 / periodoS).toFixed(2), periodo: +periodoS.toFixed(4), primerGolpe: +faseS.toFixed(3), primerTiempo: primero, golpes};
-writeFileSync(path.join(raiz, 'src/datos/golpes.json'), JSON.stringify(salida));
+writeFileSync(path.resolve(raiz, args[1] ?? 'src/datos/golpes.json'), JSON.stringify(salida));
 console.log(`${salida.bpm} BPM · periodo ${salida.periodo} s · primer golpe ${salida.primerGolpe} s · ${golpes.length} golpes · nitidez x${nitidez.toFixed(1)}`);
 console.log('graves por tiempo del compás:', porTiempo.map((v) => v.toFixed(1)).join('  '), '→ el compás empieza en el golpe', primero);
