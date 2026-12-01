@@ -1,0 +1,22 @@
+# LÉEME PRIMERO · Videos y redes TRIALFERI
+
+> Punto de entrada único. Cualquier chat (Claude en la app o Claude Code en la terminal) empieza leyendo este archivo y, según la tarea, solo los archivos que se indican abajo (para ahorrar tokens).
+> Ubicación oficial: `~/Desktop/keffir-oro-blanco/video/` (fuente de verdad; la carpeta "Contextos para CLAUDE" del Escritorio es solo respaldo).
+
+## Quién y cómo
+Carlos ("Doc" = Claude), Perú, español neutro. TRIALFERI: kéfir artesanal de su mamá (vaca tapa negra, cabra tapa dorada; frutados con stevia). Respuestas ordenadas, cuidando tokens, prompts completos listos para copiar. Sin claims de salud, precios ni envíos.
+
+## Qué leer según la tarea
+| Tarea | Leer |
+|---|---|
+| Video nuevo | `PATRON-VIDEOS-TRIALFERI.md` (plantilla) + `HOOKS-TRIALFERI.md` |
+| Prompts de ElevenLabs (voz, música, efectos, imágenes con etiqueta + logo, edición) y Claude Code | `PROMPTS-TRIALFERI.md` (sección 6 = método vigente) |
+| Video para una biotienda (mapa "cómo llegar", cierre con sus datos) | `CONTEXTO-VIDEOS-TRIALFERI.md` → "Videos para biotiendas" + `TEXTOS-REDES-TRIALFERI.md` → Biotiendas |
+| Textos para TikTok, Instagram, WhatsApp, biotiendas | `TEXTOS-REDES-TRIALFERI.md` (entregarlos siempre al terminar una pieza) |
+| Historia completa, recursos y estado | `CONTEXTO-VIDEOS-TRIALFERI.md` (sección final = último estado) |
+| Detalle técnico de Remotion | `remotion-kefir/ESTADO.md` |
+
+## Estado actual (dic 2026)
+- Terminado: video Kéfir Frutos del bosque (`remotion-kefir/out/kefir-frutos-bosque.mp4`) + banner `out/banner-promocional-frutos-bosque.png`.
+- Ramas: `feature/video-frutos-bosque` → base `videos/base` con la plantilla `VideoProducto` (cada video nuevo = rama `feature/video-<producto>` desde `videos/base`).
+- Próximo video sugerido: kéfir natural vaca vs cabra ("¿Tapa negra o tapa dorada?").

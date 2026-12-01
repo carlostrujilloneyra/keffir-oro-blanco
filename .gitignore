@@ -40,3 +40,8 @@ next-env.d.ts
 
 # skills para otros asistentes (se regeneran con npx skills experimental_install)
 .agents/
+
+# videos: clips originales pesados (más de 100 MB), temporales y salidas de Claude
+video/assets/kefir/clips/
+video/out/_tmp/
+Claude outputs/
