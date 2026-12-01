@@ -8,6 +8,7 @@ import {renderStill, selectComposition} from '@remotion/renderer';
 import {mkdirSync} from 'fs';
 import {createRequire} from 'module';
 import path from 'path';
+import {VARIANTES} from './variantes.mjs';
 
 const [variante, ...args] = process.argv.slice(2);
 const raiz = path.resolve(import.meta.dirname, '..');
@@ -20,7 +21,7 @@ const tiempos = args.flatMap((a) => {
 });
 const serveUrl = await bundle({entryPoint: path.join(raiz, 'src/index.ts'), publicDir: path.join(raiz, 'public')});
 const chromiumOptions = {gl: 'angle'};
-const composition = await selectComposition({serveUrl, id: variante === 'natural' ? 'KefirNatural' : 'KefirFrutado', chromiumOptions});
+const composition = await selectComposition({serveUrl, id: VARIANTES[variante].id, chromiumOptions});
 const archivos = [];
 for (const t of tiempos) {
   const output = path.join(raiz, `out/tira/${variante}-${t.toFixed(2)}.jpg`);

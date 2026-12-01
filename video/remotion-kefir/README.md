@@ -56,3 +56,17 @@ Las fotos IA de cada sabor (`public/img/*-hero.webp`, `*-bowl.webp`, 1536 px) sa
 
 ## Assets derivados
 `node scripts/preparar-assets.mjs` recorta el margen transparente de las botellas y genera el grano del fondo. `node scripts/medir.mjs` lista el contenido real de cada imagen de `public/img`.
+
+## Kéfir Frutos del bosque (`KefirFrutosBosque`)
+Composición propia ("Lee la etiqueta conmigo", guion `../GUION-FRUTOS-BOSQUE.md`) con las piezas del frutado: `src/KefirFrutosBosque.tsx`,
+escenas en `src/escenas/frutos-bosque.tsx`, tiempos, efectos y mezcla en `src/datos/frutos-bosque.ts` (todo en segundos de la voz).
+```bash
+npm run preparar:frutos-bosque  # una vez (con caché): proxy del servido, fotos con grade, frutas IA, etiqueta del PDF a 1200 dpi, música editada
+node scripts/espaciar-voz.mjs   # voz v2 con las pausas entre frases → public/audio/voz-frutos-bosque-v2-espaciada.mp3
+npm run storyboard frutos-bosque  # hoja con un fotograma cada 1.5 s → out/storyboard-frutos-bosque.jpg
+npm run prueba:frutos-bosque    # 720p
+npm run render:frutos-bosque    # 1080: con y sin música + still de la ficha (out/frutos-bosque-ficha.png)
+```
+- La transcripción (`transcripts/voz-frutos-bosque-v2-espaciada.whisper.json`) es la de la voz original corrida por frase: Whisper sobre la voz espaciada se atrasa al final.
+- Recortes (Vision de macOS) y PDF (PDFKit) con los scripts de `scripts/swift/`, sin dependencias nuevas. Los `.mov` originales (`../assets/kefir/clips/`) no se versionan: pesan más de 100 MB.
+- La mezcla usa `efectos` y `niveles` de los props (voz a -14 LUFS, música a -24 bajo la voz y -16 en gancho y cierre).

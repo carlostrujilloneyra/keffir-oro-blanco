@@ -30,5 +30,7 @@ unir(`out/mezcla-${variante}.wav`, `${base}.mp4`);
 if (!prueba) {
   correr('node', ['scripts/mezcla.mjs', variante, '--sin-musica']);
   unir(`out/mezcla-${variante}-sin-musica.wav`, `${base}-sin-musica.mp4`);
+  const {still} = VARIANTES[variante];
+  if (still) correr('npx', ['remotion', 'still', 'src/index.ts', id, still.salida, `--frame=${Math.round(still.segundo * 30)}`, '--gl=angle', '--image-format=png', ...(still.props ? [`--props=${JSON.stringify(still.props)}`] : [])]);
 }
 console.log(`Listo: ${base}.mp4`);

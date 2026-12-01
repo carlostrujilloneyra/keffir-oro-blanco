@@ -1,0 +1,49 @@
+/*
+  Espacia la voz de frutos del bosque: la parte en sus 9 frases por los silencios reales (ffmpeg silencedetect, como
+  silencios.mjs) y agrega una pausa entre frases. Cada corte cae en el centro del silencio, así ninguna sílaba ni
+  respiración queda cortada (los silencios miden ≥ 0.19 s: hay más de 40 ms de margen a cada lado).
+  Uso: node scripts/espaciar-voz.mjs → public/audio/voz-frutos-bosque-v2-espaciada.mp3
+*/
+import {spawnSync} from 'child_process';
+import path from 'path';
+
+const raiz = path.resolve(import.meta.dirname, '..');
+const fuente = path.resolve(raiz, '../assets/sfx/voz-frutos-bosque-v2.mp3');
+const salida = path.join(raiz, 'public/audio/voz-frutos-bosque-v2-espaciada.mp3');
+
+// [palabra con que empieza la frase siguiente, segundo aprox. del silencio que la precede en la voz original, pausa extra]
+const FRASES = [
+  ['Mira', 2.9, 1.1], // 0.3 + 0.8: que "4 FRUTOS · 1 BOTELLA" se lea completo 1.5 s
+  ['Primero', 7.4, 0.5],
+  ['Segundo', 12.1, 0.5],
+  ['Tercero', 17.6, 0.5],
+  ['Y sí, es dulce', 21.5, 0.5],
+  ['Lo hacemos a mano', 26.0, 1.7], // 0.5 + 0.5 (sello ≥ 2 s) + 0.7 (ficha completa ≥ 2.2 s)
+  ['¿Dudas o pedidos?', 29.0, 0.5],
+  ['Trialferi', 34.3, 0.6], // 0.3 + 0.3: "nosotros" termina 1.2 s antes del golpe final de la música (44.0)
+];
+
+const {stderr} = spawnSync('ffmpeg', ['-hide_banner', '-i', fuente, '-af', 'silencedetect=noise=-32dB:d=0.14', '-f', 'null', '-'], {encoding: 'utf8'});
+const ini = [...stderr.matchAll(/silence_start: ([\d.]+)/g)].map((m) => +m[1]);
+const fin = [...stderr.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]);
+const silencios = ini.map((a, i) => [a, fin[i]]);
+
+const cortes = FRASES.map(([frase, aprox, pausa]) => {
+  const s = silencios.find(([a, b]) => aprox >= a - 0.15 && aprox <= b + 0.15);
+  if (!s || s[1] - s[0] < 0.08 + 0.02) throw new Error(`Sin silencio útil antes de "${frase}" (≈${aprox} s)`);
+  return {frase, t: (s[0] + s[1]) / 2, pausa};
+});
+
+// segmentos de voz (cada uno de una copia de la entrada) + el silencio de la pausa entre ellos, concatenados
+const n = cortes.length + 1, filtros = [`[0:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=${n}${Array.from({length: n}, (_, i) => `[x${i}]`).join('')}`], piezas = [];
+cortes.forEach((c, i) => {
+  const desde = i ? cortes[i - 1].t : 0;
+  filtros.push(`[x${i}]atrim=${desde.toFixed(3)}:${c.t.toFixed(3)},asetpts=PTS-STARTPTS[v${i}]`, `anullsrc=r=44100:cl=stereo,atrim=0:${c.pausa}[p${i}]`);
+  piezas.push(`[v${i}]`, `[p${i}]`);
+});
+filtros.push(`[x${cortes.length}]atrim=${cortes[cortes.length - 1].t.toFixed(3)},asetpts=PTS-STARTPTS[vf]`, `${[...piezas, '[vf]'].join('')}concat=n=${piezas.length + 1}:v=0:a=1[a]`);
+const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', fuente, '-filter_complex', filtros.join(';'), '-map', '[a]', '-c:a', 'libmp3lame', '-b:a', '256k', salida], {stdio: 'inherit'});
+if (r.status !== 0) process.exit(1);
+let corrimiento = 0;
+for (const c of cortes) console.log(`"${c.frase}": corte en ${c.t.toFixed(3)} s · +${c.pausa} s · se corre ${(corrimiento += c.pausa).toFixed(2)} s`);
+console.log(path.relative(raiz, salida));
