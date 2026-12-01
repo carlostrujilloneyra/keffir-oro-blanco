@@ -6,6 +6,6 @@ export const VARIANTES = {
   'frutado-ecocultivo': {id: 'KefirFrutadoEcocultivo', voz: 'voz-kefir-frutado-ecocultivo'},
   // composición propia (KefirFrutosBosque.tsx): la mezcla toma sus efectos y niveles de los props, no de las escenas;
   // `still`: fotograma que el render final exporta como PNG (la ficha completa, FOTO_FICHA en datos/frutos-bosque.ts)
-  'frutos-bosque': {id: 'KefirFrutosBosque', voz: 'voz-frutos-bosque-v2-espaciada', still: {segundo: 30.0, salida: 'out/frutos-bosque-ficha.png', props: {subtitulos: false}}},
+  'frutos-bosque': {id: 'KefirFrutosBosque', voz: 'voz-frutos-bosque-v2-espaciada', still: {segundo: 30.4, salida: 'out/frutos-bosque-ficha.png', props: {subtitulos: false}}},
 };
 export const NOMBRES = Object.keys(VARIANTES).join('|');
