@@ -76,6 +76,8 @@ const SplashCorte: React.FC<{t: number; en: number; i: number}> = ({t, en, i}) =
 
 // subtítulos del frutado (misma pastilla, tamaño y altura), salvo en el gancho y la ficha completa
 const CAPTIONS = (captions as Caption[]).filter((c) => !SIN_SUBTITULOS.some(([a, b]) => c.startMs / 1000 >= a && c.startMs / 1000 < b));
+// cortes de escena: ninguna frase queda en pantalla sobre la escena siguiente
+const CORTES = [T.e2, T.e3, T.e4, T.e5, T.e6, T.e7, T.foto, T.e8];
 
 /*
   Kéfir Frutos del bosque · "Lee la etiqueta conmigo". Mismo esquema que VideoKefir: cada escena entra OLA_PRE frames
@@ -112,7 +114,7 @@ export const KefirFrutosBosque: React.FC<KefirFrutosBosqueProps> = ({voz, musica
       </ServidoIACtx.Provider>
       </LimpioCtx.Provider>
       {SPLASHES.map((en, i) => <SplashCorte key={en} t={t} en={en} i={i} />)}
-      {conSubtitulos && <Subtitulos captions={CAPTIONS} colorEn={() => PALETAS.mora.subtitulo!} />}
+      {conSubtitulos && <Subtitulos captions={CAPTIONS} colorEn={() => PALETAS.mora.subtitulo!} cortes={CORTES} />}
       <Audio src={staticFile(voz)} />
       <Audio src={staticFile(musica)} trimBefore={Math.round(musicaDesde * fps)} volume={0.2} />
     </AbsoluteFill>

@@ -72,19 +72,20 @@ export const TARJETAS: Record<'frase' | 'stevia' | 'sello', Tarjeta> = {
 };
 
 /*
-  Ficha completa estilo infografía: la botella de frente (fb-ficha.png) al centro de la zona segura, a escala 0.85 sobre una
-  copia suya desenfocada, con los bordes fundidos (a pantalla completa, a la derecha quedarían 160 px antes de los botones
-  de TikTok). Cuatro datos: palabra grande en Anton rosa + texto chico; "100%" y "4 frutos" en la banda sobre la tapa,
-  "Alto" y "Stevia" a los lados de la etiqueta, cada uno con una línea punteada hacia su zona de la etiqueta.
+  Ficha completa estilo infografía: fb-ficha.png a pantalla completa (cover) con push-in lento desde 1.0, y cuatro datos
+  (palabra grande en Anton rosa + texto chico) en el espacio libre a los lados de la botella, a ≥ 40 px de ella. A la derecha
+  la columna llega hasta x 1032: dentro de la zona segura de TikTok (x ≤ 920) no queda espacio para un dato.
+  `punto`: la zona de la etiqueta en fracciones de la imagen (medida sobre fb-ficha.png); la línea punteada termina ahí.
 */
-export const FICHA = {src: 'img/fb-ficha.png', left: 26, top: 66, ancho: 921, alto: 1632, centro: [496, 980] as [number, number]};
-// la botella en el cuadro (para el barrido de luz)
-export const BOTELLA = {x: 321, top: 539, ancho: 350, alto: 882};
+export const FICHA = {src: 'img/fb-ficha.png', left: -2.12, top: 0, ancho: 1084.24, alto: 1920, centro: [540, 1000] as [number, number], push: 0.03};
+// la botella en el cuadro (para el barrido de luz): x 0.31–0.70, y 0.29–0.83 de la imagen
+export const BOTELLA = {x: 334, top: 557, ancho: 425, alto: 1037};
 export const DATOS_FICHA = [
-  {en: T.ficha, grande: '100%', chico: ['kéfir natural,', 'no es yogurt'], x: 72, y: 380, der: false, punto: [0.495, 0.655]},
-  {en: T.ficha + 0.25, grande: '4 frutos', chico: ['el color es', 'de la fruta'], x: 920, y: 380, der: true, punto: [0.635, 0.575]},
-  {en: T.ficha + 0.5, grande: 'Alto', chico: ['en probióticos', '· bajo en', 'lactosa'], x: 72, y: 1020, der: false, punto: [0.42, 0.63]},
-  {en: T.ficha + 0.75, grande: 'Stevia', chico: ['dulce, sin', 'conservantes', 'añadidos'], x: 920, y: 1120, der: true, punto: [0.56, 0.745]},
+  // izquierda: x 72–288 (la botella, con el push-in, llega a x 328); derecha: x 809–1032 (la botella llega a x 769)
+  {en: T.ficha, grande: '100%', chico: ['kéfir natural,', 'no es yogurt'], x: 72, y: 420, ancho: 216, der: false, punto: [0.492, 0.659]},
+  {en: T.ficha + 0.25, grande: '4 frutos', chico: ['el color es', 'de la fruta'], x: 1032, y: 420, ancho: 223, der: true, punto: [0.632, 0.585]},
+  {en: T.ficha + 0.5, grande: 'Alto', chico: ['en', 'probióticos ·', 'bajo en', 'lactosa'], x: 72, y: 1060, ancho: 216, der: false, punto: [0.5, 0.634]},
+  {en: T.ficha + 0.75, grande: 'Stevia', chico: ['dulce, sin', 'conservantes', 'añadidos'], x: 1032, y: 1250, ancho: 223, der: true, punto: [0.505, 0.728]},
 ];
 
 /*

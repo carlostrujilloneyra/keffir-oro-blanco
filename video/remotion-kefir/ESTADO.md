@@ -32,8 +32,8 @@ imagen, título Anton y tarjeta del PDF. Usa las piezas del frutado aprobado (`L
 ## Decisiones
 - Recortes (Vision de macOS) y PDF (PDFKit) con `scripts/swift/`, sin dependencias nuevas.
 - Textos de etiqueta siempre desde el PDF (nítidos); "100% fruta" no se usó (no está en la etiqueta).
-- Fichas (E2 y ficha completa) a escala < 1 sobre una copia desenfocada de la misma imagen: a pantalla completa la etiqueta ocupa el ancho útil y los datos no caben dentro de la zona segura (derecha 160 px).
-- Subtítulos del frutado, ocultos en el gancho y en la ficha completa. Sin flashes blancos fuera del gancho.
+- Ficha completa: `fb-ficha.png` a pantalla completa con push-in desde 1.0; los 4 datos a los lados, a ≥ 40 px de la botella, con su línea punteada sobre la zona medida de la etiqueta (`DATOS_FICHA.punto`). La columna derecha llega a x 1032: dentro de la zona segura de TikTok (x ≤ 920) no cabe un dato al lado de la botella.
+- Subtítulos del frutado, ocultos en el gancho y en la ficha completa. Una frase que termina antes de un corte sale 0.1 s antes de él (`cortes` en `Subtitulos`), así nunca queda sobre la escena siguiente. Sin flashes blancos fuera del gancho.
 - Transcripción: la de la voz original corrida por frase (Whisper sobre la voz espaciada se atrasa al final).
 - Mezcla (`scripts/mezcla.mjs` con `niveles`): voz -14 LUFS, música -24 LUFS bajo la voz y -16 en gancho y cierre.
 

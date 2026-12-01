@@ -11,7 +11,7 @@ type Pagina = {palabras: {txt: string; a: number; b: number}[]; a: number; b: nu
   Así el subtítulo nunca salta de renglón ni tapa más producto del necesario.
 */
 const MAX = 26;
-export const paginar = (captions: Caption[]): Pagina[] => {
+export const paginar = (captions: Caption[], cortes?: number[]): Pagina[] => {
   type W = Pagina['palabras'][number];
   const largo = (ws: W[]) => ws.reduce((n, w) => n + w.txt.length + 1, -1);
   // 1) frases: hasta un signo de cierre, una pausa o una coma con suficiente texto delante
@@ -38,6 +38,13 @@ export const paginar = (captions: Caption[]): Pagina[] => {
   }
   // cada página se queda hasta que empieza la siguiente (máx. 0.6 s de cola)
   paginas.forEach((p, i) => (p.b = Math.min(paginas[i + 1]?.a ?? p.b + 0.6, p.b + 0.6)));
+  // `cortes`: si la página terminó de decirse antes de un corte de escena (con 0.25 s de margen: Whisper estira el final de
+  // la última palabra), sale 0.1 s antes de ese corte y no pasa a la escena siguiente
+  if (cortes)
+    paginas.forEach((p) => {
+      const fin = p.palabras[p.palabras.length - 1].b, c = cortes.find((x) => x > p.a);
+      if (c !== undefined && fin <= c + 0.25) p.b = Math.min(p.b, c - 0.1);
+    });
   return paginas;
 };
 
@@ -45,9 +52,9 @@ export const paginar = (captions: Caption[]): Pagina[] => {
   Subtítulos palabra por palabra: texto blanco sobre placa oscura semitransparente, con el borde inferior
   en SUBTITULOS.abajo. La palabra que se está diciendo toma el color del sabor en pantalla (`colorEn`).
 */
-export const Subtitulos: React.FC<{captions: Caption[]; colorEn: (t: number) => string; abajo?: number}> = ({captions, colorEn, abajo = SUBTITULOS.abajo}) => {
+export const Subtitulos: React.FC<{captions: Caption[]; colorEn: (t: number) => string; abajo?: number; cortes?: number[]}> = ({captions, colorEn, abajo = SUBTITULOS.abajo, cortes}) => {
   const t = useCurrentFrame() / FPS;
-  const paginas = React.useMemo(() => paginar(captions), [captions]);
+  const paginas = React.useMemo(() => paginar(captions, cortes), [captions, cortes]);
   const pag = paginas.find((p) => t >= p.a - 0.06 && t < p.b);
   if (!pag) return null;
   const activo = colorEn(t);

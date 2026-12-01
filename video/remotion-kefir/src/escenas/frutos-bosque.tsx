@@ -270,8 +270,6 @@ const HojasStevia: React.FC<{t: number}> = ({t}) => (
   </>
 );
 
-// bordes de la imagen de la ficha fundidos con su copia desenfocada
-const PLUMA_FICHA = 'linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 8%, #000 84%, transparent 100%)';
 /*
   Dato de la ficha: palabra grande en Anton rosa + texto chico en Poppins 600 blanco, entra con sticker-pop; después una línea
   punteada fina (blanca al 70 %) se dibuja en 12 frames hasta su zona de la etiqueta y termina en un punto.
@@ -279,9 +277,9 @@ const PLUMA_FICHA = 'linear-gradient(to right, transparent 0%, #000 12%, #000 88
 const DatoInfografia: React.FC<{t: number; d: (typeof DATOS_FICHA)[number]; punto: [number, number]}> = ({t, d, punto}) => {
   if (t < d.en - 0.05) return null;
   const s = muelle(t, d.en, true), p = rampa(t, d.en + 0.15, d.en + 0.55, 0, 1, EO);
-  const alto = 72 + 6 + d.chico.length * 42, arriba = d.y < 700;
-  // los de la banda de arriba salen desde abajo del bloque; los de los lados, desde su borde interior
-  const desde: [number, number] = arriba ? [d.der ? d.x - 120 : d.x + 120, d.y + alto + 10] : [d.der ? d.x - 250 : d.x + 250, d.y + alto / 2];
+  // la línea sale del borde interior del bloque (hacia la botella), a media altura
+  const alto = 64 + 6 + d.chico.length * 42;
+  const desde: [number, number] = [d.der ? d.x - d.ancho - 8 : d.x + d.ancho + 8, d.y + alto / 2];
   const hasta = [desde[0] + (punto[0] - desde[0]) * p, desde[1] + (punto[1] - desde[1]) * p];
   return (
     <>
@@ -290,9 +288,9 @@ const DatoInfografia: React.FC<{t: number; d: (typeof DATOS_FICHA)[number]; punt
         {p >= 1 && <circle cx={punto[0]} cy={punto[1]} r={7} fill="#FFFFFF" fillOpacity=".9" />}
         {p >= 1 && <circle cx={punto[0]} cy={punto[1]} r={14} fill={COLOR.rosa} fillOpacity=".35" />}
       </svg>
-      <div style={{position: 'absolute', left: d.der ? undefined : d.x, right: d.der ? 1080 - d.x : undefined, top: d.y, textAlign: d.der ? 'right' : 'left',
+      <div style={{position: 'absolute', left: d.der ? undefined : d.x, right: d.der ? 1080 - d.x : undefined, top: d.y, width: d.ancho, textAlign: d.der ? 'right' : 'left',
         opacity: cl(s * 3), scale: `${0.6 + s * 0.4}`, transformOrigin: d.der ? '100% 0' : '0 0', textShadow: '0 4px 24px rgba(0,0,0,.45)'}}>
-        <div style={{fontFamily: FUENTE.anton, fontSize: 72, lineHeight: 1, color: ROSA, textTransform: 'uppercase'}}>{d.grande}</div>
+        <div style={{fontFamily: FUENTE.anton, fontSize: 64, lineHeight: 1, color: ROSA, textTransform: 'uppercase'}}>{d.grande}</div>
         <div style={{marginTop: 6, fontFamily: FUENTE.txt, fontWeight: 600, fontSize: 34, lineHeight: '42px', color: '#FFFFFF', whiteSpace: 'nowrap'}}>
           {d.chico.map((l) => <div key={l}>{l}</div>)}
         </div>
@@ -305,16 +303,13 @@ const DatoInfografia: React.FC<{t: number; d: (typeof DATOS_FICHA)[number]; punt
 export const ObjecionFicha: React.FC = () => {
   const t = useT();
   const oscuro = 1 - rampa(t, T.ficha - 0.25, T.ficha + 0.1, 0, 1, EIO);
-  const k = 1 + rampa(t, T.ficha - 0.3, T.e7, 0, 0.04, SUAVE);
+  const k = 1 + rampa(t, T.ficha - 0.3, T.e7, 0, FICHA.push, SUAVE);
   const sale1 = rampa(t, T.sello - 0.05, T.sello + 0.2, 0, 1, EIO), sale2 = rampa(t, T.ficha - 0.3, T.ficha, 0, 1, EIO);
   return (
     <AbsoluteFill style={{background: PALETAS.mora.base}}>
-      {/* ficha completa: la botella de frente al centro sobre una copia suya desenfocada (sin bordes), con push-in lento */}
+      {/* ficha completa: la botella de frente a pantalla completa (cover), con push-in lento desde 1.0 */}
       <AbsoluteFill style={{scale: `${k}`, transformOrigin: `${FICHA.centro[0]}px ${FICHA.centro[1]}px`}}>
-        <FotoIA src={FICHA.src} z={1.2} desenfoque={40} />
-        <AbsoluteFill style={{background: 'rgba(34,16,26,.35)'}} />
-        <Img src={staticFile(FICHA.src)} style={{position: 'absolute', left: FICHA.left, top: FICHA.top, width: FICHA.ancho, height: FICHA.alto, maxWidth: 'none',
-          WebkitMaskImage: PLUMA_FICHA, maskImage: PLUMA_FICHA, WebkitMaskComposite: 'source-in', maskComposite: 'intersect'}} />
+        <Img src={staticFile(FICHA.src)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
         <BarridoLuz t={t} en={T.brillo} x={BOTELLA.x + 20} y={BOTELLA.top + 60} ancho={BOTELLA.ancho - 40} alto={BOTELLA.alto - 80} />
       </AbsoluteFill>
       {/* antes, la imagen de stevia: un push-in para "con stevia" y otro distinto (hacia la etiqueta) para el sello */}
