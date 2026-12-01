@@ -7,8 +7,8 @@ import {natural as naturalVoz} from './datos/natural';
 import {ajustarAlRitmo} from './datos/ritmo';
 import {ALTO_IG, ANCHO_IG, InstagramNaturales} from './stills/InstagramNaturales';
 import {CualEligesEcocultivo, CualEligesEcocultivoFinal, CualEligesEcocultivoLimpia} from './stills/CualEligesEcocultivo';
-import {DURACION, EFECTOS, MEZCLA} from './datos/frutos-bosque';
-import {KefirFrutosBosque} from './KefirFrutosBosque';
+import {PRODUCTOS} from './datos/productos';
+import {propsDe, VideoProducto} from './VideoProducto';
 import {ALTO, ANCHO, FPS} from './tema';
 import {VideoKefir} from './VideoKefir';
 
@@ -29,9 +29,9 @@ export const Root: React.FC = () => (
     <Composition id="KefirFrutado" component={VideoKefir} durationInFrames={Math.round(frutado.duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO} defaultProps={frutado} />
     <Composition id="KefirNaturalEcocultivo" component={VideoKefir} durationInFrames={Math.round(naturalEco.duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO} defaultProps={naturalEco} />
     <Composition id="KefirFrutadoEcocultivo" component={VideoKefir} durationInFrames={Math.round(frutadoEco.duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO} defaultProps={frutadoEco} />
-    {/* Frutos del bosque: composición propia (guion ../GUION-FRUTOS-BOSQUE.md); tiempos fijos de la voz y la música editada */}
-    <Composition id="KefirFrutosBosque" component={KefirFrutosBosque} durationInFrames={Math.round(DURACION * FPS)} fps={FPS} width={ANCHO} height={ALTO}
-      defaultProps={{duracion: DURACION, voz: 'audio/voz-frutos-bosque-v2-espaciada.mp3', musica: 'audio/musica-frutos-bosque-edit.wav', musicaDesde: 0, efectos: EFECTOS, niveles: MEZCLA}} />
+    {/* plantilla VideoProducto: un video por producto (src/datos/productos/); frutos del bosque es KefirFrutosBosque */}
+    <Composition id="KefirFrutosBosque" component={VideoProducto} durationInFrames={Math.round(PRODUCTOS['frutos-bosque'].duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO}
+      defaultProps={propsDe('frutos-bosque')} />
     {/* imagen fija para el estado de WhatsApp de EcoCultivo */}
     <Still id="EcocultivoCualEliges" component={CualEligesEcocultivo} width={ANCHO} height={ALTO} />
     <Still id="EcocultivoCualEligesLimpia" component={CualEligesEcocultivoLimpia} width={ANCHO} height={ALTO} />

@@ -1,18 +1,23 @@
 import React from 'react';
-import type {Caption} from '@remotion/captions';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {EIO, InicioCtx, rampa} from './anim';
 import {Corte} from './componentes/Corte';
 import {LimpioCtx} from './componentes/Fondo';
 import {OLA_FRAMES, OLA_PRE} from './componentes/Ola';
 import {Subtitulos} from './componentes/Subtitulos';
-import captions from './datos/captions-frutos-bosque.json';
-import {SIN_SUBTITULOS, SPLASHES, T, type Efecto} from './datos/frutos-bosque';
+import {PRODUCTOS} from './datos/productos';
+import type {Efecto} from './datos/productos/tipos';
 import type {Transicion} from './datos/tipos';
-import {Beneficios, Cierre, ColorFruta, Curiosidad, FotoShot, Gancho, NoEsYogurt, ObjecionFicha, Servido, ServidoIACtx} from './escenas/frutos-bosque';
+import {Cierre, Curiosidad, FotoShot, Gancho, ObjecionFicha, Primero, ProductoCtx, Segundo, Servido, ServidoIACtx, Tercero} from './escenas/producto';
 import {PALETAS} from './tema';
 
-export type KefirFrutosBosqueProps = {
+/*
+  Plantilla de video de producto (8 escenas, 1080x1920, 30 fps). La estructura y las animaciones son fijas; todo lo
+  variable está en src/datos/productos/<producto>.ts (ver PATRON-VIDEOS-TRIALFERI.md, "Cómo crear un video nuevo").
+  Primer producto: frutos-bosque (composición KefirFrutosBosque). `efectos` y `niveles` van en los props para scripts/mezcla.mjs.
+*/
+export type VideoProductoProps = {
+  producto: string; // clave en src/datos/productos/index.ts
   duracion: number;
   voz: string;
   musica: string;
@@ -20,22 +25,14 @@ export type KefirFrutosBosqueProps = {
   efectos: Efecto[]; // los usa scripts/mezcla.mjs
   niveles: {voz: number; musicaBajo: number; musicaAlto: number; altos: [number, number][]};
   subtitulos?: boolean; // false en el still de la ficha (portada y estado de WhatsApp)
-  servidoIA?: boolean; // E7 con el vertido IA en vez del clip real (alternativa a decidir)
+  servidoIA?: boolean; // E7 con un vertido IA en vez del clip real (alternativa a decidir)
 };
 
-// cortes del frutado (Corte, 16 frames): whip, franja de color (ola) y zoom al cierre; los tres cortes con splash son secos
-// debajo de la cortina (SplashCorte). Sin flashes blancos fuera del gancho. Todos en golpes
-const ESCENAS: {id: string; inicio: number; Comp: React.FC; transicion?: Transicion; color?: string}[] = [
-  {id: 'gancho', inicio: 0, Comp: Gancho},
-  {id: 'curiosidad', inicio: T.e2, Comp: Curiosidad},
-  {id: 'no-es-yogurt', inicio: T.e3, Comp: NoEsYogurt, transicion: 'whip'},
-  {id: 'color-fruta', inicio: T.e4, Comp: ColorFruta, transicion: 'ola', color: PALETAS.fresa.luz},
-  {id: 'beneficios', inicio: T.e5, Comp: Beneficios},
-  {id: 'objecion-ficha', inicio: T.e6, Comp: ObjecionFicha, transicion: 'whip'},
-  {id: 'servido', inicio: T.e7, Comp: Servido},
-  {id: 'foto-shot', inicio: T.foto, Comp: FotoShot, transicion: 'whip'},
-  {id: 'cierre', inicio: T.e8, Comp: Cierre, transicion: 'zoom', color: PALETAS.frutos.luz},
-];
+// props de la composición de un producto (Root.tsx): de aquí los toma también la mezcla
+export const propsDe = (clave: string): VideoProductoProps => {
+  const P = PRODUCTOS[clave];
+  return {producto: clave, duracion: P.duracion, voz: P.voz, musica: P.musica, musicaDesde: 0, efectos: P.efectos, niveles: P.mezcla};
+};
 
 /*
   Splash de kéfir rosado que cruza la pantalla en un corte (19 frames, con entrada y salida suaves): una cortina vino con un frente de kéfir rosado
@@ -74,29 +71,45 @@ const SplashCorte: React.FC<{t: number; en: number; i: number}> = ({t, en, i}) =
   );
 };
 
-// subtítulos del frutado (misma pastilla, tamaño y altura), salvo en el gancho y la ficha completa
-const CAPTIONS = (captions as Caption[]).filter((c) => !SIN_SUBTITULOS.some(([a, b]) => c.startMs / 1000 >= a && c.startMs / 1000 < b));
-// cortes de escena: ninguna frase queda en pantalla sobre la escena siguiente
-const CORTES = [T.e2, T.e3, T.e4, T.e5, T.e6, T.e7, T.foto, T.e8];
+// cortes del frutado (Corte, 16 frames): whip, franja de color (ola) y zoom al cierre; los cortes con splash son secos
+// debajo de la cortina (SplashCorte). Sin flashes blancos fuera del gancho. Todos en golpes
+const escenas = (P: (typeof PRODUCTOS)[string]): {id: string; inicio: number; Comp: React.FC; transicion?: Transicion; color?: string}[] => [
+  {id: 'gancho', inicio: 0, Comp: Gancho},
+  {id: 'curiosidad', inicio: P.T.e2, Comp: Curiosidad},
+  {id: 'primero', inicio: P.T.e3, Comp: Primero, transicion: 'whip'},
+  {id: 'segundo', inicio: P.T.e4, Comp: Segundo, transicion: 'ola', color: P.color.ola},
+  {id: 'tercero', inicio: P.T.e5, Comp: Tercero},
+  {id: 'objecion-ficha', inicio: P.T.e6, Comp: ObjecionFicha, transicion: 'whip'},
+  {id: 'servido', inicio: P.T.e7, Comp: Servido},
+  {id: 'foto-shot', inicio: P.T.foto, Comp: FotoShot, transicion: 'whip'},
+  {id: 'cierre', inicio: P.T.e8, Comp: Cierre, transicion: 'zoom', color: P.color.zoomCierre},
+];
 
 /*
-  Kéfir Frutos del bosque · "Lee la etiqueta conmigo". Mismo esquema que VideoKefir: cada escena entra OLA_PRE frames
-  antes de su corte con su transición (Corte) y trabaja en segundos de la voz (useT). Fondo "limpio" como el frutado.
-  El audio es solo para Studio: el render va --muted y la mezcla la hace scripts/mezcla.mjs con `efectos` y `niveles`.
+  Cada escena entra OLA_PRE frames antes de su corte con su transición (Corte) y trabaja en segundos de la voz (useT),
+  igual que VideoKefir. Fondo "limpio" como el frutado. El audio es solo para Studio: el render va --muted y la mezcla la
+  hace scripts/mezcla.mjs con `efectos` y `niveles`.
 */
-export const KefirFrutosBosque: React.FC<KefirFrutosBosqueProps> = ({voz, musica, musicaDesde, subtitulos = true, servidoIA = false}) => {
+export const VideoProducto: React.FC<VideoProductoProps> = ({producto, voz, musica, musicaDesde, subtitulos = true, servidoIA = false}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const t = useCurrentFrame() / fps;
+  const P = PRODUCTOS[producto];
+  const ESCENAS = React.useMemo(() => escenas(P), [P]);
+  // subtítulos del frutado (misma pastilla, tamaño y altura), salvo en los tramos sin subtítulos (gancho y ficha completa)
+  const CAPTIONS = React.useMemo(() => P.captions.filter((c) => !P.sinSubtitulos.some(([a, b]) => c.startMs / 1000 >= a && c.startMs / 1000 < b)), [P]);
+  // cortes de escena: ninguna frase queda en pantalla sobre la escena siguiente
+  const CORTES = React.useMemo(() => [P.T.e2, P.T.e3, P.T.e4, P.T.e5, P.T.e6, P.T.e7, P.T.foto, P.T.e8], [P]);
   // además de quitar esas palabras, se corta la cola de la frase anterior al entrar en un tramo sin subtítulos
-  const conSubtitulos = subtitulos && !SIN_SUBTITULOS.some(([a, b]) => t >= a && t < b);
+  const conSubtitulos = subtitulos && !P.sinSubtitulos.some(([a, b]) => t >= a && t < b);
   return (
-    <AbsoluteFill style={{background: PALETAS.mora.base}}>
+    <AbsoluteFill style={{background: PALETAS[P.color.tono].base}}>
+      <ProductoCtx.Provider value={P}>
       <LimpioCtx.Provider value>
       <ServidoIACtx.Provider value={servidoIA}>
         {ESCENAS.map((e, i) => {
           const desde = Math.round(e.inicio * fps) - (i ? OLA_PRE : 0);
           const sig = ESCENAS[i + 1];
-          const conSplash = SPLASHES.includes(e.inicio), sigSplash = sig !== undefined && SPLASHES.includes(sig.inicio);
+          const conSplash = P.splashes.includes(e.inicio), sigSplash = sig !== undefined && P.splashes.includes(sig.inicio);
           const hasta = sig ? Math.round(sig.inicio * fps) + OLA_FRAMES - OLA_PRE + 1 : durationInFrames;
           return (
             <Sequence key={e.id} name={e.id} from={desde} durationInFrames={hasta - desde}>
@@ -113,8 +126,9 @@ export const KefirFrutosBosque: React.FC<KefirFrutosBosqueProps> = ({voz, musica
         })}
       </ServidoIACtx.Provider>
       </LimpioCtx.Provider>
-      {SPLASHES.map((en, i) => <SplashCorte key={en} t={t} en={en} i={i} />)}
-      {conSubtitulos && <Subtitulos captions={CAPTIONS} colorEn={() => PALETAS.mora.subtitulo!} cortes={CORTES} />}
+      </ProductoCtx.Provider>
+      {P.splashes.map((en, i) => <SplashCorte key={en} t={t} en={en} i={i} />)}
+      {conSubtitulos && <Subtitulos captions={CAPTIONS} colorEn={() => PALETAS[P.color.tono].subtitulo!} cortes={CORTES} />}
       <Audio src={staticFile(voz)} />
       <Audio src={staticFile(musica)} trimBefore={Math.round(musicaDesde * fps)} volume={0.2} />
     </AbsoluteFill>

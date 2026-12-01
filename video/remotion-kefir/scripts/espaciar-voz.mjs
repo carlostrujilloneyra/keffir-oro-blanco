@@ -1,15 +1,20 @@
 /*
-  Espacia la voz de frutos del bosque: la parte en sus 9 frases por los silencios reales (ffmpeg silencedetect, como
-  silencios.mjs) y agrega una pausa entre frases. Cada corte cae en el centro del silencio, así ninguna sílaba ni
-  respiración queda cortada (los silencios miden ≥ 0.19 s: hay más de 40 ms de margen a cada lado).
-  Uso: node scripts/espaciar-voz.mjs → public/audio/voz-frutos-bosque-v2-espaciada.mp3
+  Espacia una voz: la parte en sus frases por los silencios reales (ffmpeg silencedetect, como silencios.mjs) y agrega una
+  pausa entre frases. Cada corte cae en el centro del silencio, así ninguna sílaba ni respiración queda cortada (los
+  silencios miden ≥ 0.19 s: hay más de 40 ms de margen a cada lado).
+  Si existe la transcripción de la voz original (transcripts/<voz>.whisper.json), escribe también la de la voz espaciada
+  con cada palabra corrida lo que la movió el espaciado (Whisper sobre la voz espaciada se atrasa al final).
+  Uso: node scripts/espaciar-voz.mjs → public/audio/<voz>-espaciada.mp3 (+ transcripts/<voz>-espaciada.whisper.json)
+  Para otro producto: cambiar VOZ y FRASES.
 */
 import {spawnSync} from 'child_process';
+import {existsSync, readFileSync, writeFileSync} from 'fs';
 import path from 'path';
 
+const VOZ = 'voz-frutos-bosque-v2'; // en ../assets/sfx/
 const raiz = path.resolve(import.meta.dirname, '..');
-const fuente = path.resolve(raiz, '../assets/sfx/voz-frutos-bosque-v2.mp3');
-const salida = path.join(raiz, 'public/audio/voz-frutos-bosque-v2-espaciada.mp3');
+const fuente = path.resolve(raiz, `../assets/sfx/${VOZ}.mp3`);
+const salida = path.join(raiz, `public/audio/${VOZ}-espaciada.mp3`);
 
 // [palabra con que empieza la frase siguiente, segundo aprox. del silencio que la precede en la voz original, pausa extra]
 const FRASES = [
@@ -48,3 +53,14 @@ if (r.status !== 0) process.exit(1);
 let corrimiento = 0;
 for (const c of cortes) console.log(`"${c.frase}": corte en ${c.t.toFixed(3)} s · +${c.pausa} s · se corre ${(corrimiento += c.pausa).toFixed(2)} s`);
 console.log(path.relative(raiz, salida));
+
+// transcripción de la voz espaciada: cada palabra se corre la suma de las pausas de los cortes que quedan antes de su inicio
+const original = path.join(raiz, `transcripts/${VOZ}.whisper.json`);
+if (existsSync(original)) {
+  const corre = (t) => cortes.filter((c) => t >= c.t).reduce((s, c) => s + c.pausa, 0);
+  const r = (x) => Math.round(x * 1000) / 1000;
+  const palabras = JSON.parse(readFileSync(original, 'utf8')).map((w) => ({...w, start: r(w.start + corre(w.start)), end: r(w.end + corre(w.start))}));
+  const destino = path.join(raiz, `transcripts/${VOZ}-espaciada.whisper.json`);
+  writeFileSync(destino, JSON.stringify(palabras));
+  console.log(path.relative(raiz, destino));
+}
