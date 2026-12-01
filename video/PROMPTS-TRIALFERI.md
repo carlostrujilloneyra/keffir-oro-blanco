@@ -207,3 +207,74 @@ npm run render:natural  # final natural (con y sin música)
 npm run render:frutado  # final frutado
 npm run studio          # vista previa
 ```
+
+
+---
+
+## 6. Método actualizado (dic 2026) · video Frutos del bosque
+### 6.1 Imágenes con etiqueta fiel (método que funciona)
+Seedream 5.5 · 9:16 · 2K · **2 generaciones**. Referencias: **@image 1** = foto real de frente de la botella (p. ej. `fotos-frutos-bosque/7820-frente.jpg`), **@image 2** = `Logo.png`. Siempre pegar el bloque de TEXTOS DE LA ETIQUETA completo del producto (abajo, frutos del bosque; para otros sabores copiar el texto de su PDF).
+```
+Fotografía publicitaria premium para un video vertical de TikTok. Formato vertical 9:16, alta resolución.
+
+REFERENCIAS:
+- @image 1: la botella real (kéfir de leche de vaca frutado, frutos del bosque, 475 ml, tapa negra). Copia EXACTAMENTE la botella, la tapa negra, la etiqueta, sus colores (azul, blanco, fucsia y negro), su distribución y sus proporciones.
+- @image 2: el logo circular. El logo de la etiqueta debe ser una copia EXACTA y nítida de @image 2: arriba "TRIALFERI", abajo "CUIDA TU SALUD CON NOSOTROS", con los dos personajes al centro. Sin deformar ninguna letra.
+
+TEXTOS DE LA ETIQUETA, de arriba hacia abajo (exactos, letra por letra, no inventes ni cambies palabras):
+"KÉFIR"
+"de leche de vaca frutado"
+[logo de @image 2]
+"Alto en probióticos"
+"(100% kéfir natural, no es yogurt estilo kéfir)"
+"100% ARTESANAL"
+"SIN CONSERVANTES AÑADIDOS"
+"SABOR" / "Frutos del bosque"
+"Ingredientes:"
+"Leche de vaca de establo pasteurizada"
+"en ollas de acero quirúrgico"
+"Endulzado con Stevia"
+"Fresas, Frambuesas, Arándanos y Zarzamoras"
+"Conservar refrigerado en todo momento"
+"| Contenido neto. 475 ml |"
+La etiqueta va impresa y pegada sobre el vidrio, adaptada a la curva de la botella, con la luz de la escena. Tipografía nítida, alta definición.
+
+ESCENA: [describir: botella heroica desde abajo sobre piedra / de frente centrada con espacio a los lados (ficha) / botella + ramita de stevia / botella + vaso de shot en la mitad inferior (cierre)…]
+LUZ: Luz de estudio lateral cálida, con borde de luz detrás.
+FONDO: [color oscuro del sabor, p. ej. vino #22101A], liso, con un halo suave. El TERCIO SUPERIOR vacío y oscuro para poner texto. Sin texto adicional, sin otros logos.
+```
+**Sin botella** (frutas o textura): no adjuntar nada; agregar "Anatomía real de la fruta, sin deformaciones" y "gotas de kéfir separadas de la fruta". Plantilla de fruta sola:
+```
+Fotografía publicitaria premium de producto, formato vertical 9:16, alta resolución.
+FRUTA: [una sola fresa fresca, entera y madura, en forma de corazón…]. Con pequeñas gotas de agua. Anatomía real de la fruta, sin deformaciones.
+ESCENA: La fruta flotando en el centro del cuadro, ligeramente girada, en caída congelada en el aire. Alrededor, unas pocas gotas de kéfir rosado cremoso suspendidas en el aire, separadas de la fruta. Enfoque muy nítido, profundidad de campo suave.
+LUZ: Luz de estudio lateral suave, con un borde de luz detrás.
+FONDO: Vino muy oscuro, casi negro (#22101A), liso, sin textura, sin objetos. Sin texto, sin letras, sin logos.
+```
+### 6.2 Edición para corregir logo/textos (funciona a la primera)
+@image 1 = imagen elegida, @image 2 = `Logo.png`, 2 generaciones:
+```
+Edita @image 1. Mantén EXACTAMENTE todo igual: composición, encuadre, ángulo, la botella, la tapa negra, el kéfir, las gotas, las frutas, la superficie, la luz y el fondo. No muevas, no agregues ni quites nada.
+ÚNICO CAMBIO: corrige los textos de la etiqueta frontal para que se lean perfectos, letra por letra, impresos sobre la etiqueta, adaptados a la curva de la botella y con la misma luz de la escena.
+LOGO: copia EXACTA y nítida de @image 2, mismo tamaño y posición: arriba "TRIALFERI", abajo "CUIDA TU SALUD CON NOSOTROS", con los dos personajes al centro.
+TEXTOS DE LA ETIQUETA, de arriba hacia abajo: [pegar el bloque completo de 6.1]
+Alta definición, tipografía nítida, como una fotografía de producto real.
+```
+Si falla 2 veces: Claude Code pega el logo real del PDF encima por código.
+
+### 6.3 Voz (Renata v4)
+Estabilidad 50 % · similitud 75 % · style 10 % · **speed 0.95** · speaker boost ON. Pausas con "..." entre ideas; si queda corta, Claude Code agrega pausas por frase con `silencios.mjs` (no bajar de 0.9). Objetivo 40–46 s. Estructura: gancho → "Mira la etiqueta… casi nadie la lee" → Primero / Segundo / Tercero → "Y sí, es dulce…" → "Lo hacemos a mano, por lotes… separa el tuyo" → "¿Dudas o pedidos? Escríbenos al nueve cuatro uno… cuatro seis dos… cuatro nueve dos" → "Trialferi... cuida tu salud con nosotros."
+
+### 6.4 Música (ElevenLabs Music, duración 0:45)
+```
+Punchy modern pop instrumental for a premium fruit drink product video on TikTok. 120 BPM, bright and juicy, tight punchy kick, crisp claps, deep sub bass, plucky synth and marimba hooks, short percussive hits on every bar for fast kinetic typography cuts. Starts with four strong single hits for a countdown, then a fun groove that builds slightly. Clean, polished, energetic but sits low under a voice-over. No vocals, no lyrics, no big drops. Clean ending with a final hit. 45 seconds.
+```
+### 6.5 Efectos nuevos (influencia del prompt ~70 %, 4 opciones)
+- `cuenta-golpe` 0.6 s: `Single deep punchy impact hit for a countdown number, starts instantly with a tight low thump and a crisp bright click layered on top, modern trailer style, dry, no reverb, no tail, no background noise, no music`
+- `zoom-in` 0.8 s: `Single fast camera zoom-in whoosh, airy swoosh that quickly rises in pitch and stops cleanly, smooth and modern motion graphics transition, dry, no reverb, no background noise, no music`
+- `sticker-pop` 0.5 s: `Single soft cute pop of a sticker appearing on screen, quick bubbly round pop with a tiny bright sparkle at the end, playful and clean UI sound, starts instantly, dry, no background noise, no music`
+- `vaso-shot` 1 s: `Small thick glass shot cup gently placed on a stainless steel kitchen table, one clear soft glass clink with a short natural ring, close microphone, quiet room, no voices, no background noise, no music`
+- `teclado-rapido` 2 s: `Fast light typing on a smartphone touchscreen keyboard, soft quick taps in a steady rhythm like typing a phone number, close and intimate, clean, no voices, no background noise, no music`
+
+### 6.6 Clip real
+Editar en Fotos del iPhone: recortar 5–6 s del chorro, exposición +15/+25, brillo +20, luces altas −15, calidez +10, saturación +10, definición +10. Guardar como `assets/kefir/clips/clip-sirviendo-shot.mov`.
