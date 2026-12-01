@@ -456,121 +456,121 @@
  },
  {
   "text": " Separa",
-  "startMs": 32870,
-  "endMs": 33250,
-  "timestampMs": 33060,
+  "startMs": 34070,
+  "endMs": 34450,
+  "timestampMs": 34260,
   "confidence": null
  },
  {
   "text": " el",
-  "startMs": 33290,
-  "endMs": 33430,
-  "timestampMs": 33360,
+  "startMs": 34490,
+  "endMs": 34630,
+  "timestampMs": 34560,
   "confidence": null
  },
  {
   "text": " tuyo.",
-  "startMs": 33430,
-  "endMs": 33640,
-  "timestampMs": 33535,
+  "startMs": 34630,
+  "endMs": 34840,
+  "timestampMs": 34735,
   "confidence": null
  },
  {
   "text": " ¿Dudas",
-  "startMs": 34400,
-  "endMs": 34840,
-  "timestampMs": 34620,
+  "startMs": 36200,
+  "endMs": 36640,
+  "timestampMs": 36420,
   "confidence": null
  },
  {
   "text": " o",
-  "startMs": 34840,
-  "endMs": 34910,
-  "timestampMs": 34875,
-  "confidence": null
- },
- {
-  "text": " pedidos?",
-  "startMs": 34910,
-  "endMs": 35640,
-  "timestampMs": 35275,
-  "confidence": null
- },
- {
-  "text": " Escríbenos",
-  "startMs": 35720,
-  "endMs": 36580,
-  "timestampMs": 36150,
-  "confidence": null
- },
- {
-  "text": " al",
-  "startMs": 36580,
-  "endMs": 36770,
+  "startMs": 36640,
+  "endMs": 36710,
   "timestampMs": 36675,
   "confidence": null
  },
  {
+  "text": " pedidos?",
+  "startMs": 36710,
+  "endMs": 37440,
+  "timestampMs": 37075,
+  "confidence": null
+ },
+ {
+  "text": " Escríbenos",
+  "startMs": 37520,
+  "endMs": 38380,
+  "timestampMs": 37950,
+  "confidence": null
+ },
+ {
+  "text": " al",
+  "startMs": 38380,
+  "endMs": 38570,
+  "timestampMs": 38475,
+  "confidence": null
+ },
+ {
   "text": " 941",
-  "startMs": 37040,
-  "endMs": 37850,
-  "timestampMs": 37445,
+  "startMs": 38840,
+  "endMs": 39650,
+  "timestampMs": 39245,
   "confidence": null
  },
  {
   "text": " 462",
-  "startMs": 37900,
-  "endMs": 38380,
-  "timestampMs": 38140,
+  "startMs": 39700,
+  "endMs": 40180,
+  "timestampMs": 39940,
   "confidence": null
  },
  {
   "text": " 492.",
-  "startMs": 38560,
-  "endMs": 39400,
-  "timestampMs": 38980,
+  "startMs": 40360,
+  "endMs": 41200,
+  "timestampMs": 40780,
   "confidence": null
  },
  {
   "text": " TRIALFERI.",
-  "startMs": 40320,
-  "endMs": 41270,
-  "timestampMs": 40795,
+  "startMs": 42120,
+  "endMs": 43070,
+  "timestampMs": 42595,
   "confidence": null
  },
  {
   "text": " Cuida",
-  "startMs": 41290,
-  "endMs": 41400,
-  "timestampMs": 41345,
+  "startMs": 43090,
+  "endMs": 43200,
+  "timestampMs": 43145,
   "confidence": null
  },
  {
   "text": " tu",
-  "startMs": 41600,
-  "endMs": 41700,
-  "timestampMs": 41650,
+  "startMs": 43400,
+  "endMs": 43500,
+  "timestampMs": 43450,
   "confidence": null
  },
  {
   "text": " salud",
-  "startMs": 41700,
-  "endMs": 42000,
-  "timestampMs": 41850,
+  "startMs": 43500,
+  "endMs": 43800,
+  "timestampMs": 43650,
   "confidence": null
  },
  {
   "text": " con",
-  "startMs": 42010,
-  "endMs": 42190,
-  "timestampMs": 42100,
+  "startMs": 43810,
+  "endMs": 43990,
+  "timestampMs": 43900,
   "confidence": null
  },
  {
   "text": " nosotros.",
-  "startMs": 42190,
-  "endMs": 42880,
-  "timestampMs": 42535,
+  "startMs": 43990,
+  "endMs": 44680,
+  "timestampMs": 44335,
   "confidence": null
  }
 ]

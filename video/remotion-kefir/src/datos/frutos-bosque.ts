@@ -2,15 +2,16 @@
   KefirFrutosBosque · "Lee la etiqueta conmigo" (guion: ../GUION-FRUTOS-BOSQUE.md), con las escenas, subtítulos, cierre y
   cortes del frutado (escenas/frutado.tsx): imágenes IA por escena, título Anton + cintas, fotos reales con el mismo grade.
   Voz: voz-frutos-bosque-v2 espaciada (scripts/espaciar-voz.mjs: +1.1 s antes de "Mira", +1.7 s antes de "Lo hacemos",
-  +0.6 s antes de "Trialferi", +0.5 s antes de "Primero", "Segundo", "Tercero", "Y sí" y "¿Dudas"). Tiempos = segundos de esa voz
+  +1.2 s antes de "Separa", +1.1 s antes de "¿Dudas", +0.6 s antes de "Trialferi", +0.5 s antes de "Primero", "Segundo",
+  "Tercero" y "Y sí"). Tiempos = segundos de esa voz
   (transcripts/voz-frutos-bosque-v2-espaciada.whisper.json: la transcripción de la voz original, corrida por frase).
   Música (public/audio/musica-frutos-bosque-edit.wav, la arma preparar-frutos-bosque.mjs): 120 BPM, golpe cada 0.5 s desde 0.0;
-  sus 4 golpes de relleno son el 4·3·2·1, el groove entra en 2.0 con las 4 frutas y el golpe final cae en 44.0.
+  sus 4 golpes de relleno son el 4·3·2·1, el groove entra en 2.0 con las 4 frutas y el golpe final cae en 46.0.
   Todos los cortes caen en golpes, en la pausa antes de su frase o hasta 0.13 s después de que empieza:
-  4.0, 9.0, 14.0, 20.0, 24.0, 31.0, 33.0, 34.0. Ninguna escena dura menos de 2.5 s (el clip y la foto del shot son una sola escena).
+  4.0, 9.0, 14.0, 20.0, 24.0, 30.5, 34.5, 36.0. Ninguna escena dura menos de 2.5 s (el clip y la foto del shot son una sola escena).
 */
-export const DURACION = 44.1; // "…con nosotros" termina en 42.88: el cierre dura 1.2 s más, hasta el golpe final de la música
-export const GOLPE_FINAL = 44.0;
+export const DURACION = 46.1; // "…con nosotros" termina en 44.61: el cierre llega hasta el golpe final de la música (46.0, un compás entero)
+export const GOLPE_FINAL = 46.0;
 
 export const T = {
   // E1 · gancho: un número por golpe y las 4 juntas cuando entra el groove ("4 FRUTOS · 1 BOTELLA" completo 1.5 s)
@@ -25,19 +26,20 @@ export const T = {
   e4: 14.0, frutas: [16.78, 17.32, 18.06, 18.75],
   // E5 · tercero ("Tercero:" 20.38; "probióticos vivos" 21.66): zoom ×2.2 a los 3 íconos de la etiqueta real y salen las tarjetas
   e5: 20.0, zoomIconos: 21.2, stickers: [21.5, 21.8, 22.1],
-  // E6 · objeción ("Y sí, es dulce…" 24.72): tarjeta stevia 1.5 s → tarjeta del sello 2.1 s → ficha completa (cintas completas 2.5 s)
+  // E6 · objeción ("Y sí, es dulce…" 24.72): tarjeta stevia 1.5 s → tarjeta del sello 2.1 s → ficha completa (cintas completas 2 s)
   e6: 24.0, stevia: 24.9, sello: 25.6, dato4: 27.7, ficha: 27.7, brillo: 28.15,
-  // E7 · el clip en "Lo hacemos a mano, por lotes" (30.94–32.65) y la foto con el shot en "Separa el tuyo" (32.87–33.64)
-  e7: 31.0, textoMano: 31.05, lotes: 31.4, foto: 33.0,
-  // E8 · cierre desde "¿Dudas o pedidos?" (34.40): número por grupos (941 37.04 · 462 37.90 · 492 38.56) y "TRIALFERI" (40.32)
-  e8: 34.0, dudas: 34.45, escribenos: 35.72, grupos: [[37.04, 37.85], [37.9, 38.38], [38.56, 39.4]] as [number, number][], marca: 40.32,
+  // E7 · el clip (4 s a velocidad real, el chorro hasta llenar el vaso) en "Lo hacemos a mano, por lotes" (30.94–32.65) y la pausa
+  // que le sigue; la foto con el shot en "…el tuyo" (34.07–34.84) hasta "¿Dudas"
+  e7: 30.5, textoMano: 30.6, lotes: 31.9, foto: 34.5,
+  // E8 · cierre desde "¿Dudas o pedidos?" (36.20): número por grupos (941 38.84 · 462 39.70 · 492 40.36) y "TRIALFERI" (42.12)
+  e8: 36.0, dudas: 36.25, escribenos: 37.52, grupos: [[38.84, 39.65], [39.7, 40.18], [40.36, 41.2]] as [number, number][], marca: 42.12,
 };
 
 // cortes con splash de kéfir que cruza la pantalla: gancho → E2, E4 → E5 y ficha → E7
 export const SPLASHES = [T.e2, T.e5, T.e7];
 
 // el fotograma de la ficha completa (still out/frutos-bosque-ficha.png)
-export const FOTO_FICHA = 30.5;
+export const FOTO_FICHA = 30.0;
 
 // Subtítulos del frutado en todo el video, salvo en el gancho y en la ficha completa
 export const SIN_SUBTITULOS: [number, number][] = [[0, 3.95], [T.ficha, T.e7]];
@@ -123,8 +125,9 @@ export const EFECTOS: Efecto[] = [
   ...[0, 1, 2, 3, 4, 5].map((i): Efecto => ['sticker-pop', T.dato4 + i * 0.08 + f2, i % 2 ? 0.12 : 0.16]),
   ['brillo-luz', T.brillo - 0.05, 0.3],
   // E7 entra con el splash; el chorro y el vaso que se apoya en el corte a la foto
-  ['vertido', T.e7, 0.26, 1.6],
-  ['vertido', T.e7 + 1.3, 0.22, 0.8, 0.3],
+  ['vertido', T.e7, 0.26, 1.9],
+  ['vertido', T.e7 + 1.6, 0.24, 1.9, 0.35],
+  ['vertido', T.e7 + 3.2, 0.2, 0.8, 0.3],
   ['sticker-pop', T.lotes, 0.18],
   ['whip', T.foto - 0.14, 0.24],
   ['vaso-shot', T.foto - 0.05, 0.4],
