@@ -72,19 +72,19 @@ export const TARJETAS: Record<'frase' | 'stevia' | 'sello', Tarjeta> = {
 };
 
 /*
-  Ficha completa estilo infografía: la botella heroica (fb-botella-sola.png) al centro, ≈47 % del alto (al 55 % su etiqueta
-  ocuparía todo el ancho útil y los datos de abajo no cabrían sin taparla ni salir de la zona segura). La imagen va a escala
-  0.8 sobre una copia suya desenfocada, con los bordes fundidos. Cuatro datos alrededor: palabra grande en Anton rosa + texto
-  chico; los de arriba junto al cuello, los de abajo bajo la botella, con una línea punteada hacia su zona de la etiqueta.
+  Ficha completa estilo infografía: la botella de frente (fb-ficha.png) al centro de la zona segura, a escala 0.85 sobre una
+  copia suya desenfocada, con los bordes fundidos (a pantalla completa, a la derecha quedarían 160 px antes de los botones
+  de TikTok). Cuatro datos: palabra grande en Anton rosa + texto chico; "100%" y "4 frutos" en la banda sobre la tapa,
+  "Alto" y "Stevia" a los lados de la etiqueta, cada uno con una línea punteada hacia su zona de la etiqueta.
 */
-export const FICHA = {src: 'img/fb-botella-sola.png', left: 73, top: 57, ancho: 867, alto: 1536, centro: [520, 833] as [number, number]};
+export const FICHA = {src: 'img/fb-ficha.png', left: 26, top: 66, ancho: 921, alto: 1632, centro: [496, 980] as [number, number]};
 // la botella en el cuadro (para el barrido de luz)
-export const BOTELLA = {x: 324, top: 380, ancho: 391, alto: 906};
+export const BOTELLA = {x: 321, top: 539, ancho: 350, alto: 882};
 export const DATOS_FICHA = [
-  {en: T.ficha, grande: '100%', chico: ['kéfir natural,', 'no es yogurt'], x: 72, y: 440, der: false, punto: [0.485, 0.612]},
-  {en: T.ficha + 0.25, grande: '4 frutos', chico: ['el color es', 'de la fruta'], x: 920, y: 440, der: true, punto: [0.62, 0.535]},
-  {en: T.ficha + 0.5, grande: 'Alto', chico: ['en probióticos ·', 'bajo en lactosa'], x: 72, y: 1310, der: false, punto: [0.4, 0.583]},
-  {en: T.ficha + 0.75, grande: 'Stevia', chico: ['dulce, sin', 'conservantes añadidos'], x: 920, y: 1310, der: true, punto: [0.53, 0.7]},
+  {en: T.ficha, grande: '100%', chico: ['kéfir natural,', 'no es yogurt'], x: 72, y: 380, der: false, punto: [0.495, 0.655]},
+  {en: T.ficha + 0.25, grande: '4 frutos', chico: ['el color es', 'de la fruta'], x: 920, y: 380, der: true, punto: [0.635, 0.575]},
+  {en: T.ficha + 0.5, grande: 'Alto', chico: ['en probióticos', '· bajo en', 'lactosa'], x: 72, y: 1020, der: false, punto: [0.42, 0.63]},
+  {en: T.ficha + 0.75, grande: 'Stevia', chico: ['dulce, sin', 'conservantes', 'añadidos'], x: 920, y: 1120, der: true, punto: [0.56, 0.745]},
 ];
 
 /*
