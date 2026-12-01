@@ -3,6 +3,24 @@
 > Fuente de verdad para Claude Code. Concepto: **"Lee la etiqueta conmigo"**. La botella al centro y una **ficha que se arma** dato por dato. Si algo no está aquí, ver `VIDEO-FRUTOS-BOSQUE.md` y `CONTEXTO-VIDEOS-TRIALFERI.md`.
 > Rama: `feature/video-frutos-bosque` · Proyecto: `video/remotion-kefir/` · Canales: TikTok y estados de WhatsApp.
 
+## 0. Estructura final (render aprobado)
+Composición `KefirFrutosBosque` en `remotion-kefir/` · **46.1 s** · salidas `out/kefir-frutos-bosque.mp4`, `out/kefir-frutos-bosque-sin-musica.mp4` y `out/frutos-bosque-ficha.png`. Detalle técnico, recursos y comandos en `remotion-kefir/ESTADO.md`. Las secciones siguientes son el guion de partida; donde difieren, manda esta.
+
+| Tiempo | Voz | Imagen |
+|---|---|---|
+| 0–4.0 | ¿Cuatro frutos en una sola botella? | Cuenta 4·3·2·1 (número detrás de cada fruta, halo, golpe) → 4 juntas + "4 FRUTOS · 1 BOTELLA" |
+| 4.0–9.0 | Mira la etiqueta de nuestro kéfir más pedido. Casi nadie la lee. | Botella heroica en parallax, zoom ×1.8 a "Alto en probióticos" con fundido al PDF, sello "EL MÁS PEDIDO", vuelta con "CASI NADIE LA LEE" + cinta "Lee la etiqueta" |
+| 9.0–14.0 | Primero: es 100 % kéfir natural, no yogurt estilo kéfir. | Textura del vertido + "NO ES YOGURT" + tarjeta del PDF con marcador rosa |
+| 14.0–20.0 | Segundo: el color es de la fruta: fresa, frambuesa, arándano y zarzamora. | 4 juntas + "EL COLOR ES DE LA FRUTA"; corte con fundido a cada fruta IA al nombrarla |
+| 20.0–24.0 | Tercero: alto en probióticos vivos y bajo en lactosa. | Foto real de la espalda, zoom ×2.2 a los íconos y 3 tarjetas (probióticos en SVG propio) |
+| 24.0–31.0 | Y sí, es dulce, pero con stevia y sin conservantes añadidos. | "CON STEVIA" + tarjeta del PDF y hojas → "SIN CONSERVANTES AÑADIDOS" + tarjeta del sello → ficha completa (27.5): botella al centro, "4 FRUTOS EN 1" y 4 datos con línea punteada (still) |
+| 31.0–36.0 | Lo hacemos a mano, por lotes. Separa el tuyo. | Clip real del servido + "HECHO A MANO" / "Por lotes" → foto con el shot en "…el tuyo" |
+| 36.0–46.1 | ¿Dudas o pedidos? Escríbenos al 941 462 492. Trialferi. Cuida tu salud con nosotros. | Cierre del frutado: logo, "¿DUDAS O PEDIDOS?", "Escríbenos por WhatsApp", número tecleándose; destello del logo en "TRIALFERI" y golpe final de la música |
+
+- Voz `voz-frutos-bosque-v2` espaciada por frases; música extendida por compases hasta su golpe final; cortes en golpes; splash de kéfir (19 frames) en gancho → E2, E4 → E5 y ficha → E7.
+- Subtítulos del frutado salvo en el gancho y la ficha completa. Sin flashes blancos fuera del gancho.
+- Recursos nuevos: `ia/fb-botella-sola.png`, `fb-textura-vertido.png`, `fb-stevia.png`, `fb-ficha.png`, `fb-cierre.png`. Los clips de frente y espalda no se usaron (se veían opacos junto a las escenas IA).
+
 ## 1. Especificaciones
 - 1080×1920, 30 fps, H.264 (crf 17, `-preset veryfast` en pruebas), AAC 192 kbps. Duración ≈ voz (35.7 s) + 2 s de cierre ≈ **38 s**.
 - Composición nueva: **`KefirFrutosBosque`**. No tocar las composiciones existentes (natural, frutado, ecocultivo).
