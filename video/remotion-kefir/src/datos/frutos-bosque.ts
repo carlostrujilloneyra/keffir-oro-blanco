@@ -8,7 +8,7 @@
   Música (public/audio/musica-frutos-bosque-edit.wav, la arma preparar-frutos-bosque.mjs): 120 BPM, golpe cada 0.5 s desde 0.0;
   sus 4 golpes de relleno son el 4·3·2·1, el groove entra en 2.0 con las 4 frutas y el golpe final cae en 46.0.
   Todos los cortes caen en golpes, en la pausa antes de su frase o hasta 0.13 s después de que empieza:
-  4.0, 9.0, 14.0, 20.0, 24.0, 30.5, 34.5, 36.0. Ninguna escena dura menos de 2.5 s (el clip y la foto del shot son una sola escena).
+  4.0, 9.0, 14.0, 20.0, 24.0, 31.0, 34.5, 36.0. Ninguna escena dura menos de 2.5 s (el clip y la foto del shot son una sola escena).
 */
 export const DURACION = 46.1; // "…con nosotros" termina en 44.61: el cierre llega hasta el golpe final de la música (46.0, un compás entero)
 export const GOLPE_FINAL = 46.0;
@@ -26,11 +26,12 @@ export const T = {
   e4: 14.0, frutas: [16.78, 17.32, 18.06, 18.75],
   // E5 · tercero ("Tercero:" 20.38; "probióticos vivos" 21.66): zoom ×2.2 a los 3 íconos de la etiqueta real y salen las tarjetas
   e5: 20.0, zoomIconos: 21.2, stickers: [21.5, 21.8, 22.1],
-  // E6 · objeción ("Y sí, es dulce…" 24.72): tarjeta stevia 1.5 s → tarjeta del sello 2.1 s → ficha completa (cintas completas 2 s)
-  e6: 24.0, stevia: 24.9, sello: 25.6, dato4: 27.7, ficha: 27.7, brillo: 28.15,
-  // E7 · el clip (4 s a velocidad real, el chorro hasta llenar el vaso) en "Lo hacemos a mano, por lotes" (30.94–32.65) y la pausa
+  // E6 · objeción ("Y sí, es dulce…" 24.72): tarjeta stevia 1.5 s → tarjeta del sello 1.9 s → ficha completa (4 datos a medio
+  // golpe; completa 2.2 s antes del corte a E7)
+  e6: 24.0, stevia: 24.9, sello: 25.6, ficha: 27.5, brillo: 28.8,
+  // E7 · el clip (3.5 s a velocidad real, el chorro hasta llenar el vaso) en "Lo hacemos a mano, por lotes" (30.94–32.65) y la pausa
   // que le sigue; la foto con el shot en "…el tuyo" (34.07–34.84) hasta "¿Dudas"
-  e7: 30.5, textoMano: 30.6, lotes: 31.9, foto: 34.5,
+  e7: 31.0, textoMano: 31.05, lotes: 31.9, foto: 34.5,
   // E8 · cierre desde "¿Dudas o pedidos?" (36.20): número por grupos (941 38.84 · 462 39.70 · 492 40.36) y "TRIALFERI" (42.12)
   e8: 36.0, dudas: 36.25, escribenos: 37.52, grupos: [[38.84, 39.65], [39.7, 40.18], [40.36, 41.2]] as [number, number][], marca: 42.12,
 };
@@ -39,7 +40,7 @@ export const T = {
 export const SPLASHES = [T.e2, T.e5, T.e7];
 
 // el fotograma de la ficha completa (still out/frutos-bosque-ficha.png)
-export const FOTO_FICHA = 30.0;
+export const FOTO_FICHA = 30.4;
 
 // Subtítulos del frutado en todo el video, salvo en el gancho y en la ficha completa
 export const SIN_SUBTITULOS: [number, number][] = [[0, 3.95], [T.ficha, T.e7]];
@@ -71,20 +72,19 @@ export const TARJETAS: Record<'frase' | 'stevia' | 'sello', Tarjeta> = {
 };
 
 /*
-  Ficha completa: el hero IA con la botella grande a la derecha (≈60 % del alto) y las cintas de datos apiladas arriba a la
-  izquierda, alineadas a un mismo borde y por encima de la tapa: nunca sobre la botella, la fruta ni el vaso.
+  Ficha completa estilo infografía: la botella heroica (fb-botella-sola.png) al centro, ≈47 % del alto (al 55 % su etiqueta
+  ocuparía todo el ancho útil y los datos de abajo no cabrían sin taparla ni salir de la zona segura). La imagen va a escala
+  0.8 sobre una copia suya desenfocada, con los bordes fundidos. Cuatro datos alrededor: palabra grande en Anton rosa + texto
+  chico; los de arriba junto al cuello, los de abajo bajo la botella, con una línea punteada hacia su zona de la etiqueta.
 */
-export const BOTELLA = {x: 700, top: 866, ancho: 449, alto: 1144};
-export const HERO = {src: 'img/frutos-bosque-hero.png', z: 1.3, foco: [805, 1721] as [number, number], dx: 120, dy: 284};
-// cintas a 40 px desde x 170: la fresa del hero queda a su izquierda (x < 150) y el vaso por debajo de la última
-export const CINTAS = {x: 170, y: 370, paso: 84, tam: 40};
-export const DATOS = [
-  {en: T.dato4, txt: 'No es yogurt'},
-  {en: T.dato4 + 0.08, txt: 'El color es de la fruta'},
-  {en: T.dato4 + 0.16, txt: 'Alto en probióticos'},
-  {en: T.dato4 + 0.24, txt: 'Bajo en lactosa'},
-  {en: T.dato4 + 0.32, txt: 'Dulce con stevia'},
-  {en: T.dato4 + 0.4, txt: 'Sin conservantes añadidos'},
+export const FICHA = {src: 'img/fb-botella-sola.png', left: 73, top: 57, ancho: 867, alto: 1536, centro: [520, 833] as [number, number]};
+// la botella en el cuadro (para el barrido de luz)
+export const BOTELLA = {x: 324, top: 380, ancho: 391, alto: 906};
+export const DATOS_FICHA = [
+  {en: T.ficha, grande: '100%', chico: ['kéfir natural,', 'no es yogurt'], x: 72, y: 440, der: false, punto: [0.485, 0.612]},
+  {en: T.ficha + 0.25, grande: '4 frutos', chico: ['el color es', 'de la fruta'], x: 920, y: 440, der: true, punto: [0.62, 0.535]},
+  {en: T.ficha + 0.5, grande: 'Alto', chico: ['en probióticos ·', 'bajo en lactosa'], x: 72, y: 1310, der: false, punto: [0.4, 0.583]},
+  {en: T.ficha + 0.75, grande: 'Stevia', chico: ['dulce, sin', 'conservantes añadidos'], x: 920, y: 1310, der: true, punto: [0.53, 0.7]},
 ];
 
 /*
@@ -117,12 +117,12 @@ export const EFECTOS: Efecto[] = [
   ['whip', T.e5 - 0.14, 0.26],
   ['zoom-in', T.zoomIconos - 0.08, 0.26],
   ...T.stickers.map((t): Efecto => ['sticker-pop', t, 0.24]),
-  // E6 entra con whip; tarjeta stevia, paso al sello y ficha completa con sus cintas una a una y el barrido de luz
+  // E6 entra con whip; tarjeta stevia, paso al sello y ficha completa con sus 4 datos uno a uno y el barrido de luz
   ['whip', T.e6 - 0.14, 0.3],
   ['zoom-in', T.e6 + 0.05, 0.24],
   ['woosh', T.sello - 0.08, 0.12],
   ['sticker-pop', T.sello + 0.1, 0.2],
-  ...[0, 1, 2, 3, 4, 5].map((i): Efecto => ['sticker-pop', T.dato4 + i * 0.08 + f2, i % 2 ? 0.12 : 0.16]),
+  ...[0, 0.25, 0.5, 0.75].map((d): Efecto => ['sticker-pop', T.ficha + d + f2, 0.2]),
   ['brillo-luz', T.brillo - 0.05, 0.3],
   // E7 entra con el splash; el chorro y el vaso que se apoya en el corte a la foto
   ['vertido', T.e7, 0.26, 1.9],

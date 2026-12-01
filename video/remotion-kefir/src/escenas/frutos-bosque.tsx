@@ -7,7 +7,7 @@ import {IconoWhatsApp} from '../componentes/Iconos';
 import {Parallax3D} from '../componentes/Parallax3D';
 import {Sello} from '../componentes/Sello';
 import {Cinta, Dato, Linea, Sale} from '../componentes/Texto';
-import {BOTELLA, CINTAS, COLOR, DATOS, DURACION, ETIQUETA, FRUTAS, HERO, T, TARJETAS} from '../datos/frutos-bosque';
+import {BOTELLA, COLOR, DATOS_FICHA, DURACION, ETIQUETA, FICHA, FRUTAS, T, TARJETAS} from '../datos/frutos-bosque';
 import {FUENTE, PALETAS, PAPEL, SEGURA, TINTA} from '../tema';
 import {Destello, FotoIA, Halo, TrazoLuz} from './comunes';
 
@@ -250,7 +250,7 @@ export const Beneficios: React.FC = () => {
 };
 
 // hojas de stevia que caen por delante (primer plano, con un desenfoque leve)
-const HOJAS = [[180, 20.4, 120, -1], [760, 20.75, 150, 1], [430, 21.2, 100, 1], [940, 21.55, 130, -1]];
+const HOJAS = [[180, T.e6 + 0.15, 120, -1], [760, T.e6 + 0.5, 150, 1], [430, T.e6 + 0.95, 100, 1], [940, T.e6 + 1.35, 130, -1]];
 const HojasStevia: React.FC<{t: number}> = ({t}) => (
   <>
     {HOJAS.map(([x, en, tam, lado], i) => {
@@ -270,17 +270,50 @@ const HojasStevia: React.FC<{t: number}> = ({t}) => (
   </>
 );
 
+// bordes de la botella heroica fundidos con su copia desenfocada
+const PLUMA_FICHA = 'linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 8%, #000 84%, transparent 100%)';
+/*
+  Dato de la ficha: palabra grande en Anton rosa + texto chico en Poppins 600 blanco, entra con sticker-pop; después una línea
+  punteada fina (blanca al 70 %) se dibuja en 12 frames hasta su zona de la etiqueta y termina en un punto.
+*/
+const DatoInfografia: React.FC<{t: number; d: (typeof DATOS_FICHA)[number]; punto: [number, number]}> = ({t, d, punto}) => {
+  if (t < d.en - 0.05) return null;
+  const s = muelle(t, d.en, true), p = rampa(t, d.en + 0.15, d.en + 0.55, 0, 1, EO);
+  const alto = 84 + 6 + d.chico.length * 42, arriba = d.y < 960;
+  const desde: [number, number] = [d.der ? d.x - 250 : d.x + 250, arriba ? d.y + alto + 8 : d.y - 10];
+  const hasta = [desde[0] + (punto[0] - desde[0]) * p, desde[1] + (punto[1] - desde[1]) * p];
+  return (
+    <>
+      <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none'}}>
+        {p > 0 && <line x1={desde[0]} y1={desde[1]} x2={hasta[0]} y2={hasta[1]} stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />}
+        {p >= 1 && <circle cx={punto[0]} cy={punto[1]} r={7} fill="#FFFFFF" fillOpacity=".9" />}
+        {p >= 1 && <circle cx={punto[0]} cy={punto[1]} r={14} fill={COLOR.rosa} fillOpacity=".35" />}
+      </svg>
+      <div style={{position: 'absolute', left: d.der ? undefined : d.x, right: d.der ? 1080 - d.x : undefined, top: d.y, textAlign: d.der ? 'right' : 'left',
+        opacity: cl(s * 3), scale: `${0.6 + s * 0.4}`, transformOrigin: d.der ? '100% 0' : '0 0', textShadow: '0 4px 24px rgba(0,0,0,.45)'}}>
+        <div style={{fontFamily: FUENTE.anton, fontSize: 84, lineHeight: 1, color: ROSA, textTransform: 'uppercase'}}>{d.grande}</div>
+        <div style={{marginTop: 6, fontFamily: FUENTE.txt, fontWeight: 600, fontSize: 34, lineHeight: '42px', color: '#FFFFFF', whiteSpace: 'nowrap'}}>
+          {d.chico.map((l) => <div key={l}>{l}</div>)}
+        </div>
+      </div>
+    </>
+  );
+};
+
 // ───────────── E6 · "Dulce con stevia" y "sin conservantes añadidos" en tarjetas, y la ficha completa ─────────────
 export const ObjecionFicha: React.FC = () => {
   const t = useT();
   const oscuro = 1 - rampa(t, T.ficha - 0.25, T.ficha + 0.1, 0, 1, EIO);
-  const k = 1 + rampa(t, T.e6, T.e7, 0, 0.05, SUAVE);
+  const k = 1 + rampa(t, T.ficha - 0.3, T.e7, 0, 0.04, SUAVE);
   const sale1 = rampa(t, T.sello - 0.05, T.sello + 0.2, 0, 1, EIO), sale2 = rampa(t, T.ficha - 0.3, T.ficha, 0, 1, EIO);
   return (
     <AbsoluteFill style={{background: PALETAS.mora.base}}>
-      {/* ficha completa: el hero de vaso + botella (el único lugar donde aparece) */}
-      <AbsoluteFill style={{scale: `${k}`, transformOrigin: `${BOTELLA.x + BOTELLA.ancho / 2}px 1890px`}}>
-        <FotoIA src={HERO.src} z={HERO.z} foco={HERO.foco} dx={HERO.dx} dy={HERO.dy} />
+      {/* ficha completa: la botella heroica al centro sobre una copia suya desenfocada (sin bordes), con push-in lento */}
+      <AbsoluteFill style={{scale: `${k}`, transformOrigin: `${FICHA.centro[0]}px ${FICHA.centro[1]}px`}}>
+        <FotoIA src={FICHA.src} z={1.2} desenfoque={40} />
+        <AbsoluteFill style={{background: 'rgba(34,16,26,.35)'}} />
+        <Img src={staticFile(FICHA.src)} style={{position: 'absolute', left: FICHA.left, top: FICHA.top, width: FICHA.ancho, height: FICHA.alto, maxWidth: 'none',
+          WebkitMaskImage: PLUMA_FICHA, maskImage: PLUMA_FICHA, WebkitMaskComposite: 'source-in', maskComposite: 'intersect'}} />
         <BarridoLuz t={t} en={T.brillo} x={BOTELLA.x + 20} y={BOTELLA.top + 60} ancho={BOTELLA.ancho - 40} alto={BOTELLA.alto - 80} />
       </AbsoluteFill>
       {/* antes, la imagen de stevia: un push-in para "con stevia" y otro distinto (hacia la etiqueta) para el sello */}
@@ -312,11 +345,16 @@ export const ObjecionFicha: React.FC = () => {
           <Titulo t={t} en={T.sello + 0.08} l1="Sin conservantes" l2="añadidos" tam1={104} tam2={150} />
         </Sale>
       )}
-      {oscuro > 0 && t < T.sello + 0.6 && <HojasStevia t={t} />}
-      {/* ficha completa: "4 frutos en 1" y las cintas alineadas a un mismo borde, una a una */}
-      {t >= T.ficha && <Titulo t={t} en={T.ficha + 0.05} l1="4 frutos en 1" tam1={116} resalta="4" x={CINTAS.x} y={236} />}
-      {DATOS.map((d, i) => (
-        <Cinta key={d.txt} txt={d.txt} t={t} en={d.en} x={CINTAS.x} y={CINTAS.y + i * CINTAS.paso} tam={CINTAS.tam} fondo={COLOR.hueso} color={COLOR.vino} pulso={d.en + 0.1} colorPulso={COLOR.rosa} />
+      {oscuro > 0 && <HojasStevia t={t} />}
+      {/* ficha completa: "4 FRUTOS EN 1" centrado arriba y los 4 datos alrededor de la botella, uno por medio golpe */}
+      {t >= T.ficha - 0.05 && (
+        <div style={{position: 'absolute', left: 72, right: 160, top: 236, display: 'flex', justifyContent: 'center', fontFamily: FUENTE.anton, fontSize: 116, lineHeight: 1, color: COLOR.hueso,
+          textShadow: '0 6px 30px rgba(0,0,0,.35)', opacity: cl(muelle(t, T.ficha, true) * 3), scale: `${0.7 + muelle(t, T.ficha, true) * 0.3}`}}>
+          <span><span style={{color: ROSA}}>4</span> FRUTOS EN 1</span>
+        </div>
+      )}
+      {DATOS_FICHA.map((d) => (
+        <DatoInfografia key={d.grande} t={t} d={d} punto={[FICHA.centro[0] + (FICHA.left + d.punto[0] * FICHA.ancho - FICHA.centro[0]) * k, FICHA.centro[1] + (FICHA.top + d.punto[1] * FICHA.alto - FICHA.centro[1]) * k]} />
       ))}
       <Destello t={t} en={T.ficha + 0.05} color={COLOR.rosa} fuerza={0.18} />
     </AbsoluteFill>
