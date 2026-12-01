@@ -19,7 +19,8 @@ const FRASES = [
   ['Tercero', 17.6, 0.5],
   ['Y sí, es dulce', 21.5, 0.5],
   ['Lo hacemos a mano', 26.0, 1.7], // 0.5 + 0.5 (sello ≥ 2 s) + 0.7 (ficha completa ≥ 2.2 s)
-  ['¿Dudas o pedidos?', 29.0, 0.5],
+  ['Separa el tuyo', 27.96, 1.2], // después de "…por lotes.": el servido dura ≈4 s
+  ['¿Dudas o pedidos?', 29.0, 1.1], // 0.5 + 0.6
   ['Trialferi', 34.3, 0.6], // 0.3 + 0.3: "nosotros" termina 1.2 s antes del golpe final de la música (44.0)
 ];
 

@@ -1,7 +1,7 @@
 /*
   Preparación de assets de KefirFrutosBosque (una sola vez, con caché: si la salida existe y es más nueva que su fuente, se salta).
   Uso: node scripts/preparar-frutos-bosque.mjs [--forzar]
-  - Clip del servido: proxy 1080x1920 H.264 en public/clips/, 6 s del chorro a ×1.33, rotación aplicada y grade suave.
+  - Clip del servido: proxy 1080x1920 H.264 en public/clips/, los últimos 4 s del chorro a velocidad real, rotación aplicada y grade suave.
   - Fotos reales completas (espalda y frente con el shot) con el mismo grade. Las botellas recortadas se dejaron de usar (se veían planas).
   - Frutas IA como capas (solo la instancia mayor: la fruta, sin gotas sueltas).
   - Etiqueta: el PDF rasterizado a 1200 dpi (scripts/swift/rasterizar-pdf.swift), recorte del frente para los zooms.
@@ -58,13 +58,13 @@ const neutro = (blanco) => {
   return `colorchannelmixer=rr=${r}:gg=${g}:bb=${b}`;
 };
 
-// 1) Clip del servido (E7): la versión editada en el iPhone ya viene clara y corregida. Tramo del chorro cayendo al vaso
-//    (15.3–21.4 s) a ×1.33 → 4.6 s (lo que dura la escena con sus transiciones), con interpolación por mezcla; solo un grade suave.
+// 1) Clip del servido (E7): la versión editada en el iPhone ya viene clara y corregida. Los últimos 4 s del chorro cayendo hasta
+//    llenar el vaso (25.0–29.35 s), a velocidad real; 4.35 s cubren la escena y la transición a la foto. Solo un grade suave.
 {
   const fuente = path.join(A, 'kefir/clips/clip-sirviendo-shot.mov'), salida = path.join(P, 'clips/frutos-bosque-servido.mp4');
   if (!vigente(salida, fuente)) {
-    correr('ffmpeg', ['-y', '-v', 'error', '-ss', '15.3', '-to', '21.42', '-i', fuente, '-an', '-vf',
-      "scale=1080:1920:flags=lanczos,format=rgb24,curves=all='0/0.01 0.25/0.235 0.5/0.5 0.75/0.775 1/0.99',eq=saturation=1.04,setpts=PTS/1.33,framerate=fps=30,format=yuv420p,unsharp=5:5:0.3:5:5:0",
+    correr('ffmpeg', ['-y', '-v', 'error', '-ss', '25.0', '-to', '29.35', '-i', fuente, '-an', '-vf',
+      "scale=1080:1920:flags=lanczos,format=rgb24,curves=all='0/0.01 0.25/0.235 0.5/0.5 0.75/0.775 1/0.99',eq=saturation=1.04,format=yuv420p,unsharp=5:5:0.3:5:5:0",
       '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-g', '15', '-movflags', '+faststart', salida]);
     console.log('clip servido');
   }
@@ -134,12 +134,12 @@ for (const ic of ['icono-bajo-lactosa', 'icono-superfrutos']) {
 /*
   5) Música: la pista trae un golpe suelto, ~5.5 s de pausa, un relleno de 4 golpes (6.0–7.5 s) y el groove en 8.0 s.
   Se arranca en el relleno (sus 4 golpes son el 4·3·2·1 y el groove entra con las 4 frutas, en 2.0 s del video) y se repiten
-  5 compases (10 s, 24–34 s) para que el golpe final (40 s de la pista) caiga en 44.0 s, 1.2 s después del final de la voz.
+  6 compases (12 s, 24–36 s) para que el golpe final (40 s de la pista) caiga en 46.0 s, después del final de la voz (44.61 s).
 */
 const musica = path.join(A, 'sfx/musica-frutos-bosque.mp3'), musicaEdit = path.join(P, 'audio/musica-frutos-bosque-edit.wav');
 if (!vigente(musicaEdit, musica)) {
   correr('ffmpeg', ['-y', '-v', 'error', '-i', musica, '-filter_complex',
-    '[0:a]atrim=6.0:34.01,asetpts=PTS-STARTPTS[a];[0:a]atrim=24.0,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.01:c1=tri:c2=tri[m]',
+    '[0:a]atrim=6.0:36.01,asetpts=PTS-STARTPTS[a];[0:a]atrim=24.0,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.01:c1=tri:c2=tri[m]',
     '-map', '[m]', '-ar', '48000', musicaEdit]);
   console.log('música editada');
 }

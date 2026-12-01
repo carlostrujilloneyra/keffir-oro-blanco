@@ -346,7 +346,7 @@ export const Servido: React.FC = () => {
   return (
     <AbsoluteFill>
       <FotoReal t={t} a={T.e7 - 0.3} b={T.foto + 0.3} origen="45% 55%" vineta={0.2}>
-        {/* el proxy dura 4.63 s: lo mismo que la escena con sus transiciones */}
+        {/* el proxy dura 4.35 s: lo mismo que la escena con su transición a la foto */}
         <OffthreadVideo src={staticFile('clips/frutos-bosque-servido.mp4')} muted style={{width: 1080, height: 1920}} />
       </FotoReal>
       <Titulo t={t} en={T.textoMano} l1="Hecho a mano" tam1={140} resalta="mano" />
