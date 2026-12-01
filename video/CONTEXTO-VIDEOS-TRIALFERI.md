@@ -1,7 +1,7 @@
 # Contexto · Videos TRIALFERI (para continuar en un chat nuevo)
 
 > Pega este archivo al inicio del nuevo chat. Resume todo lo necesario para seguir haciendo videos de TRIALFERI (kéfir, kombucha y productos relacionados) con HyperFrames, Remotion y ElevenLabs.
-> Última actualización: 15 de noviembre de 2026. Complementos: `HOOKS-TRIALFERI.md` (hooks y copy que venden) y `PROMPTS-TRIALFERI.md` (todos los prompts listos para copiar: voces, sonidos, música, imágenes y Claude Code).
+> Última actualización: 15 de noviembre de 2026. Complementos: `HOOKS-TRIALFERI.md` (hooks y copy que venden) y `PROMPTS-TRIALFERI.md` (todos los prompts listos para copiar: voces, sonidos, música, imágenes y Claude Code), `PATRON-VIDEOS-TRIALFERI.md` (plantilla oficial de videos) y `TEXTOS-REDES-TRIALFERI.md` (captions con hooks).
 
 ---
 
@@ -151,3 +151,16 @@
 4. Historias del resto de sabores con la plantilla.
 5. Arreglar la imagen horizontal vaca+cabra para la web (logo e ingredientes nítidos) o componer la etiqueta real con código.
 6. Commit de la rama de videos (sin `storyboard/` ni `out/`); borrar `video/_rev.jpg` y `_hoja-assets.jpg`.
+
+
+---
+
+## Actualización 1 dic 2026 · Video Kéfir Frutos del bosque (TERMINADO)
+- **Producto:** kéfir frutado de frutos del bosque, leche de VACA, tapa negra, 475 ml (el más vendido; 4 frutos: fresa, frambuesa, arándano, zarzamora; endulzado con stevia).
+- **Rama:** `feature/video-frutos-bosque` (sale de `feature/videos-ecocultivo`). Último commit `58a5e769`. Composición Remotion `KefirFrutosBosque` en `video/remotion-kefir/` (datos en `src/datos/frutos-bosque.ts`, variante `frutos-bosque` en `scripts/variantes.mjs`). Detalle técnico en `video/remotion-kefir/ESTADO.md`; guion en `video/GUION-FRUTOS-BOSQUE.md`.
+- **Salidas:** `out/kefir-frutos-bosque.mp4` (1080×1920, 46.1 s, -14 LUFS), `out/kefir-frutos-bosque-sin-musica.mp4`, `out/frutos-bosque-ficha.png` y `out/banner-promocional-frutos-bosque.png` (infografía para estados y clientes).
+- **Recursos nuevos:** etiqueta vector `assets/kefir/etiqueta/etiqueta-frutos-bosque-vaca.pdf` (+ PNG 600 dpi, íconos sin fondo); fotos reales `assets/kefir/fotos-frutos-bosque/` (mejores: 7820 frente, 7823 espalda, 7838 con shot); clips `assets/kefir/clips/` (servido editado en el iPhone); IA `assets/kefir/ia/`: `fruta-1-fresa`, `fruta-2-frambuesa`, `fruta-3-arandano`, `fruta-4-zarzamora`, `frutas-4-juntas`, `fb-botella-sola`, `fb-textura-vertido`, `fb-stevia`, `fb-ficha`, `fb-cierre`; voz `assets/sfx/voz-frutos-bosque-v2.mp3`; música `musica-frutos-bosque.mp3`; SFX nuevos `cuenta-golpe`, `zoom-in`, `sticker-pop`, `vaso-shot`, `teclado-rapido`.
+- **Voz final (Renata v4, speed 0.95, pausas extra por código):** "¿Cuatro frutos... en una sola botella? / Mira la etiqueta de nuestro kéfir más pedido... casi nadie la lee. / Primero: es cien por ciento kéfir natural... no yogurt estilo kéfir. / Segundo: el color es de la fruta... fresa, frambuesa, arándano y zarzamora. / Tercero: alto en probióticos vivos... y bajo en lactosa. / Y sí, es dulce... pero con stevia, y sin conservantes añadidos. / Lo hacemos a mano, por lotes... separa el tuyo. / ¿Dudas o pedidos? Escríbenos al 941 462 492. / Trialferi... cuida tu salud con nosotros."
+- **Lecciones:** ver `PATRON-VIDEOS-TRIALFERI.md` (plantilla oficial). Textos de redes en `TEXTOS-REDES-TRIALFERI.md`.
+- **Etiqueta:** el ícono de probióticos impreso trae marca de agua de Adobe Stock → reemplazar en la próxima impresión; queda un resto "LACTOSA" cortado bajo su ícono en Canva.
+- **Pendiente:** borrar `video/out/_tmp/`; merge de la rama a la base de videos; próximo video (ideas: natural vaca vs cabra "¿tapa negra o tapa dorada?", chocolate, manteca de cerdo).
