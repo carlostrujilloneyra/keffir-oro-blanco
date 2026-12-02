@@ -19,5 +19,7 @@ Carlos ("Doc" = Claude), Perú, español neutro. TRIALFERI: kéfir artesanal de 
 
 ## Estado actual (dic 2026)
 - Terminado: video Kéfir Frutos del bosque (`remotion-kefir/out/kefir-frutos-bosque.mp4`) + banner `out/banner-promocional-frutos-bosque.png` (sus archivos siguen en la raíz: `GUION-FRUTOS-BOSQUE.md`, `VIDEO-FRUTOS-BOSQUE.md`).
-- Terminado: **kéfir natural vaca vs cabra** ("¿Tapa negra o tapa dorada?", 65.9 s), rama `feature/video-natural-vaca-cabra`: `remotion-kefir/out/kefir-natural-vaca-cabra.mp4` (+ `-sin-musica.mp4`) y portada `out/natural-vaca-cabra-tabla.png`. Es el primer video del secuenciador `VideoEscenas` (PATRON §6b). Pendiente: PDFs de las etiquetas naturales (las tarjetas se componen por código y se cambian al recorte del PDF agregando `pdf` en los datos) y merge a `videos/base`.
-- Ramas: cada video nuevo = rama `feature/video-<producto>` desde `videos/base`; al terminar se mergea a `videos/base`.
+- Terminado y **mergeado a `videos/base`**: **kéfir natural vaca vs cabra** ("¿Tapa negra o tapa dorada?", 65.9 s): `remotion-kefir/out/kefir-natural-vaca-cabra.mp4` (+ `-sin-musica.mp4`) y portada `out/natural-vaca-cabra-tabla.png`. Primer video del secuenciador `VideoEscenas` (PATRON §6b). Historia y método: `videos/natural-vaca-cabra/HISTORIAL.md`. La rama `feature/video-natural-vaca-cabra` se conserva.
+- **Próximo video:** rama `feature/video-<producto>` desde `videos/base`, con `VideoEscenas` (escenas de la biblioteca + un archivo de datos) y el método de `videos/natural-vaca-cabra/HISTORIAL.md`.
+- Pendiente: PDF de las etiquetas naturales 1 L (vaca y cabra). Hoy sus tarjetas se componen por código con el texto de `ETIQUETAS-TRIALFERI.md`; al llegar el PDF se agrega `pdf` a cada tarjeta en `src/datos/productos/natural-vaca-cabra.ts`.
+- Ramas: cada video nuevo = rama `feature/video-<producto>` desde `videos/base`; al terminar se mergea a `videos/base` (sin fast-forward).
