@@ -175,14 +175,18 @@ export const IconoEstablo: React.FC<P> = (p) => (
   </Svg>
 );
 
-export const IconoCabra: React.FC<P> = (p) => (
-  <Svg {...p}>
-    <path d="M18 17c-2-5 0-10 5-12M30 17c2-5 0-10-5-12" />
-    <path d="M17 18c0-2 3-3.5 7-3.5s7 1.5 7 3.5v12c0 5-3 9-7 9s-7-4-7-9Z" />
-    <path d="M17 21c-4 0-7-1.5-9-4M31 21c4 0 7-1.5 9-4" />
-    <path d="M24 39l-2 5h4Z" />
-    <path d="M21 26h.01M27 26h.01" strokeWidth="3" />
-  </Svg>
+// cabra de frente, rellena, como el ícono de la etiqueta: cuernos curvos hacia afuera, orejas caídas y barba
+export const IconoCabra: React.FC<P> = ({tam = 48, color = 'currentColor'}) => (
+  <svg width={tam} height={tam} viewBox="0 0 48 48" style={{flexShrink: 0}}>
+    <path d="M20.5 15.5C17 8.5 10 7 4.5 11.5M27.5 15.5C31 8.5 38 7 43.5 11.5" fill="none" stroke={color} strokeWidth="3.6" strokeLinecap="round" />
+    <ellipse cx="12" cy="20.5" rx="6.5" ry="2.8" transform="rotate(22 12 20.5)" fill={color} />
+    <ellipse cx="36" cy="20.5" rx="6.5" ry="2.8" transform="rotate(-22 36 20.5)" fill={color} />
+    <path d="M16.5 17c0-2.5 3.5-3.6 7.5-3.6s7.5 1.1 7.5 3.6l-1.4 13.5c-.7 5.2-3 9-6.1 9s-5.4-3.8-6.1-9Z" fill={color} />
+    <path d="M21.6 39.3L24 46l2.4-6.7Z" fill={color} />
+    <ellipse cx="20.6" cy="24" rx="1.5" ry="1.1" fill="#0A1626" />
+    <ellipse cx="27.4" cy="24" rx="1.5" ry="1.1" fill="#0A1626" />
+    <path d="M22 35.2c1.2.9 2.8.9 4 0" fill="none" stroke="#0A1626" strokeWidth="1.3" strokeLinecap="round" />
+  </svg>
 );
 
 export const IconoOlla: React.FC<P> = (p) => (

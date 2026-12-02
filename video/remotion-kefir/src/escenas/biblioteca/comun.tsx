@@ -11,16 +11,17 @@ import {SEGURA} from '../../tema';
 export const TramoCtx = React.createContext<{inicio: number; fin: number}>({inicio: 0, fin: 1});
 export const useTramo = () => React.useContext(TramoCtx);
 
-// Titular de una o dos líneas en Anton: la segunda, más grande y en el color del tono (`color2`).
-export type Titulo = {l1: string; l2?: string; en: number; tam1?: number; tam2?: number; color2?: string; y?: number};
+// Titular de una o dos líneas en Anton: la segunda, más grande y en el color del tono (`color2`); entra en `en2` si la
+// voz la dice después ("TAPA NEGRA =" … "VACA").
+export type Titulo = {l1: string; l2?: string; en: number; en2?: number; tam1?: number; tam2?: number; color2?: string; y?: number};
 export const altoTitulo = ({l2, tam1 = 110, tam2 = 190}: Titulo) => tam1 + (l2 ? 14 + tam2 : 0);
 
 export const TituloDoble: React.FC<{t: number; d: Titulo}> = ({t, d}) => {
-  const {l1, l2, en, tam1 = 110, tam2 = 190, color2, y = 250} = d;
+  const {l1, l2, en, en2 = en + 0.12, tam1 = 110, tam2 = 190, color2, y = 250} = d;
   return (
     <>
       <Linea txt={l1} t={t} en={en} y={y} tam={tam1} sombra />
-      {l2 && <Linea txt={l2} t={t} en={en + 0.12} y={y + tam1 + 14} tam={tam2} color={color2} sombra />}
+      {l2 && <Linea txt={l2} t={t} en={en2} y={y + tam1 + 14} tam={tam2} color={color2} sombra />}
     </>
   );
 };

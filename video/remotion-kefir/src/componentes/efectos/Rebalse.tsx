@@ -3,66 +3,69 @@ import {random} from 'remotion';
 import {cl, EO, rampa} from '../../anim';
 import {GRAVEDAD, KEFIR, KEFIR_SOMBRA} from './leche';
 
-type Props = {
-  t: number; x: number; y: number; // centro de la base del vaso
-  desde: number; llena: number; // el nivel sube desde `de` en `desde` hasta el borde en `llena`, y ahí rebalsa
-  de?: number; ancho?: number; alto?: number; chorritos?: number; semilla?: string; color?: string; sombra?: string;
-};
+// Vaso de la imagen sobre el que rebalsa: centro, borde (y, ancho), nivel del kéfir que ya trae y base (y, ancho).
+export type VasoReal = {x: number; borde: number; ancho: number; nivel: number; base: number; anchoBase: number};
+
+const VEL = 260; // px/s a los que baja un chorrito
 
 /*
-  Vaso de shot que se llena con el nivel ondulado (seno animado) y rebalsa: al llegar al borde la superficie se abomba,
-  bajan chorritos por fuera del vidrio (cada uno con su gota en la punta, que se suelta y cae) y se forma un charquito.
+  Rebalse sutil sobre el vaso real de una imagen (que no cambia de tamaño): desde `en - 0.4` el kéfir sube por dentro
+  del vidrio hasta el borde y en `en` asoma un domo sobre él; bajan chorritos finos, irregulares y semitransparentes por
+  fuera del vidrio (se ve el vaso detrás), su gota se suelta y cae, y crece un charquito al nivel de la base.
 */
-export const Rebalse: React.FC<Props> = ({t, x, y, desde, llena, de = 0.45, ancho = 170, alto = 230, chorritos = 6, semilla = 'rebalse', color = KEFIR, sombra = KEFIR_SOMBRA}) => {
+export const Rebalse: React.FC<{t: number; en: number; vaso: VasoReal; chorritos?: number; semilla?: string; color?: string; sombra?: string}> = ({
+  t, en, vaso, chorritos = 2, semilla = 'rebalse', color = KEFIR, sombra = KEFIR_SOMBRA,
+}) => {
+  const sube = rampa(t, en - 0.4, en, 0, 1, (k) => k * k);
+  if (sube <= 0) return null;
+  const {x, borde, ancho, nivel, base, anchoBase} = vaso;
   const id = `rebalse-${semilla}`;
-  const FONDO = alto * 0.2, PARED = 6, base = ancho * 0.78, tope = y - alto, piso = y - FONDO;
-  const mitadEn = (yy: number) => (base + ((ancho - base) * (y - yy)) / alto) / 2;
-  const nivel = de + (1 - de) * rampa(t, desde, llena, 0, 1, (k) => k * k);
-  const sup = piso - nivel * (piso - tope);
-  const domo = 18 * rampa(t, llena, llena + 0.3, 0, 1, EO);
-  const m = mitadEn(sup) - (nivel < 1 ? PARED : 0);
-  const superficie = Array.from({length: 13}, (_, i) => {
-    const u = i / 12;
-    const yy = sup + Math.sin(u * Math.PI * 3 + t * 9) * 3.5 - domo * Math.sin(u * Math.PI);
-    return `${(x - m + u * 2 * m).toFixed(1)} ${yy.toFixed(1)}`;
-  });
-  const liquido = `M${superficie.join(' L')} L${x + mitadEn(piso) - PARED} ${piso} L${x - mitadEn(piso) + PARED} ${piso} Z`;
-  const charco = rampa(t, llena + 0.5, llena + 2.5, 0, 1, EO);
+  const ry = ancho * 0.07;
+  const mitadEn = (y: number) => (anchoBase + ((ancho - anchoBase) * (base - y)) / (base - borde)) / 2 - 5; // por dentro del vidrio
+  const sup = nivel + (borde - nivel) * sube;
+  const domo = 14 * rampa(t, en, en + 0.35, 0, 1, EO);
+  const m = mitadEn(sup);
+  const charco = rampa(t, en + 0.6, en + 2.6, 0, 1, EO);
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none'}}>
       <defs>
         <linearGradient id={id} x1="0" x2="1">
           <stop offset="0" stopColor={sombra} />
-          <stop offset=".25" stopColor={color} />
+          <stop offset=".3" stopColor={color} />
           <stop offset=".7" stopColor="#FFFFFF" />
           <stop offset="1" stopColor={sombra} />
         </linearGradient>
       </defs>
-      {/* sombra, charquito y cuerpo del vaso */}
-      <ellipse cx={x + 4} cy={y + 6} rx={base * 0.7} ry={12} fill="rgba(0,0,0,.45)" style={{filter: 'blur(7px)'}} />
-      {charco > 0 && <ellipse cx={x} cy={y + 4} rx={base * (0.55 + charco * 0.45)} ry={10 + charco * 8} fill={color} opacity={0.95} />}
-      <path d={`M${x - ancho / 2} ${tope}L${x - base / 2} ${y}L${x + base / 2} ${y}L${x + ancho / 2} ${tope}Z`} fill="rgba(255,255,255,.12)" />
-      <path d={liquido} fill={`url(#${id})`} />
-      <path d={`M${x - base / 2 + 4} ${piso}L${x - base / 2} ${y}L${x + base / 2} ${y}L${x + base / 2 - 4} ${piso}Z`} fill="rgba(255,255,255,.28)" />
-      {/* bordes y reflejos del vidrio */}
-      <path d={`M${x - ancho / 2} ${tope}L${x - base / 2} ${y}`} stroke="rgba(255,255,255,.85)" strokeWidth="3.5" />
-      <path d={`M${x + ancho / 2} ${tope}L${x + base / 2} ${y}`} stroke="rgba(255,255,255,.6)" strokeWidth="3" />
-      <path d={`M${x - ancho / 2 + 16} ${tope + 24}L${x - base / 2 + 14} ${piso - 8}`} stroke="rgba(255,255,255,.5)" strokeWidth="7" strokeLinecap="round" />
-      <ellipse cx={x} cy={tope} rx={ancho / 2} ry={ancho * 0.07} fill="none" stroke="rgba(255,255,255,.9)" strokeWidth="3.5" />
-      {/* chorritos por fuera del vidrio, cada uno con su gota en la punta */}
+      {charco > 0 && <ellipse cx={x} cy={base} rx={anchoBase * (0.5 + charco * 0.35)} ry={6 + charco * 7} fill={color} opacity={0.8} />}
+      {/* el kéfir sube por dentro del vidrio y asoma en un domo sobre el borde */}
+      <path d={`M${x - m} ${sup} L${x - mitadEn(nivel)} ${nivel + ry * 0.6} L${x + mitadEn(nivel)} ${nivel + ry * 0.6} L${x + m} ${sup} Z`} fill={`url(#${id})`} opacity={0.9} />
+      <path d={`M${x - m} ${sup} Q${x} ${sup - domo * 2 - ry} ${x + m} ${sup} Q${x} ${sup + ry} ${x - m} ${sup} Z`} fill={color} opacity={0.95} />
+      <ellipse cx={x - m * 0.3} cy={sup - domo * 0.8} rx={m * 0.28} ry={ry * 0.3} fill="#FFFFFF" opacity={0.6} />
+      {/* chorritos finos e irregulares por fuera del vidrio, con su gota */}
       {Array.from({length: chorritos}, (_, i) => {
-        const r = random(`${semilla}-${i}`), sale = llena + 0.08 + r * 0.45, dt = t - sale;
+        const sale = en + 0.15 + random(`${semilla}-${i}`) * 0.45, dt = t - sale;
         if (dt <= 0) return null;
-        const u = (i + 0.5) / chorritos, gx = x - ancho / 2 + u * ancho;
-        const largo = Math.min(alto * (0.45 + random(`${semilla}-l${i}`) * 0.45), 320 * dt ** 1.4);
-        const grosor = 9 + random(`${semilla}-g${i}`) * 7;
-        const cae = dt - largo / 320 - 0.35; // la gota de la punta se suelta y cae hasta el piso
-        const yGota = tope + largo + (cae > 0 ? (GRAVEDAD * cae * cae) / 2 : 0);
+        const u = chorritos === 1 ? 0.5 : 0.16 + (i / (chorritos - 1)) * 0.68;
+        const lado = (u - 0.5) * 2, desdeX = x - ancho / 2 + u * ancho;
+        const tope = (base - borde) * (0.45 + random(`${semilla}-l${i}`) * 0.4);
+        const largo = Math.min(tope, VEL * dt ** 1.3);
+        const fase = random(`${semilla}-f${i}`) * 6;
+        // borde izquierdo y derecho del chorrito: sigue la pared (más inclinada a los lados), ondula y engrosa en la punta
+        const pts = Array.from({length: 12}, (_, k) => {
+          const s = (k / 11) * largo, y = borde + s;
+          const cx = desdeX + lado * ((ancho - anchoBase) / 2) * (s / (base - borde)) + Math.sin(s * 0.06 + fase) * 2.5;
+          const w = 2.4 + Math.sin(s * 0.09 + fase * 2) * 0.9 + (k > 8 ? (k - 8) * 0.9 : 0);
+          return [cx, y, w] as const;
+        });
+        const d = `M${pts.map(([cx, y, w]) => `${(cx - w).toFixed(1)} ${y.toFixed(1)}`).join(' L')} L${[...pts].reverse().map(([cx, y, w]) => `${(cx + w).toFixed(1)} ${y.toFixed(1)}`).join(' L')} Z`;
+        const [px, py] = pts[pts.length - 1];
+        const cae = dt - tope / VEL - 0.4;
+        const yGota = py + (cae > 0 ? (GRAVEDAD * cae * cae) / 2 : 0);
         return (
-          <React.Fragment key={i}>
-            <rect x={gx - grosor / 2} y={tope - 4} width={grosor} height={largo + 4} rx={grosor / 2} fill={color} stroke={sombra} strokeWidth="1.5" />
-            {yGota < y && <ellipse cx={gx} cy={yGota} rx={grosor * 0.75} ry={grosor * (cae > 0 ? 1.1 : 0.8)} fill={color} stroke={sombra} strokeWidth="1.5" opacity={cl((y - yGota) / 30)} />}
-          </React.Fragment>
+          <g key={i} opacity={0.72}>
+            <path d={d} fill={color} />
+            {yGota < base && <ellipse cx={px} cy={yGota + 3} rx={4.5} ry={cae > 0 ? 6.5 : 5} fill={color} opacity={cl((base - yGota) / 30)} />}
+          </g>
         );
       })}
     </svg>

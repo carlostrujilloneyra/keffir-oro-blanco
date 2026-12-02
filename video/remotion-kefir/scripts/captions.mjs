@@ -76,7 +76,7 @@ const arreglos = {
     '941-462-492.': [['941', 38.84, 39.65], ['462', 39.7, 40.18], ['492.', 40.36, 41.2]],
     'Trialferi.': [['TRIALFERI.']],
   },
-  // voz-natural-vaca-cabra-espaciada (+0.9 s antes de "¿Primera vez?"). Las claves `texto@inicio` corrigen una sola aparición
+  // voz-natural-vaca-cabra-espaciada (+4.114 s antes de "¿Primera vez?" y +1.071 s antes de "Con granola"). Las claves `texto@inicio` corrigen una sola aparición
   // de una palabra repetida ("negra" del cierre). Los grupos del número salen de los silencios de la voz espaciada.
   'natural-vaca-cabra': {
     'Primero,': [['Primero:']],
@@ -84,15 +84,15 @@ const arreglos = {
     'Tercero,': [['Tercero:']],
     Yel: [['Y', 17.62, 17.72], ['el', 17.72, 17.82]],
     '100%': [['100 %']],
-    'quirúrgico.¿Primera': [['quirúrgico.', 37.09, 37.86], ['¿Primera', 39.02, 39.46]],
+    'quirúrgico.¿Primera': [['quirúrgico.', 37.09, 37.86], ['¿Primera', 42.234, 42.674]],
     'granolas,': [['granola,']],
-    'lotes.¿Separa': [['lotes.', 49.29, 49.73], ['Separa', 49.94, 50.34]],
+    'lotes.¿Separa': [['lotes.', 53.575, 54.015], ['Separa', 54.225, 54.625]],
     'hoy?': [['hoy.']],
     'Comenta,': [['Comenta:']],
-    'negra@51.95': [['¿negra']],
+    'negra@56.235': [['¿negra']],
     'dorada,': [['dorada?']],
-    '941-462-492.': [['941', 54.43, 55.0], ['462', 55.13, 56.0], ['492.', 56.18, 57.11]],
-    'Trialferi,': [['TRIALFERI...', 57.34, 57.95]],
+    '941-462-492.': [['941', 58.715, 59.285], ['462', 59.415, 60.285], ['492.', 60.465, 61.395]],
+    'Trialferi,': [['TRIALFERI...', 61.625, 62.235]],
   },
 };
 

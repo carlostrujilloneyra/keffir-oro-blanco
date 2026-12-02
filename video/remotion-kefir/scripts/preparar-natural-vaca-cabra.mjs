@@ -49,12 +49,12 @@ for (const f of ['franja-vaca', 'franja-cabra']) {
   3) Música (65 s, 112 BPM, compás de 2.1436 s): golpe inicial en 0, parte suave (6–23 s), groove desde 23.526 (A: 8 compases
   hasta 40.675 · B: 7 compases hasta 55.68) y compás final (55.68: tres golpes, el último en 56.75).
   Video: el golpe inicial abre el gancho ("¿Tapa negra"), el groove entra en 1.38 (el corte a la tapa dorada) y se arma
-  A + B + A + B[4 compases] = 27 compases, así el compás final empieza en 59.26 y su último golpe cae en 60.33, justo
-  después de "…con nosotros" (59.99 en la voz espaciada).
+  A + B + A + B[6 compases] = 29 compases, así el compás final empieza en 63.51 y su último golpe cae en 64.58, justo
+  después de "…con nosotros" (64.28 en la voz espaciada).
 */
 const musica = path.join(A, 'sfx/musica-natural-vaca-cabra.mp3'), musicaEdit = path.join(raiz, 'public/audio/musica-natural-vaca-cabra-edit.wav');
 if (!vigente(musicaEdit, musica)) {
-  const TRAMOS = [[0, 1.38], [23.526, 55.68], [23.526, 40.675], [40.675, 49.249], [55.68, 65.04]];
+  const TRAMOS = [[0, 1.38], [23.526, 55.68], [23.526, 40.675], [40.675, 53.536], [55.68, 65.04]];
   const f = TRAMOS.map(([a, b], i) => `[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS[t${i}]`);
   let previo = 't0';
   for (let i = 1; i < TRAMOS.length; i++) {

@@ -24,8 +24,10 @@ const VOCES = {
     ['¿Dudas o pedidos?', 29.0, 1.1], // 0.5 + 0.6
     ['Trialferi', 34.3, 0.6], // 0.3 + 0.3: "nosotros" termina 1.2 s antes del golpe final de la música (44.0)
   ]},
-  // la voz ya trae sus pausas (con emociones): solo se alarga la de "¿Primera vez?" para que la tabla dure ≥ 2.5 s
-  'natural-vaca-cabra': {voz: 'voz-natural-vaca-cabra', frases: [['¿Primera vez?', 37.99, 0.9]]},
+  // la voz ya trae sus pausas (con emociones): se alarga la de "¿Primera vez?" (6 golpes + 0.9 s), para que "LISTO" se vea
+  // 1.5 s al cerrar "…acero quirúrgico" y la tabla dure ≥ 2.5 s, y la de "Con granola" (2 golpes), para que "Y en la noche"
+  // se lea 1.5 s antes del corte al desayuno
+  'natural-vaca-cabra': {voz: 'voz-natural-vaca-cabra', frases: [['¿Primera vez?', 37.99, 4.114], ['Con granola', 42.35, 1.071]]},
 };
 const producto = process.argv[2] ?? 'frutos-bosque';
 if (!VOCES[producto]) throw new Error(`Uso: node scripts/espaciar-voz.mjs <${Object.keys(VOCES).join('|')}>`);
