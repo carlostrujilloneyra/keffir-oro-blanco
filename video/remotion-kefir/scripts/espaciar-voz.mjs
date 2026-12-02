@@ -30,11 +30,13 @@ const VOCES = {
   // 1.5 s al cerrar "…acero quirúrgico" y la tabla dure ≥ 2.5 s, y la de "Con granola" (2 golpes), para que "Y en la noche"
   // se lea 1.5 s antes del corte al desayuno
   'natural-vaca-cabra': {voz: 'voz-natural-vaca-cabra', frases: [['¿Primera vez?', 37.99, 4.114], ['Con granola', 42.35, 1.071]]},
-  // variante EcoCultivo: la misma voz hasta "…separa el tuyo hoy." y el final nuevo de la tienda. Pausas del final: un golpe
-  // antes de "Comenta" ("Tienda 577" se lee 1.5 s antes del corte al cierre) y la de "Bio Tienda EcoCultivo", que deja el
-  // golpe final de la música 0.3 s después de "…te cuida"
+  // variante EcoCultivo: la misma voz hasta "…separa el tuyo hoy." y el final nuevo de la tienda ("escríbenos"; el archivo se
+  // recortó de "…conarranque", que empieza con la frase de arranque, justo antes de "¿Y dónde los encuentras?"). Las pausas
+  // del final suman 1.864 s para que el golpe de la música (77.433) caiga 0.31 s después de "…te cuida": 0.2 s antes de "Aquí
+  // mismo" (el corte al mapa, en el golpe 57.082, queda 0.19 s antes de la palabra), 0.696 s antes de "Comenta" (el corte al
+  // cierre, en el golpe 67.258, queda 0.2 s antes) y 0.968 s antes del último "Bio Tienda EcoCultivo"
   'natural-vaca-cabra-ecocultivo': {voz: 'voz-natural-vaca-cabra', salida: 'voz-natural-vaca-cabra-ecocultivo', frases: [['¿Primera vez?', 37.99, 4.114], ['Con granola', 42.35, 1.071]],
-    final: {voz: 'voz-natural-vaca-cabra-final-ecocultivo', tras: ['¿Y dónde los encuentras?', 50.2], frases: [['Comenta', 11.37, 0.5357], ['Bio Tienda EcoCultivo', 18.2, 0.6]]}},
+    final: {voz: 'voz-natural-vaca-cabra-final-ecocultivo', tras: ['¿Y dónde los encuentras?', 50.2], frases: [['Aquí mismo', 1.55, 0.2], ['Comenta', 11.0, 0.696], ['Bio Tienda EcoCultivo', 17.6, 0.968]]}},
 };
 const producto = process.argv[2] ?? 'frutos-bosque';
 if (!VOCES[producto]) throw new Error(`Uso: node scripts/espaciar-voz.mjs <${Object.keys(VOCES).join('|')}>`);

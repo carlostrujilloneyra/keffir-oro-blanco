@@ -94,7 +94,7 @@ const arreglos = {
     '941-462-492.': [['941', 58.715, 59.285], ['462', 59.415, 60.285], ['492.', 60.465, 61.395]],
     'Trialferi,': [['TRIALFERI...', 61.625, 62.235]],
   },
-  // voz-natural-vaca-cabra-ecocultivo-espaciada: la de arriba hasta "hoy." y el final de la tienda (scripts/espaciar-voz.mjs).
+  // voz-natural-vaca-cabra-ecocultivo-espaciada: la de arriba hasta "hoy." y el final de la tienda, con "escríbenos" (scripts/espaciar-voz.mjs).
   // Los cortes de palabras pegadas, los grupos del número y el fin de "cuida" salen de los silencios de la voz final.
   'natural-vaca-cabra-ecocultivo': {
     'Primero,': [['Primero:']],
@@ -109,14 +109,15 @@ const arreglos = {
     Biotienda: [['Bio Tienda']],
     'Ecocultivo.': [['EcoCultivo...']],
     'Surquillo.': [['Surquillo...']],
-    Cayel: [['calle', 62.22, 62.4], ['El', 62.4, 62.5]],
-    '1159.': [['1159...']],
-    '577.': [['577.', 65.58, 66.62]],
-    'Comenta,¿negra': [['Comenta:', 67.435, 67.957], ['¿negra', 68.147, 68.616]],
-    Yescríbeles: [['Y', 69.627, 69.75], ['escríbeles', 69.75, 70.626]],
-    '950-172-732.': [['950', 70.926, 71.63], ['172', 71.82, 72.729], ['732.', 72.876, 74.009]],
+    Cayel: [['calle', 61.97, 62.15], ['El', 62.15, 62.31]],
+    '1159,': [['1159...']],
+    tienda: [['Tienda']],
+    '577.': [['577.', 65.31, 66.43]],
+    'Comenta,¿negra': [['Comenta:', 67.476, 67.95], ['¿negra', 68.124, 68.626]],
+    Yescríbenos: [['Y', 69.546, 69.67], ['escríbenos', 69.67, 70.636]],
+    '950-172-732.': [['950', 70.846, 71.533], ['172', 71.728, 72.581], ['732.', 72.732, 73.773]],
     Te: [['te']],
-    'cuida.': [['cuida.', 76.686, 77.125]],
+    'cuida.': [['cuida.', 76.894, 77.12]],
   },
 };
 

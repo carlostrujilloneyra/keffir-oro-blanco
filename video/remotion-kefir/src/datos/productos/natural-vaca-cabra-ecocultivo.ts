@@ -14,12 +14,12 @@ import type {Efecto, VideoEscenasDatos} from './tipos';
   (preparar-natural-vaca-cabra.mjs), la misma rejilla de 112 BPM: golpes en 55.476 + k · 0.5356; golpe final en 77.44.
 */
 const F = {
-  // mapa: corte en el golpe de la pausa antes de "Aquí mismo" (57.26). "en la Bio Tienda" 58.11 · "EcoCultivo" 59.11 ·
-  // "Mercado" 60.06 · "San Felipe" 60.38 · "calle El Carmen" 62.22 · "número" 63.23 · "1159" 63.88 · "Tienda" 64.92 · "577" fin 66.62
-  e12: 57.083, baja: 58.15, ruta: 59.0, tarjeta: 60.06, mercado: 60.16, sanFelipe: 60.38, carmen: 62.2, numero: 63.23, tienda: 64.92,
-  // cierre: corte en el golpe de la pausa antes de "Comenta" (67.44): "¿negra" 68.15 · "Y escríbeles" 69.63 · 950 / 172 / 732 ·
-  // "Bio Tienda EcoCultivo" 74.84 · "te cuida" 76.61–77.12 · golpe final de la música 77.44
-  e13: 67.26, comenta: 67.44, preguntaEn: 67.95, negra: 68.15, escribe: 69.63, grupos: [[70.926, 71.63], [71.82, 72.729], [72.876, 74.009]] as [number, number][], marca: 74.84, cuida: 76.61, golpeFinal: 77.44,
+  // mapa: corte en el golpe de la pausa antes de "Aquí mismo" (57.30). "en la Bio Tienda" 58.09 · "EcoCultivo" 59.09 ·
+  // "Mercado" 59.90 · "San Felipe" 60.28 · "calle El Carmen" 61.97 · "número" 62.96 · "1159" 63.58 · "Tienda" 64.63 · "577" fin 66.43
+  e12: 57.083, baja: 58.13, ruta: 58.98, tarjeta: 59.9, mercado: 60.0, sanFelipe: 60.28, carmen: 61.95, numero: 62.96, tienda: 64.63,
+  // cierre: corte en el golpe de la pausa antes de "Comenta" (67.48): "¿negra" 68.12 · "Y escríbenos" 69.55 · 950 / 172 / 732 ·
+  // "Bio Tienda EcoCultivo" 74.99 · "te cuida" 76.60–77.12 · golpe final de la música 77.433
+  e13: 67.26, comenta: 67.44, preguntaEn: 67.95, negra: 68.12, escribe: 69.54, grupos: [[70.846, 71.533], [71.728, 72.581], [72.732, 73.773]] as [number, number][], marca: 74.99, cuida: 76.6, golpeFinal: 77.44,
 };
 const DORADO = C.dorado; // `dorado` de tema.ts (PALETAS.dorado.luz)
 
@@ -65,7 +65,7 @@ export const naturalVacaCabraEcocultivo: VideoEscenasDatos = {
     },
     {
       // fase A: "Comenta" (cinta) y "¿Negra o dorada?" (entra al terminar "Comenta:", 0.2 s antes de "¿negra", para leerse
-      // 1.5 s); fase B en "Y escríbeles": la pregunta sale corta, crece el logo con "Encuéntralos en EcoCultivo" y entran
+      // 1.5 s); fase B en "Y escríbenos": la pregunta sale corta, crece el logo con "Encuéntralos en EcoCultivo" y entran
       // dirección, WhatsApp y el número, cada grupo con su palabra. Remate en "Bio Tienda EcoCultivo… te cuida": brillo
       // en el logo y línea de luz; y un pulso corto (0.3 s) en el logo y el número con el golpe final de la música (77.44)
       id: '13-cierre-tienda', tipo: 'CierreTienda', inicio: F.e13, transicion: 'flash', color: DORADO,

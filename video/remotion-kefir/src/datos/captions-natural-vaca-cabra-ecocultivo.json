@@ -869,254 +869,254 @@
  },
  {
   "text": " ¿Y",
-  "startMs": 55460,
+  "startMs": 55450,
   "endMs": 55530,
-  "timestampMs": 55495,
+  "timestampMs": 55490,
   "confidence": null
  },
  {
   "text": " dónde",
-  "startMs": 55570,
-  "endMs": 55900,
-  "timestampMs": 55735,
+  "startMs": 55530,
+  "endMs": 55880,
+  "timestampMs": 55705,
   "confidence": null
  },
  {
   "text": " los",
-  "startMs": 55900,
-  "endMs": 56120,
-  "timestampMs": 56010,
+  "startMs": 55880,
+  "endMs": 56080,
+  "timestampMs": 55980,
   "confidence": null
  },
  {
   "text": " encuentras?",
-  "startMs": 56120,
-  "endMs": 56900,
-  "timestampMs": 56510,
+  "startMs": 56100,
+  "endMs": 57030,
+  "timestampMs": 56565,
   "confidence": null
  },
  {
   "text": " Aquí",
-  "startMs": 57260,
-  "endMs": 57470,
-  "timestampMs": 57365,
+  "startMs": 57300,
+  "endMs": 57540,
+  "timestampMs": 57420,
   "confidence": null
  },
  {
   "text": " mismo,",
-  "startMs": 57470,
-  "endMs": 58110,
+  "startMs": 57540,
+  "endMs": 58040,
   "timestampMs": 57790,
   "confidence": null
  },
  {
   "text": " en",
-  "startMs": 58110,
-  "endMs": 58210,
-  "timestampMs": 58160,
+  "startMs": 58090,
+  "endMs": 58240,
+  "timestampMs": 58165,
   "confidence": null
  },
  {
   "text": " la",
-  "startMs": 58270,
-  "endMs": 58410,
-  "timestampMs": 58340,
+  "startMs": 58240,
+  "endMs": 58380,
+  "timestampMs": 58310,
   "confidence": null
  },
  {
   "text": " Bio Tienda",
-  "startMs": 58410,
-  "endMs": 59080,
-  "timestampMs": 58745,
+  "startMs": 58390,
+  "endMs": 59010,
+  "timestampMs": 58700,
   "confidence": null
  },
  {
   "text": " EcoCultivo...",
-  "startMs": 59110,
-  "endMs": 59910,
-  "timestampMs": 59510,
+  "startMs": 59090,
+  "endMs": 59830,
+  "timestampMs": 59460,
   "confidence": null
  },
  {
   "text": " Mercado",
-  "startMs": 60060,
-  "endMs": 60380,
-  "timestampMs": 60220,
+  "startMs": 59900,
+  "endMs": 60280,
+  "timestampMs": 60090,
   "confidence": null
  },
  {
   "text": " San",
-  "startMs": 60380,
-  "endMs": 60550,
-  "timestampMs": 60465,
+  "startMs": 60280,
+  "endMs": 60460,
+  "timestampMs": 60370,
   "confidence": null
  },
  {
   "text": " Felipe,",
-  "startMs": 60570,
-  "endMs": 61110,
-  "timestampMs": 60840,
+  "startMs": 60470,
+  "endMs": 60980,
+  "timestampMs": 60725,
   "confidence": null
  },
  {
   "text": " en",
-  "startMs": 61110,
-  "endMs": 61240,
-  "timestampMs": 61175,
+  "startMs": 60980,
+  "endMs": 61100,
+  "timestampMs": 61040,
   "confidence": null
  },
  {
   "text": " Surquillo...",
-  "startMs": 61240,
-  "endMs": 62070,
-  "timestampMs": 61655,
+  "startMs": 61100,
+  "endMs": 61910,
+  "timestampMs": 61505,
   "confidence": null
  },
  {
   "text": " calle",
-  "startMs": 62220,
-  "endMs": 62400,
-  "timestampMs": 62310,
+  "startMs": 61970,
+  "endMs": 62150,
+  "timestampMs": 62060,
   "confidence": null
  },
  {
   "text": " El",
-  "startMs": 62400,
-  "endMs": 62500,
-  "timestampMs": 62450,
+  "startMs": 62150,
+  "endMs": 62310,
+  "timestampMs": 62230,
   "confidence": null
  },
  {
   "text": " Carmen,",
-  "startMs": 62500,
-  "endMs": 63170,
-  "timestampMs": 62835,
+  "startMs": 62310,
+  "endMs": 62960,
+  "timestampMs": 62635,
   "confidence": null
  },
  {
   "text": " número",
-  "startMs": 63230,
-  "endMs": 63560,
-  "timestampMs": 63395,
+  "startMs": 62960,
+  "endMs": 63300,
+  "timestampMs": 63130,
   "confidence": null
  },
  {
   "text": " 1159...",
-  "startMs": 63880,
-  "endMs": 64790,
-  "timestampMs": 64335,
+  "startMs": 63580,
+  "endMs": 64630,
+  "timestampMs": 64105,
   "confidence": null
  },
  {
   "text": " Tienda",
-  "startMs": 64920,
-  "endMs": 65580,
-  "timestampMs": 65250,
+  "startMs": 64630,
+  "endMs": 65240,
+  "timestampMs": 64935,
   "confidence": null
  },
  {
   "text": " 577.",
-  "startMs": 65580,
-  "endMs": 66620,
-  "timestampMs": 66100,
+  "startMs": 65310,
+  "endMs": 66430,
+  "timestampMs": 65870,
   "confidence": null
  },
  {
   "text": " Comenta:",
-  "startMs": 67435,
-  "endMs": 67957,
-  "timestampMs": 67696,
+  "startMs": 67476,
+  "endMs": 67950,
+  "timestampMs": 67713,
   "confidence": null
  },
  {
   "text": " ¿negra",
-  "startMs": 68147,
-  "endMs": 68616,
-  "timestampMs": 68382,
+  "startMs": 68124,
+  "endMs": 68626,
+  "timestampMs": 68375,
   "confidence": null
  },
  {
   "text": " o",
-  "startMs": 68616,
-  "endMs": 68686,
+  "startMs": 68626,
+  "endMs": 68676,
   "timestampMs": 68651,
   "confidence": null
  },
  {
   "text": " dorada?",
-  "startMs": 68686,
-  "endMs": 69526,
-  "timestampMs": 69106,
+  "startMs": 68706,
+  "endMs": 69486,
+  "timestampMs": 69096,
   "confidence": null
  },
  {
   "text": " Y",
-  "startMs": 69627,
-  "endMs": 69750,
-  "timestampMs": 69689,
+  "startMs": 69546,
+  "endMs": 69670,
+  "timestampMs": 69608,
   "confidence": null
  },
  {
-  "text": " escríbeles",
-  "startMs": 69750,
-  "endMs": 70626,
-  "timestampMs": 70188,
+  "text": " escríbenos",
+  "startMs": 69670,
+  "endMs": 70636,
+  "timestampMs": 70153,
   "confidence": null
  },
  {
   "text": " al",
-  "startMs": 70706,
-  "endMs": 70886,
-  "timestampMs": 70796,
+  "startMs": 70636,
+  "endMs": 70846,
+  "timestampMs": 70741,
   "confidence": null
  },
  {
   "text": " 950",
-  "startMs": 70926,
-  "endMs": 71630,
-  "timestampMs": 71278,
+  "startMs": 70846,
+  "endMs": 71533,
+  "timestampMs": 71190,
   "confidence": null
  },
  {
   "text": " 172",
-  "startMs": 71820,
-  "endMs": 72729,
-  "timestampMs": 72274,
+  "startMs": 71728,
+  "endMs": 72581,
+  "timestampMs": 72155,
   "confidence": null
  },
  {
   "text": " 732.",
-  "startMs": 72876,
-  "endMs": 74009,
-  "timestampMs": 73443,
+  "startMs": 72732,
+  "endMs": 73773,
+  "timestampMs": 73253,
   "confidence": null
  },
  {
   "text": " Bio Tienda",
-  "startMs": 74836,
-  "endMs": 75456,
-  "timestampMs": 75146,
+  "startMs": 74994,
+  "endMs": 75564,
+  "timestampMs": 75279,
   "confidence": null
  },
  {
   "text": " EcoCultivo...",
-  "startMs": 75456,
-  "endMs": 76276,
-  "timestampMs": 75866,
+  "startMs": 75574,
+  "endMs": 76344,
+  "timestampMs": 75959,
   "confidence": null
  },
  {
   "text": " te",
-  "startMs": 76626,
-  "endMs": 76686,
-  "timestampMs": 76656,
+  "startMs": 76604,
+  "endMs": 76894,
+  "timestampMs": 76749,
   "confidence": null
  },
  {
   "text": " cuida.",
-  "startMs": 76686,
-  "endMs": 77125,
-  "timestampMs": 76906,
+  "startMs": 76894,
+  "endMs": 77120,
+  "timestampMs": 77007,
   "confidence": null
  }
 ]
