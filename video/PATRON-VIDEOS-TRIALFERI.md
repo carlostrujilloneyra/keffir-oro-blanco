@@ -31,7 +31,8 @@
 3. Imágenes IA (ElevenLabs Seedream 5.5, 9:16, 2K, 2 generaciones, @image 1 = foto real de frente, @image 2 = Logo.png, texto completo de la etiqueta en el prompt): gancho (1–5), botella heroica, textura/uso, tema de la objeción, ficha de frente centrada, cierre con mitad superior vacía. Si el logo sale mal → prompt de **edición** con texto completo (funciona a la primera).
 4. Voz Renata v4 (estab. 50 %, simil. 75 %, style 10 %, speed 0.95), música 0:45 (ElevenLabs Music), SFX reutilizables de `assets/sfx/`.
 
-## 4. Flujo de trabajo (ahorra tokens)
+## 4. Flujo de trabajo (ahorra tokens) · método probado en `videos/natural-vaca-cabra/HISTORIAL.md`
+0. Carpeta `videos/<producto>/` con `GUION.md`, `PROMPTS.md`, `PROMPT-CLAUDE-CODE.md` (copiar el del último video y cambiar rutas) y al final `HISTORIAL.md`.
 1. Brief + guion con hooks (chat con Doc) → `GUION-<PRODUCTO>.md`.
 2. Generar recursos en ElevenLabs y validarlos con Doc (Doc los guarda en la carpeta).
 3. Claude Code: duplicar la composición plantilla con los datos del nuevo producto → **checkpoint** de 4–6 fotogramas → storyboard (sin analizarlo) + 720p → ajustes → render final + still + commit.
