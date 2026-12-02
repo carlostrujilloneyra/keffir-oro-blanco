@@ -23,6 +23,7 @@
 - **Fotos reales:** completas (no recortadas), grade natural, degradado vino arriba/abajo. La botella recortada de fotos de celular **no funciona** junto a la IA.
 - **Subtítulos:** pastilla del frutado, misma altura; ocultos en el gancho y la ficha; ninguno sobre la escena siguiente.
 - **Paleta por producto:** fondo oscuro del color del sabor (vino `#22101A` en frutos del bosque) + rosa/blanco en títulos.
+- **Silencios:** toda variante nueva debe registrarse en `src/datos/silencios.json` (correr `node scripts/silencios.mjs`) antes de mezclar; sin su entrada, `mezcla.mjs` falla con "silencios is not iterable" (necesita agregarla a `scripts/variantes.mjs` antes).
 - **Contenido:** sin precios ni envíos. Los beneficios de salud están permitidos (decisión de Carlos, dic 2026), además de las frases de la etiqueta.
 
 ## 3. Checklist de recursos por video

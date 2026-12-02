@@ -18,7 +18,8 @@ import {useTramo} from './comun';
   - `pregunta` (opcional): titular que ocupa el sitio del logo y la llamada hasta que entra el logo (sale en `cambio`).
   - `cinta` (opcional): sale en `escribe`, donde entran la dirección y el WhatsApp.
   - `limpio`: fondo parejo sin grano (el de las variantes EcoCultivo); sin indicar, el que dé el video.
-  - `remate` (opcional): segundo en que la voz vuelve a decir la tienda: pulso de brillo en el logo.
+  - `remate` (opcional): pulsos de brillo en el logo (uno por `en`: la voz vuelve a decir la tienda, el golpe final de la música).
+    `dur` = duración del pulso (0.76 s por defecto), `fuerza` = intensidad (1 por defecto) y `numero` = el número también brilla.
 */
 export type CierreTiendaProps = {
   tono: Tono;
@@ -34,7 +35,7 @@ export type CierreTiendaProps = {
   numero: {txt: string; grupos: number[]}; // "950 172 732" y el segundo en que la voz dice cada grupo
   luz: number;
   acento: string;
-  remate?: number;
+  remate?: {en: number; dur?: number; fuerza?: number; numero?: boolean}[];
 };
 
 const LOGO = 372;
@@ -75,7 +76,10 @@ export const CierreTienda: React.FC<CierreTiendaProps> = ({tono, limpio, pie, lo
   const yCta = 410 - (cta.lineas.length * tam + (cta.lineas.length - 1) * 10) / 2;
   const centroLogo = [SEGURA.x0 - 12 + LOGO / 2, 232 + LOGO / 2];
   const cueGrupo = numero.grupos;
-  const brilla = remate === undefined ? 0 : pulso(t, remate, 0.06, 0.7);
+  // cada pulso sube en 0.06 s y baja el resto de su duración (los dos suman 0.76 s por defecto: 0.06 + 0.7)
+  const pulsos = (remate ?? []).map((r) => ({p: pulso(t, r.en, 0.06, (r.dur ?? 0.76) - 0.06) * (r.fuerza ?? 1), numero: !!r.numero}));
+  const brilla = Math.max(0, ...pulsos.map((x) => x.p));
+  const brillaNumero = Math.max(0, ...pulsos.filter((x) => x.numero).map((x) => x.p));
   return (
     <AbsoluteFill>
       <ConFondo limpio={limpio}>
@@ -116,11 +120,11 @@ export const CierreTienda: React.FC<CierreTiendaProps> = ({tono, limpio, pie, lo
       <Dato t={t} en={escribe - 0.02} y={680} tam={40}>
         <span style={{display: 'flex', alignItems: 'center', gap: 16}}><IconoWhatsApp tam={48} />{whatsapp}</span>
       </Dato>
-      <div style={{position: 'absolute', left: SEGURA.x0, top: 744, display: 'flex', gap: 32, fontFamily: FUENTE.anton, fontSize: 156, lineHeight: 1, opacity: cl(llega * 2.5), scale: `${1.28 - llega * 0.28 + golpe * 0.03}`, transformOrigin: '0 60%'}}>
+      <div style={{position: 'absolute', left: SEGURA.x0, top: 744, display: 'flex', gap: 32, fontFamily: FUENTE.anton, fontSize: 156, lineHeight: 1, opacity: cl(llega * 2.5), scale: `${1.28 - llega * 0.28 + golpe * 0.03 + brillaNumero * 0.025}`, transformOrigin: '0 60%'}}>
         {numero.txt.split(' ').map((g, i) => (
           // cada grupo se enciende cuando la voz lo dice (antes queda atenuado)
           <span key={i} style={{color: acento, scale: `${1 + pulso(t, cueGrupo[i], 0.12, 0.6) * 0.06}`, transformOrigin: '50% 70%', opacity: 0.5 + rampa(t, cueGrupo[i] - 0.05, cueGrupo[i] + 0.15) * 0.5,
-            textShadow: `0 0 ${10 + pulso(t, cueGrupo[i], 0.12, 0.9) * 40}px ${acento}`}}>{g}</span>
+            textShadow: `0 0 ${10 + pulso(t, cueGrupo[i], 0.12, 0.9) * 40 + brillaNumero * 44}px ${acento}`}}>{g}</span>
         ))}
       </div>
       <Destello t={t} en={escribe} color={acento} fuerza={0.22} />

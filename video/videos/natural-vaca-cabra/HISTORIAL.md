@@ -34,3 +34,5 @@
 - Mismo video hasta "…separa el tuyo hoy." + `MapaTienda` y `CierreTienda` (biblioteca, datos de la tienda en `src/datos/tiendas/ecocultivo.ts`); voz final generada con la frase anterior y recortada, pegada con `espaciar-voz.mjs`.
 - El cierre promociona a la tienda: logo de EcoCultivo con "Y escríbeles", remate de brillo en "Bio Tienda EcoCultivo… te cuida"; la tarjeta del mapa lleva el logo y se abre antes del pin.
 - Detalle y decisiones: `VARIANTE-ECOCULTIVO.md`. Los videos EcoCultivo anteriores se verificaron idénticos con 68 stills antes/después.
+- Pulso visual del golpe final (77.44 s): brillo de 0.3 s en el logo y el número (`remate` de `CierreTienda`, ahora una lista de pulsos). Render final 1080 en `remotion-kefir/out/kefir-natural-vaca-cabra-ecocultivo.mp4` (sin versión sin música).
+- **Toda variante nueva debe registrarse en `silencios.json` (correr `silencios.mjs`) antes de mezclar**; se nos pasó en esta variante y `mezcla.mjs` falló con "silencios is not iterable".
