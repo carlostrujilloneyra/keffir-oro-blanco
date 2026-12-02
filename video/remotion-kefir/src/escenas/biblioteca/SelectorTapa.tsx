@@ -46,7 +46,7 @@ export const SelectorTapa: React.FC<SelectorTapaProps> = ({fondo, fondoColor, fo
           <div style={{fontSize: 128, marginTop: 6}}>{sticker.lineas[1].toUpperCase()}</div>
         </div>
       )}
-      <SelectorMuestras t={t} en={selector.en} muestras={selector.muestras} de={selector.de} a={selector.a} cambio={selector.cambio} cx={540} y={1236} />
+      <SelectorMuestras t={t} en={selector.en} muestras={selector.muestras} de={selector.de} a={selector.a} cambio={selector.cambio} cx={540} y={1222} />
     </AbsoluteFill>
   );
 };

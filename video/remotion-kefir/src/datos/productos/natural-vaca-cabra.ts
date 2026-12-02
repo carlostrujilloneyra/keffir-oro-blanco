@@ -25,7 +25,7 @@ const T = {
   // 4 · cabra: "Segundo" 13.21 · "tapa dorada" 13.87 · "libre pastoreo" 16.38–17.6 · "se digiere más fácil" 19.05–20.49
   e4: 13.167, salto: 13.3, tituloCabra: 13.85, tarjetaCabra: 14.9, pastoreo: [16.35, 17.4] as [number, number], saleTarjeta: 17.75, facil: 18.4,
   // 5 · probióticos: "100 % kéfir natural" 22.26 · "vivo" 24.2 · "probióticos" 25.35 · "fortalecen tu microbiota" 26.41
-  e5: 20.665, cien: 22.1, vivos: 24.15, orbita: 24.2, microbiota: 26.35,
+  e5: 20.665, cien: 21.9, vivos: 24.15, orbita: 24.2, microbiota: 26.35,
   // 6 · lactosa: "bajos en lactosa" 28.37 · "la fermentación hace el trabajo" 29.94–31.9
   e6: 28.162, lactosa: 28.3, fermentacion: 30.0,
   // 7 · proceso: "Sin azúcar" 32.11 · "sin conservantes" 33.31 · "pasteurizados" 34.81 · "nosotros" 35.65
@@ -80,7 +80,7 @@ const EFECTOS: Efecto[] = [
   ['woosh', T.e6 - 0.22, 0.08], ['burbujas-vivas', T.lactosa, 0.14, 2.4, 0.3], ['pop', T.lactosa, 0.12], ['pop', T.fermentacion, 0.12],
   // 7 · la línea de luz enciende los chips y los pasos y termina en el check
   ['woosh', T.e7 - 0.2, 0.15], ['trazo-luz', T.e7 + 0.04, 0.2, 2.0, 0.2], ['check', T.azucar, 0.2], ['check', T.conservantes, 0.2],
-  ['trazo-luz', T.olla - 0.6, 0.16, 1.5, 0.3], ['pop', T.olla, 0.14], ['pop', T.botella, 0.14], ['check', T.listo, 0.3],
+  ['trazo-luz', T.olla - 0.6, 0.16, 1.5, 0.3], ['pop', T.olla, 0.14], ['pop', T.botella, 0.14], ['check', T.listo, 0.42],
   // 8 · whip a la tabla y una fila por golpe suave
   ['whip', T.e8 - 0.14, 0.3], ...[0, 1, 2, 3, 4, 5].map((i): Efecto => ['pop', T.filas + i * 0.14, 0.08]),
   // 9 · ola de leche, destape, vertido y el reloj que adelanta a la noche
@@ -93,7 +93,7 @@ const EFECTOS: Efecto[] = [
   // 12 · cierre: zoom, "Comenta", número tecleado y el logo brilla con "TRIALFERI"
   ['woosh', T.e12 - 0.26, 0.17], ['impacto', T.e12 - 0.02, 0.28], ['sticker-pop', T.comenta, 0.2], ['pop', T.negraDorada, 0.12], ['woosh', T.cambio - 0.15, 0.1], ['pop', T.whatsapp, 0.12],
   ...T.grupos.map(([a, b]): Efecto => ['teclado-rapido', a, 0.2, b - a + 0.05]),
-  ['brillo-luz', T.marca - 0.08, 0.26], ['impacto', T.marca - 0.02, 0.3],
+  ['brillo-luz', T.marca - 0.08, 0.26], ['impacto', T.marca - 0.02, 0.3], ['vertido-kefir', T.marca - 0.3, 0.14, 1.2, 0.2],
 ];
 
 export const naturalVacaCabra: VideoEscenasDatos = {
@@ -160,11 +160,12 @@ export const naturalVacaCabra: VideoEscenasDatos = {
       id: '05-probioticos', tipo: 'GrillaOrbita', inicio: T.e5, transicion: 'zoom', color: C.azul,
       props: {
         fondo: C.tinta, color: C.azul,
-        botellas: [{src: 'img/vaca-1l.png', ancho: 199, alto: 640, x: 440}, {src: 'img/cabra-1l.png', ancho: 242, alto: 640, x: 650}], base: 1460,
-        intro: {lineas: ['100 %', 'kéfir natural'], en: T.cien, sale: T.vivos - 0.1},
-        titulo: {l1: 'Probióticos', l2: 'vivos', en: T.vivos, tam1: 120, tam2: 220, color2: C.azul},
+        // botellas de 880 px (46 % del cuadro), del mismo alto
+        botellas: [{src: 'img/vaca-1l.png', ancho: 274, alto: 880, x: 405}, {src: 'img/cabra-1l.png', ancho: 333, alto: 880, x: 690}], base: 1460,
+        encabezado: 'Los dos',
+        frases: [{txt: '100 % kéfir natural', resalta: '100', en: T.cien}, {txt: 'Probióticos vivos', resalta: 'vivos', en: T.vivos}],
         sub: {txt: 'Fortalecen tu microbiota', en: T.microbiota},
-        orbita: {en: T.orbita, cx: 545, cy: 1150, r: 380},
+        orbita: {en: T.orbita, cx: 548, cy: 1100, r: 440},
       },
     },
     {
@@ -181,23 +182,24 @@ export const naturalVacaCabra: VideoEscenasDatos = {
       id: '07-proceso', tipo: 'LineaProceso', inicio: T.e7, transicion: 'ola', color: C.amarillo,
       props: {
         fondo: C.tinta, color: C.amarillo, colorFinal: C.verde,
+        titulo: {txt: 'Del campo a tu vaso', en: T.e7 + 0.05},
         nodos: [
-          {iconos: [{Icono: IconoEstablo, txt: 'Establo'}, {Icono: IconoCabra, txt: 'Libre pastoreo'}], y: 260, en: T.e7 + 0.04},
-          {iconos: [{Icono: IconoOlla, txt: 'Ollas de acero quirúrgico'}], y: 760, en: T.olla},
-          {iconos: [{Icono: IconoBotella, txt: 'Pasteurizado por nosotros'}], y: 1000, en: T.botella},
+          {iconos: [{Icono: IconoEstablo, txt: 'Establo'}, {Icono: IconoCabra, txt: 'Libre pastoreo'}], y: 380, en: T.e7 + 0.04},
+          {iconos: [{Icono: IconoOlla, txt: 'Ollas de acero quirúrgico'}], y: 900, en: T.olla},
         ],
         chips: [
-          {txt: '0 % azúcar añadida', y: 520, lado: 'izq', en: T.azucar, Icono: IconoSinAzucar},
-          {txt: 'Sin conservantes', y: 640, lado: 'der', en: T.conservantes, Icono: IconoSinConservantes},
+          {txt: '0 % azúcar añadida', y: 712, en: T.azucar, Icono: IconoSinAzucar},
+          {txt: 'Sin conservantes', y: 812, en: T.conservantes, Icono: IconoSinConservantes},
         ],
-        final: {txt: 'Listo', y: 1270, en: T.listo},
+        final: {txt: 'Listo', Icono: IconoBotella, y: 1240, en: T.botella, check: T.listo},
       },
     },
     {
       id: '08-tabla', tipo: 'TablaComparativa', inicio: T.e8, transicion: 'whip',
       props: {
-        fondo: IMG('tabla.webp'), fondoColor: '#070A12', dy: -200,
-        columnas: [{txt: 'Vaca', color: C.azul, tapa: TAPAS[0], x: 383}, {txt: 'Cabra', color: C.dorado, tapa: TAPAS[1], x: 697}],
+        fondo: IMG('tabla.webp'), fondoColor: '#070A12', dy: 60,
+        titulo: {txt: '¿Negra o dorada?', resalta: 'dorada?', color: C.dorado, en: T.e8 + 0.05},
+        columnas: [{txt: 'Vaca', color: C.azul, tapa: TAPAS[0], x: 480}, {txt: 'Cabra', color: C.dorado, tapa: TAPAS[1], x: 810}],
         filas: [
           {etiqueta: 'Leche', valores: ['De establo', 'Libre pastoreo']},
           {etiqueta: 'Tapa', valores: ['Negra', 'Dorada']},
@@ -206,17 +208,19 @@ export const naturalVacaCabra: VideoEscenasDatos = {
           {etiqueta: '0 % azúcar añadida', valores: ['✓', '✓']},
           {etiqueta: 'Digestión', valores: ['–', 'Más fácil'], resalta: 1},
         ],
-        en: T.filas, paso: 0.14, y: 880,
+        en: T.filas, paso: 0.14, y: 800,
         condensacion: [{x: 400, y: 600, largo: 200, en: T.e8 + 0.4}, {x: 690, y: 640, largo: 180, en: T.e8 + 1.0}],
       },
     },
     {
       id: '09-primera-vez', tipo: 'ServidoDiaNoche', inicio: T.e9, transicion: 'leche',
       props: {
-        cielo: {dia: ['#2E6FA8', '#E7B97A'], noche: ['#070D22', '#16243F']}, arco: {x: 800, y: 760, r: 300}, reloj: {x: 860, y: 1290, d: 170}, noche: T.noche,
-        // cabra-1l (673x1778) del mismo alto que la vaca de Servido: tapa en el 5.7 % superior, boca de 0.22 del ancho
-        botella: {src: 'img/cabra-1l.png', ancho: 413, proporcion: 1778 / 673, tapa: 0.057, boca: 0.22},
-        vaso: [300, 1374], boca: [462, 850],
+        // amanecer azul claro que pasa a la noche azul tinta
+        cielo: {dia: ['#6FB6EE', '#CFE9FA'], noche: ['#060C1C', C.tinta]}, arco: {x: 800, y: 760, r: 300}, reloj: {x: 870, y: 560, d: 170}, noche: T.noche,
+        // cabra-1l (673x1778): tapa en el 5.7 % superior, boca de 0.22 del ancho. Con el vaso ×1.3, la botella
+        // inclinada (−104°) queda entera dentro del cuadro y el "30 ML" va al lado del vaso, por debajo de ella
+        botella: {src: 'img/cabra-1l.png', ancho: 186, proporcion: 1778 / 673, tapa: 0.057, boca: 0.22},
+        vaso: [220, 1400], boca: [382, 876], escala: 1.3,
         cues: {inclina: T.inclina, sirve: T.sirve, lleno: T.lleno, fin: T.fin}, ml: 30,
         titulo: {txt: '¿Primera vez?', en: T.primera, sale: T.ayunas - 0.15},
         momentos: [{txt: 'En ayunas', en: T.ayunas, Icono: IconoSol}, {txt: 'Y en la noche', en: T.enLaNoche, Icono: IconoLuna}],
@@ -226,9 +230,11 @@ export const naturalVacaCabra: VideoEscenasDatos = {
     {
       id: '10-desayuno', tipo: 'FotoTarjetas', inicio: T.e10, transicion: 'fundido',
       props: {
-        fondo: IMG('desayuno.webp'), fondoColor: '#131925', foco: [540, 1300],
+        // imagen 60 px más abajo: las tarjetas en fila quedan sobre las tapas, no sobre las etiquetas
+        fondo: IMG('desayuno.webp'), fondoColor: '#131925', foco: [540, 1300], dy: 60,
+        titulo: {l1: 'Tu desayuno favorito', en: T.e10 + 0.1, tam1: 92},
         tarjetas: [{txt: 'Granola', Icono: IconoBowl, en: T.granola}, {txt: 'Cereales', Icono: IconoEspiga, en: T.cereales}, {txt: 'Frutas', Icono: IconoFresa, en: T.frutas}],
-        en: T.e10 + 0.15, x: 72, y: 260, ancho: 520,
+        en: T.e10 + 0.15, caja: {x: 72, y: 380, ancho: 270, alto: 190, separa: 289, fila: true},
       },
     },
     {
@@ -246,6 +252,8 @@ export const naturalVacaCabra: VideoEscenasDatos = {
         tinta: C.tinta, franjas: FRANJAS, cambio: T.cambio,
         // nv-cierre: las tapas llegan al ~30 % del alto; bajada 420 px, la mitad superior queda para el logo y el número
         imagen: {src: IMG('cierre.webp'), dy: 420, condensacion: [{x: 300, y: 800, largo: 160}, {x: 780, y: 840, largo: 160}]},
+        // vaso de shot entre las botellas: se va llenando y rebalsa cuando la voz dice "TRIALFERI"
+        rebalse: {x: 540, y: 1450, desde: T.cambio, llena: T.marca},
         pregunta: {lineas: ['¿Negra o', 'dorada?'], en: T.negraDorada, resalta: 'dorada?'},
         comenta: {txt: 'Comenta', en: T.comenta},
         whatsapp: {txt: 'Pídelo por WhatsApp', en: T.whatsapp},

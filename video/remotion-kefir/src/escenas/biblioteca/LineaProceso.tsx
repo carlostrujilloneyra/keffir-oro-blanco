@@ -3,77 +3,88 @@ import {AbsoluteFill, interpolate} from 'remotion';
 import {cl, EIO, muelle, pulso, rampa, useT} from '../../anim';
 import {Burbujas} from '../../componentes/efectos/Burbujas';
 import {Check} from '../../componentes/Iconos';
+import {Linea} from '../../componentes/Texto';
 import type {Icono} from '../../componentes/Vidrio';
 import {FUENTE, PAPEL} from '../../tema';
 
 export type NodoProceso = {iconos: {Icono: Icono; txt: string}[]; y: number; en: number};
-export type ChipProceso = {txt: string; y: number; lado: 'izq' | 'der'; en: number; Icono?: Icono};
+export type ChipProceso = {txt: string; y: number; en: number; Icono?: Icono};
 
 export type LineaProcesoProps = {
   fondo: string; color: string; colorFinal: string; // fondo liso, color de la luz y del check final
+  titulo: {txt: string; en: number};
   nodos: NodoProceso[]; // de arriba a abajo; la luz llega a cada uno en su `en`
-  chips: ChipProceso[]; // se encienden cuando la luz pasa por su altura (`en`)
-  final: {txt: string; y: number; en: number};
+  chips: ChipProceso[]; // sobre la línea; se encienden cuando la luz pasa por ellos (`en`)
+  final: {txt: string; Icono: Icono; y: number; en: number; check: number}; // el producto, y el check grande en `check`
 };
 
-const X = 540, CAJA = 190;
+const X = 540, CAJA = 220, ICONO = 170, ALTO_CHIP = 76;
+
+const Caja: React.FC<{Icono: Icono; encendido: number; color: string}> = ({Icono, encendido, color}) => (
+  <div style={{width: CAJA, height: CAJA, borderRadius: 40, display: 'grid', placeItems: 'center', background: 'rgba(10,22,38,.95)',
+    border: `4px solid ${encendido > 0.5 ? color : 'rgba(255,255,255,.35)'}`, boxShadow: encendido > 0.5 ? `0 0 40px ${color}` : '0 12px 30px rgba(0,0,0,.4)'}}>
+    <Icono tam={ICONO} color={encendido > 0.5 ? color : PAPEL} />
+  </div>
+);
 
 /*
   Línea de luz que viaja (como un "tu pedido está en camino"): baja por los pasos del proceso, enciende cada nodo y cada
-  chip al pasar y termina en un check que se dibuja con "LISTO". La punta de la luz pasa por cada altura en su tiempo.
+  chip al pasar y termina en el producto con un check grande y "LISTO". La punta pasa por cada paso en su tiempo.
 */
-export const LineaProceso: React.FC<LineaProcesoProps> = ({fondo, color, colorFinal, nodos, chips, final}) => {
+export const LineaProceso: React.FC<LineaProcesoProps> = ({fondo, color, colorFinal, titulo, nodos, chips, final}) => {
   const t = useT();
-  // punta de la luz: pasa por cada nodo y cada chip en su tiempo
-  const marcas = [...nodos.map((n) => [n.en, n.y + CAJA / 2]), ...chips.map((c) => [c.en, c.y + 32]), [final.en, final.y]].sort((a, b) => a[0] - b[0]);
+  const centroFinal = final.y + CAJA / 2;
+  const marcas = [...nodos.map((n) => [n.en, n.y + CAJA / 2]), ...chips.map((c) => [c.en, c.y + ALTO_CHIP / 2]), [final.en, centroFinal]].sort((a, b) => a[0] - b[0]);
   const y0 = marcas[0][1];
   const punta = interpolate(t, marcas.map((m) => m[0]), marcas.map((m) => m[1]), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EIO});
   const llego = (y: number) => cl((punta - y + 40) / 60);
+  const entra = (i: number) => muelle(t, nodos[0].en + i * 0.12); // todos a la vista desde el inicio, apagados
+  const listo = muelle(t, final.check, true);
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse 90% 60% at 50% 45%, #13233A 0%, ${fondo} 70%)`}}>
+    <AbsoluteFill style={{background: `radial-gradient(ellipse 90% 60% at 50% 50%, #15263F 0%, ${fondo} 72%)`}}>
       <Burbujas t={t} desde={nodos[0].en} x0={80} x1={1000} y0={300} y1={1700} n={12} tam={18} color="rgba(255,255,255,.35)" semilla="proceso" />
       {/* riel apagado y tramo encendido con su punta brillante */}
-      <div style={{position: 'absolute', left: X - 4, top: y0, width: 8, height: final.y - y0, borderRadius: 4, background: 'rgba(255,255,255,.12)'}} />
-      <div style={{position: 'absolute', left: X - 5, top: y0, width: 10, height: Math.max(0, punta - y0), borderRadius: 5, background: `linear-gradient(${color}, #FFFFFF)`, boxShadow: `0 0 24px ${color}, 0 0 60px ${color}`}} />
-      {punta < final.y - 2 && <div style={{position: 'absolute', left: X - 60, top: punta - 60, width: 120, height: 120, borderRadius: '50%', background: `radial-gradient(circle, #FFFFFF 0%, ${color} 30%, transparent 68%)`}} />}
+      <div style={{position: 'absolute', left: X - 5, top: y0, width: 10, height: centroFinal - y0, borderRadius: 5, background: 'rgba(255,255,255,.16)'}} />
+      <div style={{position: 'absolute', left: X - 6, top: y0, width: 12, height: Math.max(0, punta - y0), borderRadius: 6, background: `linear-gradient(${color}, #FFFFFF)`, boxShadow: `0 0 24px ${color}, 0 0 60px ${color}`}} />
+      {punta < centroFinal - 2 && <div style={{position: 'absolute', left: X - 70, top: punta - 70, width: 140, height: 140, borderRadius: '50%', background: `radial-gradient(circle, #FFFFFF 0%, ${color} 30%, transparent 68%)`}} />}
+      <Linea txt={titulo.txt} t={t} en={titulo.en} y={226} tam={96} sombra />
       {nodos.map((n, i) => {
-        const encendido = llego(n.y), entra = muelle(t, nodos[0].en + i * 0.12); // todos a la vista desde el inicio, apagados
-        const ancho = n.iconos.length * 300;
+        const encendido = llego(n.y + CAJA / 2), e = entra(i);
         return (
-          <div key={i} style={{position: 'absolute', left: X - ancho / 2, top: n.y, width: ancho, display: 'flex', justifyContent: 'space-around', opacity: cl(entra * 2) * (0.45 + encendido * 0.55), scale: `${0.85 + entra * 0.15 + pulso(t, n.en, 0.08, 0.4) * 0.06}`}}>
+          <div key={i} style={{position: 'absolute', left: 0, width: 1080, top: n.y, display: 'flex', justifyContent: 'center', gap: 150, opacity: cl(e * 2) * (0.7 + encendido * 0.3),
+            scale: `${0.88 + e * 0.12 + pulso(t, n.en, 0.08, 0.4) * 0.05}`}}>
             {n.iconos.map(({Icono, txt}) => (
-              <div key={txt} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12}}>
-                <div style={{width: CAJA, height: CAJA, borderRadius: 30, display: 'grid', placeItems: 'center', background: 'rgba(10,22,38,.92)', border: `3px solid ${encendido > 0.5 ? color : 'rgba(255,255,255,.25)'}`,
-                  boxShadow: encendido > 0.5 ? `0 0 34px ${color}` : 'none'}}>
-                  <Icono tam={116} color={encendido > 0.5 ? color : PAPEL} />
-                </div>
-                <div style={{fontFamily: FUENTE.txt, fontWeight: 600, fontSize: 40, color: PAPEL, whiteSpace: 'nowrap', textShadow: '0 2px 10px rgba(0,0,0,.6)'}}>{txt}</div>
+              <div key={txt} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+                <Caja Icono={Icono} encendido={encendido} color={color} />
+                <div style={{fontFamily: FUENTE.txt, fontWeight: 700, fontSize: 42, color: '#FFFFFF', whiteSpace: 'nowrap', padding: '2px 16px', borderRadius: 12, background: 'rgba(4,10,20,.6)'}}>{txt}</div>
               </div>
             ))}
           </div>
         );
       })}
       {chips.map((c) => {
-        const on = llego(c.y + 32);
-        const lado: React.CSSProperties = c.lado === 'izq' ? {right: 1080 - X + 34} : {left: X + 34};
+        const on = llego(c.y + ALTO_CHIP / 2);
         return (
-          <div key={c.txt} style={{position: 'absolute', top: c.y, ...lado, height: 64, display: 'flex', alignItems: 'center', gap: 12, padding: '0 24px', borderRadius: 32,
-            fontFamily: FUENTE.txt, fontWeight: 700, fontSize: 32, whiteSpace: 'nowrap', color: on > 0.5 ? '#141008' : PAPEL, background: on > 0.5 ? color : 'rgba(255,255,255,.08)',
-            border: `2px solid ${on > 0.5 ? color : 'rgba(255,255,255,.25)'}`, boxShadow: on > 0.5 ? `0 0 30px ${color}` : 'none', opacity: 0.45 + on * 0.55, scale: `${1 + pulso(t, c.en, 0.08, 0.4) * 0.08}`}}>
-            {c.Icono && <c.Icono tam={40} color={on > 0.5 ? '#141008' : PAPEL} />}
+          <div key={c.txt} style={{position: 'absolute', top: c.y, left: X, translate: '-50% 0', height: ALTO_CHIP, display: 'flex', alignItems: 'center', gap: 14, padding: '0 30px', borderRadius: ALTO_CHIP / 2,
+            fontFamily: FUENTE.txt, fontWeight: 700, fontSize: 42, whiteSpace: 'nowrap', color: on > 0.5 ? '#141008' : '#FFFFFF', background: on > 0.5 ? color : 'rgba(18,32,52,.96)',
+            border: `3px solid ${on > 0.5 ? color : 'rgba(255,255,255,.4)'}`, boxShadow: on > 0.5 ? `0 0 34px ${color}` : 'none', scale: `${1 + pulso(t, c.en, 0.08, 0.4) * 0.08}`}}>
+            {c.Icono && <c.Icono tam={48} color={on > 0.5 ? '#141008' : '#FFFFFF'} />}
             {c.txt}
           </div>
         );
       })}
-      {/* check final */}
-      {t >= final.en - 0.1 && (
-        <div style={{position: 'absolute', left: X - 80, top: final.y - 80, width: 160, height: 160, borderRadius: 40, background: colorFinal, display: 'grid', placeItems: 'center',
-          scale: `${muelle(t, final.en, true)}`, boxShadow: `0 0 50px ${colorFinal}`}}>
-          <Check t={t} en={final.en + 0.05} tam={110} color="#FFFFFF" />
+      {/* final: el producto al centro, "LISTO" a la izquierda y el check grande a la derecha */}
+      <div style={{position: 'absolute', left: X - CAJA / 2, top: final.y, opacity: cl(entra(nodos.length) * 2) * (0.7 + llego(centroFinal) * 0.3)}}>
+        <Caja Icono={final.Icono} encendido={llego(centroFinal)} color={color} />
+      </div>
+      <div style={{position: 'absolute', right: 1080 - (X - CAJA / 2 - 36), top: centroFinal - 70, fontFamily: FUENTE.anton, fontSize: 140, lineHeight: 1, color: '#FFFFFF', letterSpacing: 2,
+        opacity: cl(listo * 2), translate: `${(1 - listo) * -40}px 0`, textShadow: `0 0 30px ${colorFinal}`}}>{final.txt.toUpperCase()}</div>
+      {t >= final.check - 0.05 && (
+        <div style={{position: 'absolute', left: X + CAJA / 2 + 50, top: centroFinal - 95, width: 190, height: 190, borderRadius: '50%', background: colorFinal, display: 'grid', placeItems: 'center',
+          scale: `${listo}`, boxShadow: `0 0 60px ${colorFinal}`}}>
+          <Check t={t} en={final.check + 0.05} tam={130} color="#FFFFFF" />
         </div>
       )}
-      <div style={{position: 'absolute', left: 0, width: 1080, top: final.y + 100, textAlign: 'center', fontFamily: FUENTE.anton, fontSize: 96, color: PAPEL, letterSpacing: 2,
-        opacity: rampa(t, final.en + 0.1, final.en + 0.35), scale: `${0.8 + rampa(t, final.en + 0.1, final.en + 0.4) * 0.2}`}}>{final.txt.toUpperCase()}</div>
     </AbsoluteFill>
   );
 };

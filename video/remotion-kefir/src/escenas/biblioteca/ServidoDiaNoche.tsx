@@ -12,6 +12,7 @@ import {Halo} from '../comunes';
 export type ServidoDiaNocheProps = {
   cielo: Cielo; arco: {x: number; y: number; r: number}; reloj: {x: number; y: number; d: number}; noche: [number, number];
   botella: BotellaServido; vaso: [number, number]; boca: [number, number];
+  escala: number; // agranda vaso, botella y chorro desde la base del vaso
   cues: {inclina: number; sirve: number; lleno: number; fin: number};
   ml: number; // lo que marca el contador al llegar a la línea del vaso
   titulo: {txt: string; en: number; sale: number};
@@ -23,19 +24,22 @@ export type ServidoDiaNocheProps = {
   Servido animado (Servido: la botella se destapa y llena el shot hasta la línea, contador 0 → ml) sobre un fondo que
   pasa de día a noche en `noche`, con el reloj adelantando. El titular deja el sitio a los momentos del día.
 */
-export const ServidoDiaNoche: React.FC<ServidoDiaNocheProps> = ({cielo, arco, reloj, noche, botella, vaso, boca, cues, ml, titulo, momentos, color}) => {
+export const ServidoDiaNoche: React.FC<ServidoDiaNocheProps> = ({cielo, arco, reloj, noche, botella, vaso, boca, escala, cues, ml, titulo, momentos, color}) => {
   const t = useT();
-  const m = marcaVaso(vaso);
+  // la marca de la línea del vaso, ya escalada: el número va a su lado, por debajo de la botella cuando vuelve
+  const marca = marcaVaso(vaso), m = {x: vaso[0] + (marca.x - vaso[0]) * escala, y: vaso[1] + (marca.y - vaso[1]) * escala};
   // mismo llenado que dibuja Servido: el número llega a `ml` cuando el kéfir toca la línea
   const cuenta = Math.round(rampa(t, cues.sirve + 0.3, cues.lleno, 0, ml, (k) => 1 - (1 - k) ** 1.2));
   return (
     <AbsoluteFill>
       <DiaNoche t={t} de={noche[0]} hasta={noche[1]} cielo={cielo} arco={arco} reloj={reloj} />
-      <Halo x={vaso[0] + 30} y={vaso[1] - 180} d={900} color="#9CCBF0" fuerza={0.3} />
+      <Halo x={vaso[0] + 60} y={vaso[1] - 220} d={1000} color="#CFE8FF" fuerza={0.3} />
       {/* mesa: horizonte detrás del vaso y un plano que se apaga hacia abajo */}
-      <div style={{position: 'absolute', left: -80, right: -80, top: vaso[1] - 78, height: 700, background: 'linear-gradient(to bottom, rgba(140,185,225,.2) 0%, rgba(140,185,225,.07) 22%, rgba(8,16,24,.35) 100%)'}} />
-      <Servido t={t} vaso={vaso} boca={boca} cues={cues} botella={botella} />
-      <Linea txt={`${cuenta} ml`} t={t} en={cues.sirve + 0.25} x={m.x} y={m.y - 72} tam={150} color={color} sombra />
+      <div style={{position: 'absolute', left: -80, right: -80, top: vaso[1] - 60, height: 700, background: 'linear-gradient(to bottom, rgba(10,24,44,.28) 0%, rgba(10,24,44,.4) 30%, rgba(6,12,24,.6) 100%)'}} />
+      <AbsoluteFill style={{transformOrigin: `${vaso[0]}px ${vaso[1]}px`, scale: `${escala}`}}>
+        <Servido t={t} vaso={vaso} boca={boca} cues={cues} botella={botella} />
+      </AbsoluteFill>
+      <Linea txt={`${cuenta} ml`} t={t} en={cues.sirve + 0.25} x={m.x + 20} y={m.y - 20} tam={130} color={color} sombra />
       <GotasParallax t={t} semilla="servido" opacidad={0.5} />
       <Sale t={t} en={titulo.sale}>
         <Linea txt={titulo.txt} t={t} en={titulo.en} y={240} tam={136} sombra />
