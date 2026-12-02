@@ -19,5 +19,5 @@ Carlos ("Doc" = Claude), Perú, español neutro. TRIALFERI: kéfir artesanal de 
 
 ## Estado actual (dic 2026)
 - Terminado: video Kéfir Frutos del bosque (`remotion-kefir/out/kefir-frutos-bosque.mp4`) + banner `out/banner-promocional-frutos-bosque.png` (sus archivos siguen en la raíz: `GUION-FRUTOS-BOSQUE.md`, `VIDEO-FRUTOS-BOSQUE.md`).
-- En curso: **kéfir natural vaca vs cabra** ("¿Tapa negra o tapa dorada?"), rama `feature/video-natural-vaca-cabra` (desde `videos/base`). Archivos en `videos/natural-vaca-cabra/`. Imágenes IA: **las 12 aprobadas** en `assets/kefir/ia/nv-*.png`. Falta: audio (voz, música, SFX) y PDFs de etiquetas naturales.
+- Terminado: **kéfir natural vaca vs cabra** ("¿Tapa negra o tapa dorada?", 65.9 s), rama `feature/video-natural-vaca-cabra`: `remotion-kefir/out/kefir-natural-vaca-cabra.mp4` (+ `-sin-musica.mp4`) y portada `out/natural-vaca-cabra-tabla.png`. Es el primer video del secuenciador `VideoEscenas` (PATRON §6b). Pendiente: PDFs de las etiquetas naturales (las tarjetas se componen por código y se cambian al recorte del PDF agregando `pdf` en los datos) y merge a `videos/base`.
 - Ramas: cada video nuevo = rama `feature/video-<producto>` desde `videos/base`; al terminar se mergea a `videos/base`.

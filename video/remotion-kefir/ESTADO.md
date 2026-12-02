@@ -1,3 +1,43 @@
+# Estado · KefirNaturalVacaCabra (kéfir natural 1 L, vaca vs cabra) · terminado
+
+Video vertical 1080x1920, 30 fps, **65.9 s**, "¿Tapa negra o tapa dorada?". Primer video del secuenciador **`VideoEscenas`**
+(`src/VideoEscenas.tsx`): las 12 escenas se eligen de la biblioteca `src/escenas/biblioteca/` en
+`src/datos/productos/natural-vaca-cabra.ts` (tiempos `T`, props de cada escena, efectos y mezcla). Guion:
+`../videos/natural-vaca-cabra/GUION.md`. Cómo hacer otro: `../PATRON-VIDEOS-TRIALFERI.md` §6b.
+
+## Escenas (cortes en golpes, 112 BPM; cada elemento entra cuando la voz lo dice)
+| Tiempo | Escena (tipo) | Imagen |
+|---|---|---|
+| 0–4.6 | Gancho: "NEGRA" rebota, "DORADA?" en snap, franjas + "¿CUÁL ES EL TUYO?" (`GanchoDuelo`) | `nv-tapa-negra`, `nv-tapa-dorada`, `nv-franja-*` |
+| 4.6–8.9 | "KÉFIR" detrás de las botellas, zoom ×1.8, tarjetas de etiqueta, "CASI NADIE LA LEE" (`PalabraDetras`) | `nv-botellas-juntas` (+ capa recortada) |
+| 8.9–13.2 | Tapa negra = vaca, ingredientes con marcador, selector (`SelectorTapa`) | `nv-vaca-leche` |
+| 13.2–20.7 | Tapa dorada = cabra, todo pasa a dorado, sticker "SE DIGIERE MÁS FÁCIL" (`SelectorTapa`) | `nv-cabra-pastoreo` |
+| 20.7–28.2 | "LOS DOS" · 100 % kéfir natural · probióticos vivos, grilla + órbita (`GrillaOrbita`) | recortes `vaca-1l`, `cabra-1l` |
+| 28.2–31.9 | Bajo en lactosa: medidor que baja + burbujas (`MedidorEscena`) | `nv-textura-burbujas` |
+| 31.9–39.4 | "DEL CAMPO A TU VASO": línea de luz, chips, olla, botella + LISTO (`LineaProceso`) | código |
+| 39.4–42.1 | Tabla comparativa (portada, sin voz) (`TablaComparativa`) | recortes `vaca-1l`, `cabra-1l` |
+| 42.1–47.4 | ¿Primera vez? servido de la cabra ×1.3, 30 ML, día → noche (`ServidoDiaNoche`) | código + `cabra-1l` |
+| 47.4–52.3 | Tu desayuno favorito: tarjetas de vidrio por palabra (`FotoTarjetas`) | `nv-desayuno` |
+| 52.3–55.5 | Hecho a mano · por lotes: sello + barrido de luz (`SelloHeroe`) | `nv-hecho-a-mano` |
+| 55.5–65.9 | Cierre: ¿negra o dorada? comenta, número, rebalse del vaso en "TRIALFERI" (`CierreDuelo`) | `nv-franja-*` → `nv-cierre` |
+
+## Recursos y decisiones
+- Voz: `../assets/sfx/voz-natural-vaca-cabra.mp3` → `public/audio/voz-natural-vaca-cabra-espaciada.mp3` (`node scripts/espaciar-voz.mjs natural-vaca-cabra`): +4.114 s antes de "¿Primera vez?" (LISTO 1.5 s y tabla 2.7 s) y +1.071 s antes de "Con granola" ("Y en la noche" 1.5 s); ambas pausas son golpes enteros, así los cortes siguen en golpe.
+- Música: `../assets/sfx/musica-natural-vaca-cabra.mp3` → `public/audio/musica-natural-vaca-cabra-edit.wav` (`TRAMOS` en `scripts/preparar-natural-vaca-cabra.mjs`): golpe inicial → groove en 1.385 → A+B+A+B[6] → compás final (último golpe 64.58). Golpes en `src/datos/golpes-natural-vaca-cabra.json`.
+- Imágenes: `../assets/kefir/ia/nv-*.png` → `public/img/natural-vaca-cabra/*.webp`. Etiquetas sin PDF todavía: `TarjetaDeEtiqueta` compone el texto exacto de `../ETIQUETAS-TRIALFERI.md`; al llegar el PDF, agregar `pdf` a cada tarjeta.
+- Subtítulos natural `#8AD2FF`, dorados en la escena de cabra; ocultos en gancho, tabla y cierre. Mezcla con `niveles` (voz -14, música -24 / -16).
+- Todas las partículas usan `random(semilla)`: storyboard, tiras y render coinciden.
+
+## Comandos (Node 22, desde esta carpeta)
+```bash
+npm run preparar:natural-vaca-cabra   # assets derivados, con caché
+npm run storyboard natural-vaca-cabra # out/storyboard-natural-vaca-cabra.jpg
+npm run prueba:natural-vaca-cabra     # 720p
+npm run render:natural-vaca-cabra     # out/kefir-natural-vaca-cabra.mp4, -sin-musica.mp4 y out/natural-vaca-cabra-tabla.png
+```
+
+---
+
 # Estado · KefirFrutosBosque (kéfir Frutos del bosque, vaca, 475 ml)
 
 Video vertical 1080x1920, 30 fps, **46.1 s**, "Lee la etiqueta conmigo": la voz lee la etiqueta y cada dato aparece con su

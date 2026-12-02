@@ -631,352 +631,352 @@
  },
  {
   "text": " ¿Primera",
-  "startMs": 39020,
-  "endMs": 39460,
-  "timestampMs": 39240,
+  "startMs": 42234,
+  "endMs": 42674,
+  "timestampMs": 42454,
   "confidence": null
  },
  {
   "text": " vez?",
-  "startMs": 39460,
-  "endMs": 39900,
-  "timestampMs": 39680,
+  "startMs": 42674,
+  "endMs": 43114,
+  "timestampMs": 42894,
   "confidence": null
  },
  {
   "text": " Un",
-  "startMs": 39900,
-  "endMs": 40110,
-  "timestampMs": 40005,
+  "startMs": 43114,
+  "endMs": 43324,
+  "timestampMs": 43219,
   "confidence": null
  },
  {
   "text": " shot",
-  "startMs": 40110,
-  "endMs": 40220,
-  "timestampMs": 40165,
+  "startMs": 43324,
+  "endMs": 43434,
+  "timestampMs": 43379,
   "confidence": null
  },
  {
   "text": " de",
-  "startMs": 40340,
-  "endMs": 40460,
-  "timestampMs": 40400,
+  "startMs": 43554,
+  "endMs": 43674,
+  "timestampMs": 43614,
   "confidence": null
  },
  {
   "text": " 30",
-  "startMs": 40460,
-  "endMs": 40890,
-  "timestampMs": 40675,
+  "startMs": 43674,
+  "endMs": 44104,
+  "timestampMs": 43889,
   "confidence": null
  },
  {
   "text": " mililitros",
-  "startMs": 40890,
-  "endMs": 41590,
-  "timestampMs": 41240,
+  "startMs": 44104,
+  "endMs": 44804,
+  "timestampMs": 44454,
   "confidence": null
  },
  {
   "text": " en",
-  "startMs": 41590,
-  "endMs": 41730,
-  "timestampMs": 41660,
+  "startMs": 44804,
+  "endMs": 44944,
+  "timestampMs": 44874,
   "confidence": null
  },
  {
   "text": " ayunas",
-  "startMs": 41730,
-  "endMs": 42140,
-  "timestampMs": 41935,
+  "startMs": 44944,
+  "endMs": 45354,
+  "timestampMs": 45149,
   "confidence": null
  },
  {
   "text": " y",
-  "startMs": 42220,
-  "endMs": 42260,
-  "timestampMs": 42240,
+  "startMs": 45434,
+  "endMs": 45474,
+  "timestampMs": 45454,
   "confidence": null
  },
  {
   "text": " otro",
-  "startMs": 42260,
-  "endMs": 42510,
-  "timestampMs": 42385,
+  "startMs": 45474,
+  "endMs": 45724,
+  "timestampMs": 45599,
   "confidence": null
  },
  {
   "text": " en",
-  "startMs": 42510,
-  "endMs": 42630,
-  "timestampMs": 42570,
+  "startMs": 45724,
+  "endMs": 45844,
+  "timestampMs": 45784,
   "confidence": null
  },
  {
   "text": " la",
-  "startMs": 42630,
-  "endMs": 42750,
-  "timestampMs": 42690,
+  "startMs": 45844,
+  "endMs": 45964,
+  "timestampMs": 45904,
   "confidence": null
  },
  {
   "text": " noche.",
-  "startMs": 42750,
-  "endMs": 43300,
-  "timestampMs": 43025,
+  "startMs": 45964,
+  "endMs": 46514,
+  "timestampMs": 46239,
   "confidence": null
  },
  {
   "text": " Con",
-  "startMs": 43510,
-  "endMs": 43560,
-  "timestampMs": 43535,
+  "startMs": 47795,
+  "endMs": 47845,
+  "timestampMs": 47820,
   "confidence": null
  },
  {
   "text": " granola,",
-  "startMs": 43560,
-  "endMs": 44430,
-  "timestampMs": 43995,
+  "startMs": 47845,
+  "endMs": 48715,
+  "timestampMs": 48280,
   "confidence": null
  },
  {
   "text": " cereales",
-  "startMs": 44430,
-  "endMs": 45130,
-  "timestampMs": 44780,
+  "startMs": 48715,
+  "endMs": 49415,
+  "timestampMs": 49065,
   "confidence": null
  },
  {
   "text": " o",
-  "startMs": 45130,
-  "endMs": 45220,
-  "timestampMs": 45175,
+  "startMs": 49415,
+  "endMs": 49505,
+  "timestampMs": 49460,
   "confidence": null
  },
  {
   "text": " frutas",
-  "startMs": 45220,
-  "endMs": 45800,
-  "timestampMs": 45510,
+  "startMs": 49505,
+  "endMs": 50085,
+  "timestampMs": 49795,
   "confidence": null
  },
  {
   "text": " se",
-  "startMs": 45800,
-  "endMs": 45940,
-  "timestampMs": 45870,
+  "startMs": 50085,
+  "endMs": 50225,
+  "timestampMs": 50155,
   "confidence": null
  },
  {
   "text": " vuelve",
-  "startMs": 45940,
-  "endMs": 46260,
-  "timestampMs": 46100,
+  "startMs": 50225,
+  "endMs": 50545,
+  "timestampMs": 50385,
   "confidence": null
  },
  {
   "text": " tu",
-  "startMs": 46260,
-  "endMs": 46630,
-  "timestampMs": 46445,
+  "startMs": 50545,
+  "endMs": 50915,
+  "timestampMs": 50730,
   "confidence": null
  },
  {
   "text": " desayuno",
-  "startMs": 46630,
-  "endMs": 47060,
-  "timestampMs": 46845,
+  "startMs": 50915,
+  "endMs": 51345,
+  "timestampMs": 51130,
   "confidence": null
  },
  {
   "text": " favorito.",
-  "startMs": 47060,
-  "endMs": 47670,
-  "timestampMs": 47365,
+  "startMs": 51345,
+  "endMs": 51955,
+  "timestampMs": 51650,
   "confidence": null
  },
  {
   "text": " Lo",
-  "startMs": 47670,
-  "endMs": 48110,
-  "timestampMs": 47890,
+  "startMs": 51955,
+  "endMs": 52395,
+  "timestampMs": 52175,
   "confidence": null
  },
  {
   "text": " hacemos",
-  "startMs": 48110,
-  "endMs": 48550,
-  "timestampMs": 48330,
+  "startMs": 52395,
+  "endMs": 52835,
+  "timestampMs": 52615,
   "confidence": null
  },
  {
   "text": " a",
-  "startMs": 48550,
-  "endMs": 48620,
-  "timestampMs": 48585,
+  "startMs": 52835,
+  "endMs": 52905,
+  "timestampMs": 52870,
   "confidence": null
  },
  {
   "text": " mano,",
-  "startMs": 48620,
-  "endMs": 49050,
-  "timestampMs": 48835,
+  "startMs": 52905,
+  "endMs": 53335,
+  "timestampMs": 53120,
   "confidence": null
  },
  {
   "text": " por",
-  "startMs": 49050,
-  "endMs": 49210,
-  "timestampMs": 49130,
+  "startMs": 53335,
+  "endMs": 53495,
+  "timestampMs": 53415,
   "confidence": null
  },
  {
   "text": " lotes.",
-  "startMs": 49290,
-  "endMs": 49730,
-  "timestampMs": 49510,
+  "startMs": 53575,
+  "endMs": 54015,
+  "timestampMs": 53795,
   "confidence": null
  },
  {
   "text": " Separa",
-  "startMs": 49940,
-  "endMs": 50340,
-  "timestampMs": 50140,
+  "startMs": 54225,
+  "endMs": 54625,
+  "timestampMs": 54425,
   "confidence": null
  },
  {
   "text": " el",
-  "startMs": 50340,
-  "endMs": 50440,
-  "timestampMs": 50390,
+  "startMs": 54625,
+  "endMs": 54725,
+  "timestampMs": 54675,
   "confidence": null
  },
  {
   "text": " tuyo",
-  "startMs": 50440,
-  "endMs": 50680,
-  "timestampMs": 50560,
+  "startMs": 54725,
+  "endMs": 54965,
+  "timestampMs": 54845,
   "confidence": null
  },
  {
   "text": " hoy.",
-  "startMs": 50680,
-  "endMs": 51100,
-  "timestampMs": 50890,
+  "startMs": 54965,
+  "endMs": 55385,
+  "timestampMs": 55175,
   "confidence": null
  },
  {
   "text": " Comenta:",
-  "startMs": 51310,
-  "endMs": 51950,
-  "timestampMs": 51630,
+  "startMs": 55595,
+  "endMs": 56235,
+  "timestampMs": 55915,
   "confidence": null
  },
  {
   "text": " ¿negra",
-  "startMs": 51950,
-  "endMs": 52410,
-  "timestampMs": 52180,
+  "startMs": 56235,
+  "endMs": 56695,
+  "timestampMs": 56465,
   "confidence": null
  },
  {
   "text": " o",
-  "startMs": 52410,
-  "endMs": 52510,
-  "timestampMs": 52460,
+  "startMs": 56695,
+  "endMs": 56795,
+  "timestampMs": 56745,
   "confidence": null
  },
  {
   "text": " dorada?",
-  "startMs": 52540,
-  "endMs": 53300,
-  "timestampMs": 52920,
+  "startMs": 56825,
+  "endMs": 57585,
+  "timestampMs": 57205,
   "confidence": null
  },
  {
   "text": " y",
-  "startMs": 53300,
-  "endMs": 53340,
-  "timestampMs": 53320,
+  "startMs": 57585,
+  "endMs": 57625,
+  "timestampMs": 57605,
   "confidence": null
  },
  {
   "text": " pídelo",
-  "startMs": 53420,
-  "endMs": 53970,
-  "timestampMs": 53695,
+  "startMs": 57705,
+  "endMs": 58255,
+  "timestampMs": 57980,
   "confidence": null
  },
  {
   "text": " al",
-  "startMs": 53970,
-  "endMs": 54060,
-  "timestampMs": 54015,
+  "startMs": 58255,
+  "endMs": 58345,
+  "timestampMs": 58300,
   "confidence": null
  },
  {
   "text": " 941",
-  "startMs": 54430,
-  "endMs": 55000,
-  "timestampMs": 54715,
+  "startMs": 58715,
+  "endMs": 59285,
+  "timestampMs": 59000,
   "confidence": null
  },
  {
   "text": " 462",
-  "startMs": 55130,
-  "endMs": 56000,
-  "timestampMs": 55565,
+  "startMs": 59415,
+  "endMs": 60285,
+  "timestampMs": 59850,
   "confidence": null
  },
  {
   "text": " 492.",
-  "startMs": 56180,
-  "endMs": 57110,
-  "timestampMs": 56645,
+  "startMs": 60465,
+  "endMs": 61395,
+  "timestampMs": 60930,
   "confidence": null
  },
  {
   "text": " TRIALFERI...",
-  "startMs": 57340,
-  "endMs": 57950,
-  "timestampMs": 57645,
+  "startMs": 61625,
+  "endMs": 62235,
+  "timestampMs": 61930,
   "confidence": null
  },
  {
   "text": " cuida",
-  "startMs": 58010,
-  "endMs": 58380,
-  "timestampMs": 58195,
+  "startMs": 62295,
+  "endMs": 62665,
+  "timestampMs": 62480,
   "confidence": null
  },
  {
   "text": " tu",
-  "startMs": 58380,
-  "endMs": 58510,
-  "timestampMs": 58445,
+  "startMs": 62665,
+  "endMs": 62795,
+  "timestampMs": 62730,
   "confidence": null
  },
  {
   "text": " salud",
-  "startMs": 58630,
-  "endMs": 58900,
-  "timestampMs": 58765,
+  "startMs": 62915,
+  "endMs": 63185,
+  "timestampMs": 63050,
   "confidence": null
  },
  {
   "text": " con",
-  "startMs": 58900,
-  "endMs": 59120,
-  "timestampMs": 59010,
+  "startMs": 63185,
+  "endMs": 63405,
+  "timestampMs": 63295,
   "confidence": null
  },
  {
   "text": " nosotros.",
-  "startMs": 59120,
-  "endMs": 60000,
-  "timestampMs": 59560,
+  "startMs": 63405,
+  "endMs": 64285,
+  "timestampMs": 63845,
   "confidence": null
  }
 ]

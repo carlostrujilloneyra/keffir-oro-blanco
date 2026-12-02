@@ -36,7 +36,7 @@ export const SelectorTapa: React.FC<SelectorTapaProps> = ({fondo, fondoColor, fo
       {tinte && <AbsoluteFill style={{background: tinte.color, mixBlendMode: 'color', opacity: 0.22 + pulso(t, tinte.en, 0.1, 0.6) * 0.5}} />}
       <GotasParallax t={t} semilla={fondo} opacidad={0.55} />
       <TituloDoble t={t} d={titulo} />
-      <GotasTexto t={t} en={titulo.en + 0.15} x={SEGURA.x0} y={yTitulo} ancho={640} alto={altoTitulo(titulo)} semilla={fondo} />
+      <GotasTexto t={t} en={(titulo.en2 ?? titulo.en) + 0.15} x={SEGURA.x0} y={yTitulo} ancho={640} alto={altoTitulo(titulo)} semilla={fondo} />
       {tarjeta.sale === undefined ? tarjetaFC : <Sale t={t} en={tarjeta.sale}>{tarjetaFC}</Sale>}
       {sticker && s > 0 && (
         <div style={{position: 'absolute', left: 540, top: tarjeta.cy, translate: '-50% -50%', rotate: `${-6 + (1 - s) * -20}deg`, scale: `${0.4 + s * 0.6}`, opacity: cl(s * 3),
