@@ -21,7 +21,7 @@
 - **Fotos reales:** completas (no recortadas), grade natural, degradado vino arriba/abajo. La botella recortada de fotos de celular **no funciona** junto a la IA.
 - **Subtítulos:** pastilla del frutado, misma altura; ocultos en el gancho y la ficha; ninguno sobre la escena siguiente.
 - **Paleta por producto:** fondo oscuro del color del sabor (vino `#22101A` en frutos del bosque) + rosa/blanco en títulos.
-- **Contenido:** solo frases de la etiqueta; sin claims de salud, precios ni envíos.
+- **Contenido:** sin precios ni envíos. Los beneficios de salud están permitidos (decisión de Carlos, dic 2026), además de las frases de la etiqueta.
 
 ## 3. Checklist de recursos por video
 1. PDF de la etiqueta (Canva, vector) → `assets/kefir/etiqueta/`.
@@ -53,3 +53,11 @@ La plantilla está en `remotion-kefir/src/VideoProducto.tsx` (escenas en `src/es
 6. **Datos:** copiar `src/datos/productos/frutos-bosque.ts` → `src/datos/productos/<producto>.ts` y cambiar, en este orden: `T` (tiempos anclados a la transcripción y a los golpes), `duracion` (voz + ~1.5 s hasta el golpe final), `voz`, `musica`, `captions` (el JSON del paso 5), `color`, `etiqueta`, los textos e imágenes de cada escena (`gancho` … `cierre`), las tarjetas del PDF (zonas `[u0, v0, u1, v1]`), la `ficha` (posiciones y `punto` de cada dato, medidos sobre la imagen) y `efectos`/`mezcla`. Registrarlo en `src/datos/productos/index.ts`.
 7. **Composición:** en `src/Root.tsx`, copiar la línea de `KefirFrutosBosque` con el `id` nuevo y `propsDe('<producto>')`. En `package.json`, `prueba:<producto>` y `render:<producto>` (como los de frutos-bosque).
 8. **Revisión:** `npx tsc --noEmit -p .` → checkpoint con `node scripts/tira.mjs <producto> <segundos…>` → `npm run storyboard <producto>` → `npm run prueba:<producto>` (720p) → ajustes → `npm run render:<producto>` (con y sin música + still de la ficha) → `ESTADO.md` → commit.
+
+## 7. Cómo escalar (videos constantes, menos tokens)
+- **Una carpeta por video:** `video/videos/<producto>/` con `GUION.md` (escenas, voz, hooks) y `PROMPTS.md` (ElevenLabs). Para continuar un video solo se leen esos 2 archivos + `LEEME`.
+- **Fuentes únicas, nunca copiar:** textos de etiquetas en `ETIQUETAS-TRIALFERI.md`; hooks en `HOOKS-TRIALFERI.md`; voz/música/efectos base en `PROMPTS-TRIALFERI.md` §6; SFX ya generados en `assets/sfx/` (revisar antes de pedir uno nuevo).
+- **Biblioteca de escenas:** toda escena nueva se programa como componente reutilizable y parametrizable (colores, textos, imágenes por props) en `remotion-kefir/src/escenas/` y se registra para elegirla desde el archivo de datos del producto. Un video nuevo = archivo de datos que **combina** escenas existentes + recursos; solo se programa lo que no existe.
+- **Catálogo de escenas** (actualizar al crear una): gancho cuenta 4·3·2·1 · botella heroica + zoom a etiqueta · tarjeta del PDF · ficha infografía · franjas por botella · servido animado (SVG) · cierre con número tecleándose · mapa de biotienda. En construcción (natural vaca vs cabra): letras con rebote/snap · palabra gigante detrás del producto · selector de muestras de color · grilla de probióticos con órbita · medidor de anillo · línea de luz con check · tabla comparativa · día → noche · tarjetas de vidrio 3D.
+- **Nombres de imágenes IA:** prefijo por video (`fb-` frutos del bosque, `nv-` natural vaca/cabra) en `assets/kefir/ia/`.
+- **Claude Code:** un prompt por fase (escenas nuevas → datos del video → checkpoint → render) y `/clear` entre fases; `ESTADO.md` al día.

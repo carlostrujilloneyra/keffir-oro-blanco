@@ -8,7 +8,7 @@
 - **Vende = deseo o situación; aburre = ficha técnica.** "Kéfir 475 ml" aburre; "¿4 frutos en una sola botella?" vende.
 - Siempre: hook → necesidad → beneficio (de la etiqueta) → cómo usarlo → llamada a la acción.
 - Urgencia **verdadera**: "Como lo hacemos por lotes, separa el tuyo hoy" (nunca inventar escasez).
-- Prohibido: claims de salud (curar, corregir, desinflamar, defensas), cifras inventadas, precios, otras marcas.
+- Prohibido: cifras inventadas, precios, otras marcas. Claims de salud: permitidos (decisión de Carlos, dic 2026).
 - Beneficios permitidos (etiqueta): Alto en probióticos vivos · Fortalece tu microbiota · Contribuye a una digestión equilibrada · Bajo en lactosa · Fuente de antioxidantes (arándanos) · Antioxidantes y vitamina C de la fresa · 4 frutos en 1 · Endulzado con stevia · Sin conservantes añadidos · 100 % artesanal · No es yogurt estilo kéfir.
 
 ## Patrones (cuándo usar cada uno)

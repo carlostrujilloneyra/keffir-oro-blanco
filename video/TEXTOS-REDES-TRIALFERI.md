@@ -13,7 +13,7 @@
 - Portada: fotograma con el producto grande + el título del gancho, revisando el recorte del perfil.
 - Instagram: texto alternativo con "Kéfir <sabor> TRIALFERI".
 - Biotiendas: estado con su nombre, dirección y su WhatsApp; enviar el banner como documento.
-- Reglas: solo frases de la etiqueta, sin claims de salud, precios ni envíos.
+- Reglas: sin precios ni envíos; claims de salud permitidos (dic 2026).
 
 ## Hashtags base
 - Siempre: `#kefirperu #kefirlima #kefirartesanal #probioticos #limaperu #hechoamano #productosnaturales #comidasaludable`
