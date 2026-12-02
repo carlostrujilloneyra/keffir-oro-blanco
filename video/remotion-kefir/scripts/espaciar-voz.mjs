@@ -4,30 +4,37 @@
   silencios miden ≥ 0.19 s: hay más de 40 ms de margen a cada lado).
   Si existe la transcripción de la voz original (transcripts/<voz>.whisper.json), escribe también la de la voz espaciada
   con cada palabra corrida lo que la movió el espaciado (Whisper sobre la voz espaciada se atrasa al final).
-  Uso: node scripts/espaciar-voz.mjs → public/audio/<voz>-espaciada.mp3 (+ transcripts/<voz>-espaciada.whisper.json)
-  Para otro producto: cambiar VOZ y FRASES.
+  Uso: node scripts/espaciar-voz.mjs [producto] → public/audio/<voz>-espaciada.mp3 (+ transcripts/<voz>-espaciada.whisper.json)
+  Sin producto, frutos-bosque. Para otro producto: agregar su voz y sus frases a VOCES.
 */
 import {spawnSync} from 'child_process';
 import {existsSync, readFileSync, writeFileSync} from 'fs';
 import path from 'path';
 
-const VOZ = 'voz-frutos-bosque-v2'; // en ../assets/sfx/
+// [palabra con que empieza la frase siguiente, segundo aprox. del silencio que la precede en la voz original, pausa extra]
+const VOCES = {
+  'frutos-bosque': {voz: 'voz-frutos-bosque-v2', frases: [
+    ['Mira', 2.9, 1.1], // 0.3 + 0.8: que "4 FRUTOS · 1 BOTELLA" se lea completo 1.5 s
+    ['Primero', 7.4, 0.5],
+    ['Segundo', 12.1, 0.5],
+    ['Tercero', 17.6, 0.5],
+    ['Y sí, es dulce', 21.5, 0.5],
+    ['Lo hacemos a mano', 26.0, 1.7], // 0.5 + 0.5 (sello ≥ 2 s) + 0.7 (ficha completa ≥ 2.2 s)
+    ['Separa el tuyo', 27.96, 1.2], // después de "…por lotes.": el servido dura ≈4 s
+    ['¿Dudas o pedidos?', 29.0, 1.1], // 0.5 + 0.6
+    ['Trialferi', 34.3, 0.6], // 0.3 + 0.3: "nosotros" termina 1.2 s antes del golpe final de la música (44.0)
+  ]},
+  // la voz ya trae sus pausas (con emociones): se alarga la de "¿Primera vez?" (6 golpes + 0.9 s), para que "LISTO" se vea
+  // 1.5 s al cerrar "…acero quirúrgico" y la tabla dure ≥ 2.5 s, y la de "Con granola" (2 golpes), para que "Y en la noche"
+  // se lea 1.5 s antes del corte al desayuno
+  'natural-vaca-cabra': {voz: 'voz-natural-vaca-cabra', frases: [['¿Primera vez?', 37.99, 4.114], ['Con granola', 42.35, 1.071]]},
+};
+const producto = process.argv[2] ?? 'frutos-bosque';
+if (!VOCES[producto]) throw new Error(`Uso: node scripts/espaciar-voz.mjs <${Object.keys(VOCES).join('|')}>`);
+const {voz: VOZ, frases: FRASES} = VOCES[producto]; // VOZ en ../assets/sfx/
 const raiz = path.resolve(import.meta.dirname, '..');
 const fuente = path.resolve(raiz, `../assets/sfx/${VOZ}.mp3`);
 const salida = path.join(raiz, `public/audio/${VOZ}-espaciada.mp3`);
-
-// [palabra con que empieza la frase siguiente, segundo aprox. del silencio que la precede en la voz original, pausa extra]
-const FRASES = [
-  ['Mira', 2.9, 1.1], // 0.3 + 0.8: que "4 FRUTOS · 1 BOTELLA" se lea completo 1.5 s
-  ['Primero', 7.4, 0.5],
-  ['Segundo', 12.1, 0.5],
-  ['Tercero', 17.6, 0.5],
-  ['Y sí, es dulce', 21.5, 0.5],
-  ['Lo hacemos a mano', 26.0, 1.7], // 0.5 + 0.5 (sello ≥ 2 s) + 0.7 (ficha completa ≥ 2.2 s)
-  ['Separa el tuyo', 27.96, 1.2], // después de "…por lotes.": el servido dura ≈4 s
-  ['¿Dudas o pedidos?', 29.0, 1.1], // 0.5 + 0.6
-  ['Trialferi', 34.3, 0.6], // 0.3 + 0.3: "nosotros" termina 1.2 s antes del golpe final de la música (44.0)
-];
 
 const {stderr} = spawnSync('ffmpeg', ['-hide_banner', '-i', fuente, '-af', 'silencedetect=noise=-32dB:d=0.14', '-f', 'null', '-'], {encoding: 'utf8'});
 const ini = [...stderr.matchAll(/silence_start: ([\d.]+)/g)].map((m) => +m[1]);

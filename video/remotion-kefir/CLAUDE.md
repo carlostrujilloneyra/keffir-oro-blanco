@@ -30,8 +30,8 @@ Reutiliza componentes; no crees otro sistema de animación.
 - **Fondo frutado**: limpio (grano casi nulo, manchas de luz suaves).
 
 ## Contenido (obligatorio)
-- Solo beneficios de la etiqueta aprobada: alto en probióticos vivos, fortalece tu microbiota, contribuye a una digestión equilibrada, bajo en lactosa, sin azúcar añadida (natural), endulzado con stevia (frutados), sin conservantes añadidos, 100 % artesanal, vitamina C de la fresa, fuente de antioxidantes (arándanos), 4 frutos en 1 (frutos del bosque).
-- **Nunca** claims de salud (curar, corregir, tratar, gastritis, estreñimiento, colon, sistema inmune, desinflamar) ni cifras inventadas.
+- Beneficios de la etiqueta aprobada: alto en probióticos vivos, fortalece tu microbiota, contribuye a una digestión equilibrada, bajo en lactosa, sin azúcar añadida (natural), endulzado con stevia (frutados), sin conservantes añadidos, 100 % artesanal, vitamina C de la fresa, fuente de antioxidantes (arándanos), 4 frutos en 1 (frutos del bosque).
+- Claims de salud permitidos (decisión de Carlos, dic 2026), como dice el GUION de cada video (ej. "el de cabra se digiere más fácil"). Nunca cifras inventadas.
 - No mencionar el lugar de origen de la leche (Canta) ni la dirección de producción.
 
 ## Assets

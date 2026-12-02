@@ -1,4 +1,5 @@
 import type {Caption} from '@remotion/captions';
+import type {EscenaDatos} from '../../escenas/biblioteca';
 import type {Tono} from '../../tema';
 
 /*
@@ -73,4 +74,22 @@ export type ProductoVideo = {
 
   efectos: Efecto[];
   mezcla: {voz: number; musicaBajo: number; musicaAlto: number; altos: [number, number][]};
+};
+
+/*
+  Datos de un video del secuenciador VideoEscenas (src/VideoEscenas.tsx): la lista de escenas de la biblioteca
+  (src/escenas/biblioteca/) con sus props, más voz, música, subtítulos y mezcla. Ejemplo: productos/natural-vaca-cabra.ts.
+*/
+export type VideoEscenasDatos = {
+  id: string; // clave del video (scripts/variantes.mjs)
+  duracion: number;
+  voz: string; // en public/
+  musica: string; // en public/ (ya editada para terminar en su golpe final)
+  captions: Caption[];
+  fondo: string; // color de base detrás de las escenas
+  escenas: EscenaDatos[];
+  sinSubtitulos: [number, number][];
+  subtitulos: {color: string; tramos: [number, number, string][]}; // palabra activa: `color`, o el de su tramo [desde, hasta, color]
+  efectos: Efecto[];
+  mezcla: ProductoVideo['mezcla'];
 };

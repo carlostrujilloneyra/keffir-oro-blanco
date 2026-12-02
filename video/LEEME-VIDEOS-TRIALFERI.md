@@ -4,12 +4,13 @@
 > Ubicación oficial: `~/Desktop/keffir-oro-blanco/video/` (fuente de verdad; la carpeta "Contextos para CLAUDE" del Escritorio es solo respaldo).
 
 ## Quién y cómo
-Carlos ("Doc" = Claude), Perú, español neutro. TRIALFERI: kéfir artesanal de su mamá (vaca tapa negra, cabra tapa dorada; frutados con stevia). Respuestas ordenadas, cuidando tokens, prompts completos listos para copiar. Sin claims de salud, precios ni envíos.
+Carlos ("Doc" = Claude), Perú, español neutro. TRIALFERI: kéfir artesanal de su mamá (vaca tapa negra, cabra tapa dorada; frutados con stevia). Respuestas ordenadas, cuidando tokens, prompts completos listos para copiar. Sin precios ni envíos. Claims de salud permitidos (decisión de Carlos, dic 2026).
 
 ## Qué leer según la tarea
 | Tarea | Leer |
 |---|---|
-| Video nuevo | `PATRON-VIDEOS-TRIALFERI.md` (plantilla) + `HOOKS-TRIALFERI.md` |
+| Video nuevo | `PATRON-VIDEOS-TRIALFERI.md` (plantilla y sección 7 = cómo escalar) + `HOOKS-TRIALFERI.md` + `ETIQUETAS-TRIALFERI.md` |
+| Continuar un video | Solo `videos/<producto>/GUION.md` y `videos/<producto>/PROMPTS.md` |
 | Prompts de ElevenLabs (voz, música, efectos, imágenes con etiqueta + logo, edición) y Claude Code | `PROMPTS-TRIALFERI.md` (sección 6 = método vigente) |
 | Video para una biotienda (mapa "cómo llegar", cierre con sus datos) | `CONTEXTO-VIDEOS-TRIALFERI.md` → "Videos para biotiendas" + `TEXTOS-REDES-TRIALFERI.md` → Biotiendas |
 | Textos para TikTok, Instagram, WhatsApp, biotiendas | `TEXTOS-REDES-TRIALFERI.md` (entregarlos siempre al terminar una pieza) |
@@ -17,6 +18,6 @@ Carlos ("Doc" = Claude), Perú, español neutro. TRIALFERI: kéfir artesanal de 
 | Detalle técnico de Remotion | `remotion-kefir/ESTADO.md` |
 
 ## Estado actual (dic 2026)
-- Terminado: video Kéfir Frutos del bosque (`remotion-kefir/out/kefir-frutos-bosque.mp4`) + banner `out/banner-promocional-frutos-bosque.png`.
-- Ramas: `feature/video-frutos-bosque` → base `videos/base` con la plantilla `VideoProducto` (cada video nuevo = rama `feature/video-<producto>` desde `videos/base`).
-- Próximo video sugerido: kéfir natural vaca vs cabra ("¿Tapa negra o tapa dorada?").
+- Terminado: video Kéfir Frutos del bosque (`remotion-kefir/out/kefir-frutos-bosque.mp4`) + banner `out/banner-promocional-frutos-bosque.png` (sus archivos siguen en la raíz: `GUION-FRUTOS-BOSQUE.md`, `VIDEO-FRUTOS-BOSQUE.md`).
+- Terminado: **kéfir natural vaca vs cabra** ("¿Tapa negra o tapa dorada?", 65.9 s), rama `feature/video-natural-vaca-cabra`: `remotion-kefir/out/kefir-natural-vaca-cabra.mp4` (+ `-sin-musica.mp4`) y portada `out/natural-vaca-cabra-tabla.png`. Es el primer video del secuenciador `VideoEscenas` (PATRON §6b). Pendiente: PDFs de las etiquetas naturales (las tarjetas se componen por código y se cambian al recorte del PDF agregando `pdf` en los datos) y merge a `videos/base`.
+- Ramas: cada video nuevo = rama `feature/video-<producto>` desde `videos/base`; al terminar se mergea a `videos/base`.

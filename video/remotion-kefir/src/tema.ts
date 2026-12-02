@@ -22,7 +22,7 @@ export const TINTA = '#15130F';
 export const PAPEL = '#F8F2E6';
 export const AZUL_ETIQUETA = '#1F8FE0';
 
-export type Tono = 'natural' | 'marino' | 'noche' | 'leche' | 'rosa' | 'fresa' | 'grosella' | 'arandanos' | 'uva' | 'frutos' | 'mora' | 'cacao' | 'cacaoNoche' | 'tinta';
+export type Tono = 'natural' | 'marino' | 'noche' | 'leche' | 'rosa' | 'fresa' | 'grosella' | 'arandanos' | 'uva' | 'frutos' | 'mora' | 'cacao' | 'cacaoNoche' | 'tinta' | 'dorado';
 
 export type Paleta = {
   luz: string; // zona iluminada del fondo
@@ -54,6 +54,8 @@ export const PALETAS: Record<Tono, Paleta> = {
   cacao: {luz: '#916046', base: '#5B3625', sombra: '#24130B', texto: PAPEL, acento: '#F4D6B0', cinta: PAPEL, cintaTexto: TINTA, subtitulo: '#E6B48A'},
   cacaoNoche: {luz: '#3A2318', base: '#160D0B', sombra: '#0B0605', texto: PAPEL, acento: '#F0C79E', cinta: PAPEL, cintaTexto: TINTA, subtitulo: '#E6B48A'},
   tinta: {luz: '#2E2A24', base: '#181613', sombra: '#090807', texto: PAPEL, acento: '#FFD27A', cinta: PAPEL, cintaTexto: TINTA},
+  // tapa dorada del kéfir de cabra (natural vaca vs cabra)
+  dorado: {luz: '#E8C377', base: '#B98A2F', sombra: '#4A3510', texto: PAPEL, acento: '#FFE3A3', cinta: TINTA, cintaTexto: PAPEL, subtitulo: '#E8C377'},
 };
 
 // El degradado verde de los botones `primary` de la web (`gradient-verde` en tailwind.config.ts).

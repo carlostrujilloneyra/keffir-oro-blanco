@@ -13,7 +13,7 @@
 - Portada: fotograma con el producto grande + el título del gancho, revisando el recorte del perfil.
 - Instagram: texto alternativo con "Kéfir <sabor> TRIALFERI".
 - Biotiendas: estado con su nombre, dirección y su WhatsApp; enviar el banner como documento.
-- Reglas: solo frases de la etiqueta, sin claims de salud, precios ni envíos.
+- Reglas: sin precios ni envíos; claims de salud permitidos (dic 2026).
 
 ## Hashtags base
 - Siempre: `#kefirperu #kefirlima #kefirartesanal #probioticos #limaperu #hechoamano #productosnaturales #comidasaludable`
@@ -102,3 +102,63 @@ Lo hacemos a mano, por lotes… cuando se acaba, toca esperar el siguiente 🙌
 TikTok: `#kefirfrutado #kefirdefrutas #kefirperu #kefirartesanal #probioticos`
 Instagram: `#kefirfrutado #kefirdefrutas #kefirperu #kefirlima #kefirartesanal #kefirdefresa #kefirdearandanos #frutosdelbosque #kefirdechocolate #probioticos #comidasaludable #desayunosaludable #productosnaturales #limaperu #hechoamano`
 Portada: "¿CUÁL ELIGES?" con las 4 botellas.
+
+---
+
+## Kéfir natural vaca vs cabra · "¿Tapa negra o tapa dorada?" (dic 2026)
+**TikTok / Instagram**
+```
+¿Tapa negra o tapa dorada? Parecen iguales… pero no lo son 👀🖤💛
+
+🖤 Tapa negra: kéfir de leche de vaca de establo
+💛 Tapa dorada: kéfir de leche de cabra de libre pastoreo… y se digiere más fácil
+
+Los dos:
+1️⃣ 100% kéfir natural, no es yogurt estilo kéfir
+2️⃣ Alto en probióticos vivos que fortalecen tu microbiota
+3️⃣ Bajos en lactosa, 0% azúcar añadida y sin conservantes
+✨ ¿Primera vez? Un shot de 30 ml en ayunas y otro en la noche
+
+Kéfir natural artesanal de 1 litro, hecho a mano por lotes en Lima. Separa el tuyo 🙌
+📲 Pídelo por WhatsApp al 941 462 492
+
+👇 Comenta: ¿negra o dorada?
+```
+TikTok: `#kefirnatural #kefirdecabra #kefirdevaca #kefirperu #kefirartesanal #probioticos`
+Instagram: `#kefirnatural #kefirdecabra #kefirdevaca #lechedecabra #kefirdeleche #kefirperu #kefirlima #kefirartesanal #probioticos #microbiota #desayunosaludable #comidasaludable #productosnaturales #limaperu #hechoamano`
+Texto alternativo (IG): `Kéfir natural de vaca (tapa negra) y de cabra (tapa dorada) TRIALFERI, 1 litro`
+
+**Estado WhatsApp (TRIALFERI)** · con el still de la tabla
+```
+🖤 ¿Tapa negra o 💛 tapa dorada?
+Kéfir natural de vaca o de cabra, 1 litro, hecho a mano por lotes. El de cabra se digiere más fácil 😉
+¿Cuál es el tuyo? 👉 Escríbeme y separa tu botella
+```
+
+**Estado EcoCultivo (banner)**
+```
+🖤💛 ¿Tapa negra o tapa dorada? Kéfir natural TRIALFERI
+
+🖤 Tapa negra: de leche de vaca de establo
+💛 Tapa dorada: de leche de cabra de libre pastoreo, se digiere más fácil
+✔️ 100% kéfir natural, alto en probióticos
+✔️ Bajo en lactosa, 0% azúcar añadida, sin conservantes
+
+Encuéntralos en Bio Tienda EcoCultivo 🌿
+📍 Mercado San Felipe · Ca. El Carmen 1159, Tienda 577 – Surquillo
+📲 Pídelo o pregúntanos al 950 172 732
+```
+
+**Estado VerdeRaíz (banner)**
+```
+🖤💛 ¿Ya sabes cuál es el tuyo: vaca o cabra?
+
+Kéfir natural TRIALFERI:
+🖤 Tapa negra: leche de vaca de establo
+💛 Tapa dorada: leche de cabra de libre pastoreo, se digiere más fácil
+✔️ Alto en probióticos, bajo en lactosa y sin azúcar añadida
+
+Disponible en Biotienda VerdeRaíz 🌱
+📍 C.C. Unicachi, Tienda 77 – Comas
+📲 Escríbenos al 942 469 453 y separa el tuyo
+```

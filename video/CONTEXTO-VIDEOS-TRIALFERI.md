@@ -108,7 +108,7 @@
 - Cada texto visible ≥1.5 s; escenas clave (servido, sabores) sin apuro.
 - Transiciones limpias (sin manchas ni máscaras raras).
 - Música con ducking al 30 % bajo la voz; efectos sutiles en los cortes.
-- Reglas de contenido: solo claims de la etiqueta, sin precios, contacto correcto.
+- Reglas de contenido: sin precios, contacto correcto; claims de salud permitidos (dic 2026).
 
 
 ---

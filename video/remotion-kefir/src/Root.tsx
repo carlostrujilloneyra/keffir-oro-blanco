@@ -7,7 +7,8 @@ import {natural as naturalVoz} from './datos/natural';
 import {ajustarAlRitmo} from './datos/ritmo';
 import {ALTO_IG, ANCHO_IG, InstagramNaturales} from './stills/InstagramNaturales';
 import {CualEligesEcocultivo, CualEligesEcocultivoFinal, CualEligesEcocultivoLimpia} from './stills/CualEligesEcocultivo';
-import {PRODUCTOS} from './datos/productos';
+import {PRODUCTOS, VIDEOS_ESCENAS} from './datos/productos';
+import {propsEscenas, VideoEscenas} from './VideoEscenas';
 import {propsDe, VideoProducto} from './VideoProducto';
 import {ALTO, ANCHO, FPS} from './tema';
 import {VideoKefir} from './VideoKefir';
@@ -32,6 +33,9 @@ export const Root: React.FC = () => (
     {/* plantilla VideoProducto: un video por producto (src/datos/productos/); frutos del bosque es KefirFrutosBosque */}
     <Composition id="KefirFrutosBosque" component={VideoProducto} durationInFrames={Math.round(PRODUCTOS['frutos-bosque'].duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO}
       defaultProps={propsDe('frutos-bosque')} />
+    {/* secuenciador VideoEscenas: escenas de la biblioteca elegidas en src/datos/productos/<video>.ts */}
+    <Composition id="KefirNaturalVacaCabra" component={VideoEscenas} durationInFrames={Math.round(VIDEOS_ESCENAS['natural-vaca-cabra'].duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO}
+      defaultProps={propsEscenas('natural-vaca-cabra')} />
     {/* imagen fija para el estado de WhatsApp de EcoCultivo */}
     <Still id="EcocultivoCualEliges" component={CualEligesEcocultivo} width={ANCHO} height={ALTO} />
     <Still id="EcocultivoCualEligesLimpia" component={CualEligesEcocultivoLimpia} width={ANCHO} height={ALTO} />
