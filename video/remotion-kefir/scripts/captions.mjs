@@ -76,6 +76,24 @@ const arreglos = {
     '941-462-492.': [['941', 38.84, 39.65], ['462', 39.7, 40.18], ['492.', 40.36, 41.2]],
     'Trialferi.': [['TRIALFERI.']],
   },
+  // voz-natural-vaca-cabra-espaciada (+0.9 s antes de "¿Primera vez?"). Las claves `texto@inicio` corrigen una sola aparición
+  // de una palabra repetida ("negra" del cierre). Los grupos del número salen de los silencios de la voz espaciada.
+  'natural-vaca-cabra': {
+    'Primero,': [['Primero:']],
+    'Segundo,': [['Segundo:']],
+    'Tercero,': [['Tercero:']],
+    Yel: [['Y', 17.62, 17.72], ['el', 17.72, 17.82]],
+    '100%': [['100 %']],
+    'quirúrgico.¿Primera': [['quirúrgico.', 37.09, 37.86], ['¿Primera', 39.02, 39.46]],
+    'granolas,': [['granola,']],
+    'lotes.¿Separa': [['lotes.', 49.29, 49.73], ['Separa', 49.94, 50.34]],
+    'hoy?': [['hoy.']],
+    'Comenta,': [['Comenta:']],
+    'negra@51.95': [['¿negra']],
+    'dorada,': [['dorada?']],
+    '941-462-492.': [['941', 54.43, 55.0], ['462', 55.13, 56.0], ['492.', 56.18, 57.11]],
+    'Trialferi,': [['TRIALFERI...', 57.34, 57.95]],
+  },
 };
 
 for (const [variante, {voz}] of Object.entries(VARIANTES)) {
@@ -83,7 +101,7 @@ for (const [variante, {voz}] of Object.entries(VARIANTES)) {
   const fix = arreglos[variante];
   const out = [];
   for (const p of palabras) {
-    const partes = fix[p.text] ?? [[p.text]];
+    const partes = fix[`${p.text}@${p.start}`] ?? fix[p.text] ?? [[p.text]];
     for (const [text, a = p.start, b = p.end] of partes)
       out.push({text: (out.length ? ' ' : '') + text, startMs: Math.round(a * 1000), endMs: Math.round(b * 1000), timestampMs: Math.round(((a + b) / 2) * 1000), confidence: null});
   }

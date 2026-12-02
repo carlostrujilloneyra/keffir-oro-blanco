@@ -164,3 +164,61 @@ export const IconoUbicacion: React.FC<P> = (p) => (
     <circle cx="24" cy="19" r="5" />
   </Svg>
 );
+
+// Natural vaca vs cabra: línea del proceso (establo, cabra, olla, botella) y tarjetas del desayuno (bowl, espiga).
+export const IconoEstablo: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <path d="M5 21L24 7l19 14" />
+    <path d="M9 18v23h30V18" />
+    <path d="M18 41V28h12v13M18 28l12 13M30 28L18 41" />
+    <path d="M20 17h8" />
+  </Svg>
+);
+
+export const IconoCabra: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <path d="M18 17c-2-5 0-10 5-12M30 17c2-5 0-10-5-12" />
+    <path d="M17 18c0-2 3-3.5 7-3.5s7 1.5 7 3.5v12c0 5-3 9-7 9s-7-4-7-9Z" />
+    <path d="M17 21c-4 0-7-1.5-9-4M31 21c4 0 7-1.5 9-4" />
+    <path d="M24 39l-2 5h4Z" />
+    <path d="M21 26h.01M27 26h.01" strokeWidth="3" />
+  </Svg>
+);
+
+export const IconoOlla: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <path d="M8 19h32v16a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6Z" />
+    <path d="M5 19h38M3 24h5M40 24h5" />
+    <path d="M18 19v-3a6 3 0 0 1 12 0v3" />
+    <path d="M18 9c0-2 2-2 2-4M24 9c0-2 2-2 2-4M30 9c0-2 2-2 2-4" />
+  </Svg>
+);
+
+export const IconoBotella: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <rect x="19" y="3" width="10" height="5" rx="1.5" />
+    <path d="M20 8v4c-4 2-6 5-6 9v19a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V21c0-4-2-7-6-9V8" />
+    <path d="M14 24h20v11H14" />
+  </Svg>
+);
+
+export const IconoBowl: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <path d="M5 23h38c0 10-8.5 17-19 17S5 33 5 23Z" />
+    <path d="M17 40l-1 4h16l-1-4" />
+    <path d="M12 23c1-4 4-6 7-5 1-3 5-4 7-2 3-2 7-1 8 2 3 0 5 2 5 5" />
+  </Svg>
+);
+
+export const IconoEspiga: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <path d="M24 44V10" />
+    {[14, 21, 28].map((y) => (
+      <React.Fragment key={y}>
+        <path d={`M24 ${y + 6}c-6 0-9-4-9-8 5 0 9 3 9 8Z`} />
+        <path d={`M24 ${y + 6}c6 0 9-4 9-8-5 0-9 3-9 8Z`} />
+      </React.Fragment>
+    ))}
+    <path d="M24 10c-2-2-2-5 0-7 2 2 2 5 0 7Z" />
+  </Svg>
+);

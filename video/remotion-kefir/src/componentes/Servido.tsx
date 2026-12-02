@@ -12,8 +12,12 @@ import {PAPEL} from '../tema';
 const KEFIR = '#FBF6EA';
 const KEFIR_SOMBRA = '#D9CFBB';
 
-// Botella (vaca-1l recortada: 451x1449). La tapa ocupa el 6.6 % superior.
-const BW = 340, BH = (BW * 1449) / 451, TAPA = BH * 0.066, BOCA_RX = BW * 0.255;
+/*
+  Botella recortada que sirve: `ancho` en el cuadro, `proporcion` alto/ancho del PNG, `tapa` fracción del alto que ocupa la
+  tapa y `boca` radio de la boca en fracción del ancho. Por defecto vaca-1l (451x1449, tapa en el 6.6 % superior).
+*/
+export type BotellaServido = {src: string; ancho: number; proporcion: number; tapa: number; boca: number};
+const VACA_1L: BotellaServido = {src: 'img/vaca-1l.png', ancho: 340, proporcion: 1449 / 451, tapa: 0.066, boca: 0.255};
 // Vaso de shot (fondo grueso): boca, base, alto, grosor del fondo y altura de la línea de 30 ml (fracción del interior).
 const VW = 200, VB = 158, VH = 266, FONDO = 58, MARCA = 0.8, PARED = 8;
 const elipse = (w: number) => w * 0.075;
@@ -32,7 +36,8 @@ const bezier = (p: Pt[], u: number): {p: Pt; n: Pt} => {
   return {p: [x, y], n: [-dy / l, dx / l]};
 };
 
-export const Servido: React.FC<{t: number; vaso: [number, number]; boca: [number, number]; cues: {inclina: number; sirve: number; lleno: number; fin: number}}> = ({t, vaso, boca, cues}) => {
+export const Servido: React.FC<{t: number; vaso: [number, number]; boca: [number, number]; cues: {inclina: number; sirve: number; lleno: number; fin: number}; botella?: BotellaServido}> = ({t, vaso, boca, cues, botella = VACA_1L}) => {
+  const BW = botella.ancho, BH = BW * botella.proporcion, TAPA = BH * botella.tapa, BOCA_RX = BW * botella.boca;
   const [vx, vy] = vaso; // centro de la base del vaso
   const tope = vy - VH, piso = vy - FONDO;
   const anchoEn = (y: number) => VB + ((VW - VB) * (vy - y)) / VH;
@@ -73,7 +78,7 @@ export const Servido: React.FC<{t: number; vaso: [number, number]; boca: [number
     <>
       {/* botella sin tapa, girando sobre su boca */}
       <div style={{position: 'absolute', left: bx - BW / 2, top: by - TAPA, width: BW, height: BH, transformOrigin: `50% ${TAPA}px`, rotate: `${ang}deg`, filter: 'drop-shadow(0 30px 40px rgba(4,12,20,.45))'}}>
-        <Img src={staticFile('img/vaca-1l.png')} style={{width: BW, height: BH, clipPath: tapa > 0 ? `inset(${TAPA - 2}px 0 0 0)` : undefined}} />
+        <Img src={staticFile(botella.src)} style={{width: BW, height: BH, clipPath: tapa > 0 ? `inset(${TAPA - 2}px 0 0 0)` : undefined}} />
         {tapa > 0 && (
           <svg width={BW} height={60} viewBox={`${-BW / 2} -30 ${BW} 60`} style={{position: 'absolute', left: 0, top: TAPA - 30, overflow: 'visible'}}>
             <ellipse rx={BOCA_RX} ry={BOCA_RX * 0.17} fill={KEFIR} stroke="rgba(255,255,255,.92)" strokeWidth="6" />
@@ -83,7 +88,7 @@ export const Servido: React.FC<{t: number; vaso: [number, number]; boca: [number
       </div>
       {/* la tapa salta al destapar */}
       {tapa > 0 && tapa < 1 && (
-        <Img src={staticFile('img/vaca-1l.png')} style={{position: 'absolute', left: bx - BW / 2 + tapa * 150, top: by - TAPA - tapa * 260 + tapa * tapa * 120, width: BW, height: BH, clipPath: `inset(0 0 ${BH - TAPA}px 0)`, rotate: `${tapa * 70}deg`, transformOrigin: `50% ${TAPA / 2}px`, opacity: 1 - tapa * tapa}} />
+        <Img src={staticFile(botella.src)} style={{position: 'absolute', left: bx - BW / 2 + tapa * 150, top: by - TAPA - tapa * 260 + tapa * tapa * 120, width: BW, height: BH, clipPath: `inset(0 0 ${BH - TAPA}px 0)`, rotate: `${tapa * 70}deg`, transformOrigin: `50% ${TAPA / 2}px`, opacity: 1 - tapa * tapa}} />
       )}
 
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
