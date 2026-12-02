@@ -9,5 +9,7 @@ export const VARIANTES = {
   'frutos-bosque': {id: 'KefirFrutosBosque', voz: 'voz-frutos-bosque-v2-espaciada', still: {segundo: 30.4, salida: 'out/frutos-bosque-ficha.png', props: {subtitulos: false}}},
   // secuenciador VideoEscenas (src/VideoEscenas.tsx); el still es la tabla comparativa (portada y estado de WhatsApp)
   'natural-vaca-cabra': {id: 'KefirNaturalVacaCabra', voz: 'voz-natural-vaca-cabra-espaciada', still: {segundo: 41.6, salida: 'out/natural-vaca-cabra-tabla.png', props: {subtitulos: false}}},
+  // variante EcoCultivo (final con mapa y cierre de la tienda); la tabla es la misma del video base
+  'natural-vaca-cabra-ecocultivo': {id: 'KefirNaturalVacaCabraEcocultivo', voz: 'voz-natural-vaca-cabra-ecocultivo-espaciada'},
 };
 export const NOMBRES = Object.keys(VARIANTES).join('|');

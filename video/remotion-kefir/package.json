@@ -19,7 +19,9 @@
     "render:frutos-bosque": "node scripts/render.mjs frutos-bosque",
     "preparar:natural-vaca-cabra": "node scripts/preparar-natural-vaca-cabra.mjs",
     "prueba:natural-vaca-cabra": "node scripts/render.mjs natural-vaca-cabra --prueba",
-    "render:natural-vaca-cabra": "node scripts/render.mjs natural-vaca-cabra"
+    "render:natural-vaca-cabra": "node scripts/render.mjs natural-vaca-cabra",
+    "prueba:natural-vaca-cabra-ecocultivo": "node scripts/render.mjs natural-vaca-cabra-ecocultivo --prueba",
+    "render:natural-vaca-cabra-ecocultivo": "node scripts/render.mjs natural-vaca-cabra-ecocultivo"
   },
   "dependencies": {
     "@react-three/drei": "9.122.0",

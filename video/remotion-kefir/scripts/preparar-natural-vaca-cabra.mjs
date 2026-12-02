@@ -52,16 +52,22 @@ for (const f of ['franja-vaca', 'franja-cabra']) {
   A + B + A + B[6 compases] = 29 compases, así el compás final empieza en 63.51 y su último golpe cae en 64.58, justo
   después de "…con nosotros" (64.28 en la voz espaciada).
 */
-const musica = path.join(A, 'sfx/musica-natural-vaca-cabra.mp3'), musicaEdit = path.join(raiz, 'public/audio/musica-natural-vaca-cabra-edit.wav');
-if (!vigente(musicaEdit, musica)) {
-  const TRAMOS = [[0, 1.38], [23.526, 55.68], [23.526, 40.675], [40.675, 53.536], [55.68, 65.04]];
+const musica = path.join(A, 'sfx/musica-natural-vaca-cabra.mp3');
+const editar = (salida, TRAMOS) => {
+  if (vigente(salida, musica)) return;
   const f = TRAMOS.map(([a, b], i) => `[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS[t${i}]`);
   let previo = 't0';
   for (let i = 1; i < TRAMOS.length; i++) {
     f.push(`[${previo}][t${i}]acrossfade=d=0.01:c1=tri:c2=tri[m${i}]`);
     previo = `m${i}`;
   }
-  correr('ffmpeg', ['-y', '-v', 'error', '-i', musica, '-filter_complex', f.join(';'), '-map', `[${previo}]`, '-ar', '48000', musicaEdit]);
-  console.log('música editada');
-}
+  correr('ffmpeg', ['-y', '-v', 'error', '-i', musica, '-filter_complex', f.join(';'), '-map', `[${previo}]`, '-ar', '48000', salida]);
+  console.log('música editada', path.basename(salida));
+};
+editar(path.join(raiz, 'public/audio/musica-natural-vaca-cabra-edit.wav'), [[0, 1.38], [23.526, 55.68], [23.526, 40.675], [40.675, 53.536], [55.68, 65.04]]);
+/*
+  Variante EcoCultivo (final de la tienda, 12.9 s más): A + B + A + B + B[últimos 5 compases] = 35 compases; el B completo
+  y su final siguen tal cual en la pista, así el compás final cae 6 compases (12.86 s) después que en el video base.
+*/
+editar(path.join(raiz, 'public/audio/musica-natural-vaca-cabra-ecocultivo-edit.wav'), [[0, 1.38], [23.526, 55.68], [23.526, 40.675], [40.675, 55.68], [44.962, 65.04]]);
 console.log('Preparación lista.');

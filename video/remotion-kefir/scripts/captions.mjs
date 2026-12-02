@@ -94,6 +94,30 @@ const arreglos = {
     '941-462-492.': [['941', 58.715, 59.285], ['462', 59.415, 60.285], ['492.', 60.465, 61.395]],
     'Trialferi,': [['TRIALFERI...', 61.625, 62.235]],
   },
+  // voz-natural-vaca-cabra-ecocultivo-espaciada: la de arriba hasta "hoy." y el final de la tienda (scripts/espaciar-voz.mjs).
+  // Los cortes de palabras pegadas, los grupos del número y el fin de "cuida" salen de los silencios de la voz final.
+  'natural-vaca-cabra-ecocultivo': {
+    'Primero,': [['Primero:']],
+    'Segundo,': [['Segundo:']],
+    'Tercero,': [['Tercero:']],
+    Yel: [['Y', 17.62, 17.72], ['el', 17.72, 17.82]],
+    '100%': [['100 %']],
+    'quirúrgico.¿Primera': [['quirúrgico.', 37.09, 37.86], ['¿Primera', 42.234, 42.674]],
+    'granolas,': [['granola,']],
+    'lotes.¿Separa': [['lotes.', 53.575, 54.015], ['Separa', 54.225, 54.625]],
+    'hoy?': [['hoy.']],
+    Biotienda: [['Bio Tienda']],
+    'Ecocultivo.': [['EcoCultivo...']],
+    'Surquillo.': [['Surquillo...']],
+    Cayel: [['calle', 62.22, 62.4], ['El', 62.4, 62.5]],
+    '1159.': [['1159...']],
+    '577.': [['577.', 65.58, 66.62]],
+    'Comenta,¿negra': [['Comenta:', 67.435, 67.957], ['¿negra', 68.147, 68.616]],
+    Yescríbeles: [['Y', 69.627, 69.75], ['escríbeles', 69.75, 70.626]],
+    '950-172-732.': [['950', 70.926, 71.63], ['172', 71.82, 72.729], ['732.', 72.876, 74.009]],
+    Te: [['te']],
+    'cuida.': [['cuida.', 76.686, 77.125]],
+  },
 };
 
 for (const [variante, {voz}] of Object.entries(VARIANTES)) {

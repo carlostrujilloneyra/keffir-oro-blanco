@@ -16,7 +16,7 @@ import type {Efecto, VideoEscenasDatos} from './tipos';
   compás final con el último golpe en 64.58. Todos los cortes caen en golpes, en la pausa antes de su frase:
   1.385, 2.456 (gancho) · 4.598 · 8.882 · 13.167 · 20.665 · 28.162 · 31.911 · 39.409 · 42.087 · 47.442 · 52.262 · 55.476.
 */
-const T = {
+export const T = {
   // 1 · gancho: "¿Tapa negra" 0.13–1.25 · "o tapa dorada?" 1.66–2.89 · "Parecen iguales" 3.31–4.37 (sobre las franjas)
   golpes: [0, 1.385, 2.456] as [number, number, number], negra: 0.36, negraCae: 0.66, dorada: 1.8, doradaCae: 1.92, pregunta: 2.5,
   // 2 · curiosidad: "pero no lo son" 4.76 · "Mira la etiqueta" 6.01 · "casi nadie la lee" 7.03–8.6
@@ -44,7 +44,7 @@ const T = {
   e12: 55.476, comenta: 55.59, negraDorada: 56.24, cambio: 57.47, whatsapp: 57.7, grupos: [[58.715, 59.285], [59.415, 60.285], [60.465, 61.395]] as [number, number][], marca: 61.625,
 };
 
-const C = {
+export const C = {
   tinta: '#0B1626', azul: '#8AD2FF', dorado: '#E8C377', doradoBase: '#B98A2F', papel: '#F8F2E6', amarillo: '#FFD27A', verde: '#2FBF71',
 };
 const IMG = (f: string) => `img/natural-vaca-cabra/${f}`;
@@ -54,7 +54,7 @@ const TAPAS: Muestra[] = [
   {etiqueta: 'Tapa dorada', color: C.doradoBase, brillo: '#FFE3A3'},
 ];
 // las dos botellas en franjas (gancho y cierre): cx, tapa y base medidos sobre las imágenes a 1080x1913
-const FRANJAS: Sabor[] = [
+export const FRANJAS: Sabor[] = [
   {src: IMG('franja-vaca-1080.webp'), tono: 'noche', cx: 536, tapa: 450, base: 1600, degradado: ['#1C1D22', '#0B0B0D']},
   {src: IMG('franja-cabra-1080.webp'), tono: 'dorado', cx: 540, tapa: 376, base: 1650, degradado: ['#8A6420', '#3A2A0C']},
 ];

@@ -36,6 +36,9 @@ export const Root: React.FC = () => (
     {/* secuenciador VideoEscenas: escenas de la biblioteca elegidas en src/datos/productos/<video>.ts */}
     <Composition id="KefirNaturalVacaCabra" component={VideoEscenas} durationInFrames={Math.round(VIDEOS_ESCENAS['natural-vaca-cabra'].duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO}
       defaultProps={propsEscenas('natural-vaca-cabra')} />
+    {/* variante EcoCultivo: mismo video hasta "…separa el tuyo hoy." + mapa y cierre de la tienda */}
+    <Composition id="KefirNaturalVacaCabraEcocultivo" component={VideoEscenas} durationInFrames={Math.round(VIDEOS_ESCENAS['natural-vaca-cabra-ecocultivo'].duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO}
+      defaultProps={propsEscenas('natural-vaca-cabra-ecocultivo')} />
     {/* imagen fija para el estado de WhatsApp de EcoCultivo */}
     <Still id="EcocultivoCualEliges" component={CualEligesEcocultivo} width={ANCHO} height={ALTO} />
     <Still id="EcocultivoCualEligesLimpia" component={CualEligesEcocultivoLimpia} width={ANCHO} height={ALTO} />

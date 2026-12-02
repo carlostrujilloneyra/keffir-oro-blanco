@@ -36,6 +36,14 @@ npm run prueba:natural-vaca-cabra     # 720p
 npm run render:natural-vaca-cabra     # out/kefir-natural-vaca-cabra.mp4, -sin-musica.mp4 y out/natural-vaca-cabra-tabla.png
 ```
 
+## Variante EcoCultivo · KefirNaturalVacaCabraEcocultivo (en revisión, dic 2026)
+Mismas 11 escenas hasta "…separa el tuyo hoy." + `MapaTienda` (57.08) + `CierreTienda` (67.26), 78.8 s. Datos:
+`src/datos/productos/natural-vaca-cabra-ecocultivo.ts`; tienda en `src/datos/tiendas/ecocultivo.ts` (plano, carteles, logo, WhatsApp).
+Voz: `node scripts/espaciar-voz.mjs natural-vaca-cabra-ecocultivo` (pega `voz-natural-vaca-cabra-final-ecocultivo.mp3` tras "hoy.";
++1 golpe antes de "Comenta", +0.6 s antes de "Bio Tienda EcoCultivo"). Música: `musica-natural-vaca-cabra-ecocultivo-edit.wav`
+(+5 compases de B), golpe final 77.44, 0.31 s tras "…te cuida". Storyboard del tramo nuevo:
+`npm run storyboard natural-vaca-cabra-ecocultivo 57:78.8:0.75`. Pendiente: aprobación → prueba 720p → render.
+
 ---
 
 # Estado · KefirFrutosBosque (kéfir Frutos del bosque, vaca, 475 ml)
