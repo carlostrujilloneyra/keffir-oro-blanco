@@ -18,6 +18,7 @@ import {useTramo} from './comun';
   - `pregunta` (opcional): titular que ocupa el sitio del logo y la llamada hasta que entra el logo (sale en `cambio`).
   - `cinta` (opcional): sale en `escribe`, donde entran la dirección y el WhatsApp.
   - `limpio`: fondo parejo sin grano (el de las variantes EcoCultivo); sin indicar, el que dé el video.
+  - `remate` (opcional): segundo en que la voz vuelve a decir la tienda: pulso de brillo en el logo.
 */
 export type CierreTiendaProps = {
   tono: Tono;
@@ -33,6 +34,7 @@ export type CierreTiendaProps = {
   numero: {txt: string; grupos: number[]}; // "950 172 732" y el segundo en que la voz dice cada grupo
   luz: number;
   acento: string;
+  remate?: number;
 };
 
 const LOGO = 372;
@@ -61,7 +63,7 @@ const ConFondo: React.FC<{limpio?: boolean; children: React.ReactNode}> = ({limp
     </LimpioCtx.Provider>
   );
 
-export const CierreTienda: React.FC<CierreTiendaProps> = ({tono, limpio, pie, logo, cta, pregunta, cinta, escribe, direccion, whatsapp, numero, luz, acento}) => {
+export const CierreTienda: React.FC<CierreTiendaProps> = ({tono, limpio, pie, logo, cta, pregunta, cinta, escribe, direccion, whatsapp, numero, luz, acento, remate}) => {
   const t = useT();
   const {inicio} = useTramo();
   const previo = muelle(t, inicio - 0.12, true);
@@ -73,6 +75,7 @@ export const CierreTienda: React.FC<CierreTiendaProps> = ({tono, limpio, pie, lo
   const yCta = 410 - (cta.lineas.length * tam + (cta.lineas.length - 1) * 10) / 2;
   const centroLogo = [SEGURA.x0 - 12 + LOGO / 2, 232 + LOGO / 2];
   const cueGrupo = numero.grupos;
+  const brilla = remate === undefined ? 0 : pulso(t, remate, 0.06, 0.7);
   return (
     <AbsoluteFill>
       <ConFondo limpio={limpio}>
@@ -92,9 +95,14 @@ export const CierreTienda: React.FC<CierreTiendaProps> = ({tono, limpio, pie, lo
           ))}
         </Sale>
       )}
+      {/* remate: destello cálido detrás del logo cuando la voz vuelve a decir la tienda */}
+      {brilla > 0 && (
+        <div style={{position: 'absolute', left: centroLogo[0] - 300, top: centroLogo[1] - 300, width: 600, height: 600, borderRadius: '50%',
+          background: `radial-gradient(closest-side, rgba(255,247,230,.85), ${acento} 45%, transparent)`, opacity: brilla * 0.8}} />
+      )}
       {eco > 0 && (
         <Img src={staticFile(logo.src)} style={{position: 'absolute', left: centroLogo[0] - LOGO * 0.47, top: centroLogo[1] - LOGO * 0.47, width: LOGO * 0.94, height: LOGO * 0.94,
-          borderRadius: '50%', opacity: cl(eco * 3), scale: `${0.15 + eco * 0.85}`, boxShadow: '0 16px 40px rgba(0,0,0,.45)'}} />
+          borderRadius: '50%', opacity: cl(eco * 3), scale: `${(0.15 + eco * 0.85) * (remate === undefined ? 1 : 1 + brilla * 0.05)}`, boxShadow: '0 16px 40px rgba(0,0,0,.45)'}} />
       )}
       {cta.lineas.map((l, i) => (
         <Linea key={l} txt={l} t={t} en={cta.en + i * 0.1} x={SEGURA.x0 + LOGO + 10} y={yCta + i * (tam + 10)} tam={tam} resalta={cta.resalta} colorResalta={acento} />

@@ -29,3 +29,8 @@
 ## Resultado
 - `remotion-kefir/out/kefir-natural-vaca-cabra.mp4` (+ `-sin-musica`), still `natural-vaca-cabra-tabla.png`.
 - Textos para redes y tiendas: `TEXTOS-REDES-TRIALFERI.md`.
+
+## Variante EcoCultivo (dic 2026)
+- Mismo video hasta "…separa el tuyo hoy." + `MapaTienda` y `CierreTienda` (biblioteca, datos de la tienda en `src/datos/tiendas/ecocultivo.ts`); voz final generada con la frase anterior y recortada, pegada con `espaciar-voz.mjs`.
+- El cierre promociona a la tienda: logo de EcoCultivo con "Y escríbeles", remate de brillo en "Bio Tienda EcoCultivo… te cuida"; la tarjeta del mapa lleva el logo y se abre antes del pin.
+- Detalle y decisiones: `VARIANTE-ECOCULTIVO.md`. Los videos EcoCultivo anteriores se verificaron idénticos con 68 stills antes/después.

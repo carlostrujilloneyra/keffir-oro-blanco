@@ -43,6 +43,9 @@ Voz: `node scripts/espaciar-voz.mjs natural-vaca-cabra-ecocultivo` (pega `voz-na
 +1 golpe antes de "Comenta", +0.6 s antes de "Bio Tienda EcoCultivo"). Música: `musica-natural-vaca-cabra-ecocultivo-edit.wav`
 (+5 compases de B), golpe final 77.44, 0.31 s tras "…te cuida". Storyboard del tramo nuevo:
 `npm run storyboard natural-vaca-cabra-ecocultivo 57:78.8:0.75`. Pendiente: aprobación → prueba 720p → render.
+Ajustes del storyboard: logo de EcoCultivo en la tarjeta (`logoTarjeta`), tarjeta 60 px más arriba con 4 filas (no tapa el pin),
+logo y CTA del cierre entran con "Y escríbeles" y el último "Bio Tienda EcoCultivo" es el remate (`remate`: brillo en el logo).
+Decisiones y voz: `../videos/natural-vaca-cabra/VARIANTE-ECOCULTIVO.md`.
 
 ---
 

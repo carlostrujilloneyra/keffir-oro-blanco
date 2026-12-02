@@ -19,7 +19,7 @@ const F = {
   e12: 57.083, baja: 58.15, ruta: 59.0, tarjeta: 60.06, mercado: 60.16, sanFelipe: 60.38, carmen: 62.2, numero: 63.23, tienda: 64.92,
   // cierre: corte en el golpe de la pausa antes de "Comenta" (67.44): "¿negra" 68.15 · "Y escríbeles" 69.63 · 950 / 172 / 732 ·
   // "Bio Tienda EcoCultivo" 74.84 · "te cuida" 76.61–77.12 · golpe final de la música 77.44
-  e13: 67.26, comenta: 67.44, negra: 68.15, escribe: 69.63, grupos: [[70.926, 71.63], [71.82, 72.729], [72.876, 74.009]] as [number, number][], marca: 74.84, cuida: 76.61,
+  e13: 67.26, comenta: 67.44, preguntaEn: 67.95, negra: 68.15, escribe: 69.63, grupos: [[70.926, 71.63], [71.82, 72.729], [72.876, 74.009]] as [number, number][], marca: 74.84, cuida: 76.61,
 };
 const DORADO = C.dorado; // `dorado` de tema.ts (PALETAS.dorado.luz)
 
@@ -35,7 +35,7 @@ const FINAL: Efecto[] = [
   ['riser', F.e13 - 2, 0.24, 2, 0.5], ['impacto', F.e13 - 0.04, 0.24], ['burbujas', F.e13, 0.1],
   ['sticker-pop', F.comenta, 0.2], ['pop', F.negra, 0.12], ['impacto', F.escribe - 0.03, 0.4],
   ...F.grupos.map(([a, b]): Efecto => ['teclado-rapido', a, 0.2, b - a + 0.05]),
-  ['woosh', F.marca - 0.32, 0.1], ['brillo-luz', F.marca - 0.05, 0.26], ['brillo-luz', F.cuida - 0.05, 0.3],
+  ['woosh', F.escribe - 0.12, 0.1], ['brillo-luz', F.marca - 0.05, 0.26], ['brillo-luz', F.cuida - 0.05, 0.3],
 ];
 
 export const naturalVacaCabraEcocultivo: VideoEscenasDatos = {
@@ -59,20 +59,23 @@ export const naturalVacaCabraEcocultivo: VideoEscenasDatos = {
         plano: ECOCULTIVO.plano,
         cues: {baja: F.baja, ruta: F.ruta, pin: F.numero, tarjeta: F.tarjeta},
         carteles: [{txt: ECOCULTIVO.carteles[0], en: F.sanFelipe, giro: 7}, {txt: ECOCULTIVO.carteles[1], en: F.carmen, giro: -5, abajoIzq: true}],
+        logoTarjeta: ECOCULTIVO.logo,
         tarjeta: [{txt: ECOCULTIVO.nombre, en: F.tarjeta + 0.12}, {txt: ECOCULTIVO.mercado, en: F.mercado + 0.12}, {txt: ECOCULTIVO.calle, en: F.numero}, {txt: ECOCULTIVO.tienda, en: F.tienda}],
       },
     },
     {
-      // fase A: "Comenta" (cinta) y "¿Negra o dorada?"; fase B en "Y escríbeles": dirección, WhatsApp y el número, cada grupo
-      // con su palabra; en "Bio Tienda EcoCultivo" la pregunta sale y crece el logo con "Encuéntralos en EcoCultivo"
+      // fase A: "Comenta" (cinta) y "¿Negra o dorada?" (entra al terminar "Comenta:", 0.2 s antes de "¿negra", para leerse
+      // 1.5 s); fase B en "Y escríbeles": la pregunta sale corta, crece el logo con "Encuéntralos en EcoCultivo" y entran
+      // dirección, WhatsApp y el número, cada grupo con su palabra. Remate en "Bio Tienda EcoCultivo… te cuida": brillo
+      // en el logo y línea de luz
       id: '13-cierre-tienda', tipo: 'CierreTienda', inicio: F.e13, transicion: 'flash', color: DORADO,
       props: {
         tono: 'tinta', limpio: true,
         pie: {franjas: FRANJAS},
-        logo: {src: ECOCULTIVO.logo, cambio: F.marca - 0.22},
-        pregunta: {lineas: ['¿Negra o', 'dorada?'], resalta: 'dorada?', en: F.negra, tam: 130},
+        logo: {src: ECOCULTIVO.logo, cambio: F.escribe - 0.1}, remate: F.marca,
+        pregunta: {lineas: ['¿Negra o', 'dorada?'], resalta: 'dorada?', en: F.preguntaEn, tam: 130},
         cinta: {txt: 'Comenta 👇', en: F.comenta},
-        cta: {lineas: ['Encuéntralos', 'en EcoCultivo'], resalta: 'ecocultivo', tam: 80, en: F.marca},
+        cta: {lineas: ['Encuéntralos', 'en EcoCultivo'], resalta: 'ecocultivo', tam: 80, en: F.escribe + 0.1},
         escribe: F.escribe, direccion: ECOCULTIVO.direccionCierre, whatsapp: 'WhatsApp',
         numero: {txt: ECOCULTIVO.numero, grupos: F.grupos.map(([a]) => a)},
         luz: F.cuida, acento: DORADO,

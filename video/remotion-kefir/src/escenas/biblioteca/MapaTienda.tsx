@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {cl, muelle, rampa, SUAVE, useT} from '../../anim';
 import {Dato, Sale} from '../../componentes/Texto';
 import {AZUL_ETIQUETA, FUENTE, PAPEL, SEGURA, TINTA} from '../../tema';
@@ -34,6 +34,8 @@ export type MapaTiendaProps = {
   carteles: {txt: string; en: number; giro: number; abajoIzq?: boolean}[];
   // filas de la tarjeta (la primera en grande); sin `en`, escalonadas tras `cues.tarjeta`
   tarjeta: {txt: string; en?: number}[];
+  // logo de la tienda a la izquierda de las filas (entra con la tarjeta); la tarjeta se ensancha a la zona segura
+  logoTarjeta?: string;
   colores?: {bosque?: string; ruta?: string; miel?: string};
 };
 
@@ -89,7 +91,7 @@ const Pin: React.FC<{tam: number; fondo: string; centro: string}> = ({tam, fondo
   mapa se mueve y gira poco debajo de él; un cartel por giro, cada tramo de la ruta termina en el cartel siguiente;
   (4) el pin cae con rebote, la cámara gira ~18° a su alrededor y el pin se expande en la tarjeta de la tienda.
 */
-export const MapaTienda: React.FC<MapaTiendaProps> = ({plano, cues: c, carteles, tarjeta: filas, colores = {}}) => {
+export const MapaTienda: React.FC<MapaTiendaProps> = ({plano, cues: c, carteles, tarjeta: filas, logoTarjeta, colores = {}}) => {
   const t = useT();
   const {inicio, fin} = useTramo();
   const {bosque = '#1E3A2F', ruta: azul = AZUL_ETIQUETA, miel = '#F2B53A'} = colores;
@@ -122,6 +124,11 @@ export const MapaTienda: React.FC<MapaTiendaProps> = ({plano, cues: c, carteles,
   const abre = muelle(t, c.tarjeta, true);
   const trazo = RUTA.map((p) => p.join(' ')).join(' L');
   const {h, v} = plano.reticula;
+  // tarjeta: con 3 filas en y 600 (≈ 75 px sobre la cabeza del pin); cada fila más la sube 60 px para conservar ese espacio
+  const altoFilas = 64 + (filas.length - 1) * 60;
+  const tarjetaY = 600 - Math.max(0, filas.length - 3) * 60;
+  const [tarjetaX0, tarjetaX1] = logoTarjeta ? [SEGURA.x0, SEGURA.x1] : [96, 888];
+  const LOGO_T = 136, xFilas = logoTarjeta ? LOGO_T + 30 : 0;
   return (
     <AbsoluteFill style={{background: '#ECE7DC', overflow: 'hidden', perspective: 1500, perspectiveOrigin: `${ANCLA[0]}px ${ANCLA[1] - 300}px`}}>
       <div style={{position: 'absolute', left: ANCLA[0] - centro[0], top: ANCLA[1] - centro[1], width: mundo, height: mundo, transformOrigin: `${centro[0]}px ${centro[1]}px`,
@@ -185,12 +192,16 @@ export const MapaTienda: React.FC<MapaTiendaProps> = ({plano, cues: c, carteles,
         </>
       )}
       {abre > 0 && (
-        <div style={{position: 'absolute', left: 96, top: 600, width: 888 - 96, borderRadius: 28, background: '#FFFFFF', padding: '34px 44px 38px', boxShadow: '0 30px 70px rgba(30,40,30,.25)',
-          transformOrigin: `${ANCLA[0] - 96}px ${ANCLA[1] - 140 - 600}px`, scale: `${0.08 + cl(abre) * 0.92}`, opacity: cl(abre * 3), borderTop: `10px solid ${bosque}`}}>
+        <div style={{position: 'absolute', left: tarjetaX0, top: tarjetaY, width: tarjetaX1 - tarjetaX0, borderRadius: 28, background: '#FFFFFF', padding: '34px 44px 38px', boxShadow: '0 30px 70px rgba(30,40,30,.25)',
+          transformOrigin: `${ANCLA[0] - tarjetaX0}px ${ANCLA[1] - 140 - tarjetaY}px`, scale: `${0.08 + cl(abre) * 0.92}`, opacity: cl(abre * 3), borderTop: `10px solid ${bosque}`}}>
           {/* filas escalonadas (Dato es absoluto: este bloque reserva su alto) */}
-          <div style={{position: 'relative', height: 64 + (filas.length - 1) * 60}}>
+          <div style={{position: 'relative', height: altoFilas}}>
+            {logoTarjeta && (
+              <Img src={staticFile(logoTarjeta)} style={{position: 'absolute', left: 0, top: (altoFilas - LOGO_T) / 2, width: LOGO_T, height: LOGO_T, borderRadius: '50%',
+                boxShadow: '0 8px 20px rgba(30,40,30,.22)', scale: `${0.6 + cl(muelle(t, c.tarjeta + 0.08, true)) * 0.4}`}} />
+            )}
             {filas.map((f, i) => (
-              <Dato key={f.txt} t={t} en={f.en ?? c.tarjeta + 0.12 + i * 0.1} x={0} y={i ? 6 + i * 60 : 0} tam={i ? 38 : 52} peso={i ? 500 : 700} color={i >= 2 ? bosque : TINTA}>
+              <Dato key={f.txt} t={t} en={f.en ?? c.tarjeta + 0.12 + i * 0.1} x={xFilas} y={i ? 6 + i * 60 : 0} tam={i ? 38 : 52} peso={i ? 500 : 700} color={i >= 2 ? bosque : TINTA}>
                 <span style={{whiteSpace: 'nowrap'}}>{f.txt}</span>
               </Dato>
             ))}
