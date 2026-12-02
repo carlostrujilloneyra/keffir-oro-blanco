@@ -221,7 +221,7 @@ export const naturalVacaCabra: VideoEscenasDatos = {
       id: '09-primera-vez', tipo: 'ServidoDiaNoche', inicio: T.e9, transicion: 'leche',
       props: {
         // amanecer azul claro que pasa a la noche azul tinta
-        cielo: {dia: ['#6FB6EE', '#CFE9FA'], noche: ['#060C1C', C.tinta]}, arco: {x: 800, y: 760, r: 300}, reloj: {x: 870, y: 560, d: 170}, noche: T.noche,
+        cielo: {dia: ['#6FB6EE', '#CFE9FA'], noche: ['#060C1C', C.tinta]}, astro: {x: 820, y: 470}, reloj: {x: 890, y: 690, d: 150}, noche: T.noche,
         // cabra-1l (673x1778): tapa en el 5.7 % superior, boca de 0.22 del ancho. Con el vaso ×1.3, la botella
         // inclinada (−104°) queda entera dentro del cuadro y el "30 ML" va al lado del vaso, por debajo de ella
         botella: {src: 'img/cabra-1l.png', ancho: 186, proporcion: 1778 / 673, tapa: 0.057, boca: 0.22},
