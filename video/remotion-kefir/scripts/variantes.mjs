@@ -7,5 +7,7 @@ export const VARIANTES = {
   // plantilla VideoProducto (src/VideoProducto.tsx): la mezcla toma sus efectos y niveles de los props, no de las escenas;
   // `still`: fotograma que el render final exporta como PNG (la ficha completa, `fotoFicha` en src/datos/productos/<producto>.ts)
   'frutos-bosque': {id: 'KefirFrutosBosque', voz: 'voz-frutos-bosque-v2-espaciada', still: {segundo: 30.4, salida: 'out/frutos-bosque-ficha.png', props: {subtitulos: false}}},
+  // secuenciador VideoEscenas (src/VideoEscenas.tsx); el still es la tabla comparativa (portada y estado de WhatsApp)
+  'natural-vaca-cabra': {id: 'KefirNaturalVacaCabra', voz: 'voz-natural-vaca-cabra-espaciada', still: {segundo: 38.6, salida: 'out/natural-vaca-cabra-tabla.png', props: {subtitulos: false}}},
 };
 export const NOMBRES = Object.keys(VARIANTES).join('|');

@@ -16,7 +16,10 @@
     "render:frutado-ecocultivo": "node scripts/render.mjs frutado-ecocultivo",
     "preparar:frutos-bosque": "node scripts/preparar-frutos-bosque.mjs",
     "prueba:frutos-bosque": "node scripts/render.mjs frutos-bosque --prueba",
-    "render:frutos-bosque": "node scripts/render.mjs frutos-bosque"
+    "render:frutos-bosque": "node scripts/render.mjs frutos-bosque",
+    "preparar:natural-vaca-cabra": "node scripts/preparar-natural-vaca-cabra.mjs",
+    "prueba:natural-vaca-cabra": "node scripts/render.mjs natural-vaca-cabra --prueba",
+    "render:natural-vaca-cabra": "node scripts/render.mjs natural-vaca-cabra"
   },
   "dependencies": {
     "@react-three/drei": "9.122.0",
