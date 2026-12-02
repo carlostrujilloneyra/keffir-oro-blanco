@@ -1,6 +1,7 @@
 import {AZUL_ETIQUETA, PALETAS} from '../tema';
 import {frutado} from './frutado';
 import {natural} from './natural';
+import {ECOCULTIVO} from './tiendas/ecocultivo';
 import type {Escena, VideoKefirProps} from './tipos';
 
 /*
@@ -10,8 +11,9 @@ import type {Escena, VideoKefirProps} from './tipos';
 */
 const de = (base: VideoKefirProps, id: string, cambios: Partial<Escena>): Escena => ({...base.escenas.find((e) => e.id === id)!, ...cambios});
 
-// Datos de la tienda (verificados): la tarjeta del mapa y el cierre los comparten
-const TIENDA = {nombre: 'Bio Tienda EcoCultivo', mercado: 'Mercado San Felipe · Surquillo', direccion: 'Ca. El Carmen 1159 · Tienda 577', numero: '950 172 732'};
+// Datos de la tienda (verificados, src/datos/tiendas/ecocultivo.ts): la tarjeta del mapa y el cierre los comparten
+const {nombre, mercado, direccion, numero} = ECOCULTIVO;
+const TIENDA = {nombre, mercado, direccion, numero};
 
 // voz-kefir-natural-ecocultivo.mp3 (47.2 s)
 export const naturalEcocultivo: VideoKefirProps = {

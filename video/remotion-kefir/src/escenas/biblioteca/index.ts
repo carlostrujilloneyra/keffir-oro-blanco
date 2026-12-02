@@ -1,10 +1,12 @@
 import type React from 'react';
 import type {Transicion} from '../../datos/tipos';
 import {CierreDuelo} from './CierreDuelo';
+import {CierreTienda} from './CierreTienda';
 import {FotoTarjetas} from './FotoTarjetas';
 import {GanchoDuelo} from './GanchoDuelo';
 import {GrillaOrbita} from './GrillaOrbita';
 import {LineaProceso} from './LineaProceso';
+import {MapaTienda} from './MapaTienda';
 import {MedidorEscena} from './MedidorEscena';
 import {PalabraDetras} from './PalabraDetras';
 import {SelectorTapa} from './SelectorTapa';
@@ -19,6 +21,7 @@ import {TablaComparativa} from './TablaComparativa';
 */
 export const ESCENAS = {
   GanchoDuelo, PalabraDetras, SelectorTapa, GrillaOrbita, MedidorEscena, LineaProceso, TablaComparativa, ServidoDiaNoche, FotoTarjetas, SelloHeroe, CierreDuelo,
+  MapaTienda, CierreTienda, // biotiendas: datos de la tienda en src/datos/tiendas/<tienda>.ts
 };
 type Registro = typeof ESCENAS;
 
