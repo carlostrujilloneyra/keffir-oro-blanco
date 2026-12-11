@@ -12,12 +12,14 @@ import {
 } from '@/features/products';
 import { ProductGrid } from '@/features/products/components/ProductGrid';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 import { ValuesBento } from '@/components/sections/ValuesBento/ValuesBento';
 import { JsonLd } from '@/components/JsonLd';
 import { buildBreadcrumbJsonLd } from '@/lib/jsonLd';
 import { buildPageMetadata } from '@/lib/metadata';
-import { CategoryHero } from './_components/CategoryHero';
+import { CategoryHero, type HeroChipNav } from './_components/CategoryHero';
+import { formatFromPrice } from '@/lib/formatPrice';
 import { SubcategoryCard } from './_components/SubcategoryCard';
 import { getCategoryUrl, getSubcategoryUrl } from '@/lib/routes';
 import { cn } from '@/lib/utils';
@@ -56,11 +58,20 @@ export default function CategoriaPage({ params }: { params: Params }) {
 
   const count = subcategories.reduce((total, sub) => total + sub.count, 0);
 
-  const shortcuts = subcategories.map(({ sub, fromPrice }) => ({
-    label: sub.title,
-    href: getSubcategoryUrl(sub.category, sub.slug),
-    fromPrice,
-  }));
+  /* Sin precio "Desde" = nada disponible aún en esa subcategoría: el chip va solo con el nombre. */
+  const chipNav: HeroChipNav | undefined =
+    subcategories.length > 0
+      ? {
+          ariaLabel: `Tipos de ${details.title}`,
+          title: `Elige por tipo · ${count} productos`,
+          items: subcategories.map(({ sub, fromPrice }) => ({
+            label: sub.title,
+            href: getSubcategoryUrl(sub.category, sub.slug),
+            priceLabel: fromPrice === undefined ? undefined : formatFromPrice(fromPrice),
+          })),
+          isSubcategoryNav: true,
+        }
+      : undefined;
 
   /* Agrupa con todas las tallas del producto, no solo las marcadas best-seller. */
   const bestSellerNames = new Set(bestSellersCollection.filter((p) => p.category === categoria).map((p) => p.name));
@@ -83,7 +94,7 @@ export default function CategoriaPage({ params }: { params: Params }) {
         imageAlt={details.imageAlt}
         count={count}
         panel={panel}
-        shortcuts={shortcuts}
+        chipNav={chipNav}
       />
 
       <section aria-label={`Tipos de ${details.title}`} className='w-full py-8 md:py-12'>
@@ -108,12 +119,9 @@ export default function CategoriaPage({ params }: { params: Params }) {
         <section aria-labelledby='mas-pedidos-titulo' className='flex w-full flex-col gap-8 pb-8 md:pb-12'>
           <Stagger inView className='flex flex-col gap-3'>
             <Eyebrow>Favoritos de la casa</Eyebrow>
-            <h2
-              id='mas-pedidos-titulo'
-              className='font-display text-3xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-4xl'
-            >
+            <SectionTitle size='md' id='mas-pedidos-titulo'>
               Los más pedidos
-            </h2>
+            </SectionTitle>
           </Stagger>
 
           <ProductGrid groups={bestSellers} context='category' />

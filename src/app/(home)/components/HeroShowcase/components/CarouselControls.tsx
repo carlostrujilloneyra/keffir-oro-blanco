@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { IconButton } from '@/components/ui/IconButton/IconButton';
 
 type Props = {
   activeIndex: number;
@@ -11,9 +11,6 @@ type Props = {
   onNext: () => void;
   onAutoAdvance: () => void;
 };
-
-const BUTTON_CLASS =
-  'flex h-11 w-11 items-center justify-center rounded-button bg-tinta/55 text-papel ring-1 ring-inset ring-papel/15 backdrop-blur-md transition duration-200 hover:bg-tinta/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-miel active:scale-90';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -47,21 +44,21 @@ export const CarouselControls = ({
     </div>
 
     <div className='flex items-center gap-2'>
-      <button
-        type='button'
+      <IconButton
+        variant='glass'
         aria-label={userPaused ? 'Reanudar carrusel' : 'Pausar carrusel'}
         onClick={onTogglePause}
         onPointerDown={(e) => e.stopPropagation()}
-        className={cn(BUTTON_CLASS, 'motion-reduce:hidden')}
+        className='motion-reduce:hidden'
       >
         {userPaused ? <Play className='h-5 w-5' /> : <Pause className='h-5 w-5' />}
-      </button>
-      <button type='button' aria-label='Sabor anterior' onClick={onPrevious} className={BUTTON_CLASS}>
+      </IconButton>
+      <IconButton variant='glass' aria-label='Sabor anterior' onClick={onPrevious}>
         <ChevronLeft className='h-5 w-5' />
-      </button>
-      <button type='button' aria-label='Sabor siguiente' onClick={onNext} className={BUTTON_CLASS}>
+      </IconButton>
+      <IconButton variant='glass' aria-label='Sabor siguiente' onClick={onNext}>
         <ChevronRight className='h-5 w-5' />
-      </button>
+      </IconButton>
     </div>
   </div>
 );

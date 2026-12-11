@@ -4,13 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { WHATSAPP_URL } from '@/lib/site';
 import { NavBar } from './components/NavBar/NavBar';
 import { MobileMenu } from './components/MobileMenu';
-import { WhatsAppIcon } from '@/components/ui/icons';
-import { Button } from '@/components/ui/Button/Button';
+import { WhatsAppOrderButton } from './components/WhatsAppOrderButton';
 import { useStaggerVariants } from '@/components/ui/Motion/Motion';
 
 /* Histéresis: el header se compacta pasados 40px y vuelve recién bajo 8px, para que
@@ -88,13 +86,7 @@ export const Header = () => {
         </motion.div>
 
         <motion.div variants={itemVariants} className='flex items-center gap-3'>
-          <Button asChild variant='primary' className='hidden lg:inline-flex'>
-            <Link href={WHATSAPP_URL} target='_blank' rel='noopener noreferrer'>
-              <WhatsAppIcon className='h-5 w-5' />
-              Pedir por WhatsApp
-              <ArrowUpRight className='h-4 w-4' />
-            </Link>
-          </Button>
+          <WhatsAppOrderButton className='hidden lg:inline-flex' />
 
           <motion.button
             type='button'

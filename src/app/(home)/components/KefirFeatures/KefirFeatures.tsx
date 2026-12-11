@@ -3,6 +3,8 @@
 import { useRef, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { IconButton } from '@/components/ui/IconButton/IconButton';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { Reveal } from '@/components/ui/Motion/Motion';
 import { FeatureMedia } from './components/FeatureMedia';
 import { FeaturePill } from './components/FeaturePill';
@@ -12,9 +14,6 @@ const LAST_INDEX = features.length - 1;
 const PANEL_ID = 'conoce-el-kefir-panel';
 
 const getTabId = (id: string) => `conoce-el-kefir-${id}`;
-
-const stepClass =
-  'flex h-11 w-11 items-center justify-center rounded-button bg-tinta/80 text-papel backdrop-blur-md transition duration-200 hover:bg-tinta lg:bg-papel/10 lg:hover:bg-papel/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-miel active:scale-90 disabled:pointer-events-none disabled:opacity-40';
 
 export const KefirFeatures = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -39,12 +38,9 @@ export const KefirFeatures = () => {
     <section aria-labelledby='conoce-el-kefir-titulo' className='w-full py-6 tablet:py-8 lg:py-10'>
       <Reveal inView className='mb-6 flex flex-col gap-2 tablet:mb-8 lg:mb-10'>
         <Eyebrow>Por qué TRIALFERI</Eyebrow>
-        <h2
-          id='conoce-el-kefir-titulo'
-          className='font-display text-3xl font-semibold leading-[1.05] tracking-tight text-tinta tablet:text-4xl lg:text-5xl'
-        >
+        <SectionTitle size='lg-stepped' id='conoce-el-kefir-titulo'>
           Conoce el kéfir
-        </h2>
+        </SectionTitle>
       </Reveal>
 
       <Reveal inView className='grid gap-4 lg:grid-cols-[340px_1fr] lg:gap-0'>
@@ -72,24 +68,22 @@ export const KefirFeatures = () => {
           </div>
 
           <div className='flex gap-2'>
-            <button
-              type='button'
+            <IconButton
+              variant='glass-adaptive'
               aria-label='Característica anterior'
               disabled={activeIndex === 0}
               onClick={() => setActiveIndex(activeIndex - 1)}
-              className={stepClass}
             >
               <ChevronUp className='h-5 w-5' />
-            </button>
-            <button
-              type='button'
+            </IconButton>
+            <IconButton
+              variant='glass-adaptive'
               aria-label='Característica siguiente'
               disabled={activeIndex === LAST_INDEX}
               onClick={() => setActiveIndex(activeIndex + 1)}
-              className={stepClass}
             >
               <ChevronDown className='h-5 w-5' />
-            </button>
+            </IconButton>
           </div>
         </div>
 

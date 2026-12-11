@@ -6,14 +6,14 @@ import { getProductUrl } from '@/lib/routes';
 import { keepUnitsTogether } from '@/lib/keepUnitsTogether';
 import { ShimmerBadge } from '@/components/ui/Badge/ShimmerBadge';
 import { badgeConfig } from '../data/badgeConfig';
-import { categoryDetails } from '../data/categories';
 import { getSizeVariants } from '../data/collections';
 import { type Product } from '../types/product.type';
 import { accentFor, toneStyles } from '../lib/productAccent';
 import { isComingSoon as isProductComingSoon } from '../lib/productAvailability';
 import { getProductSplash, type SplashLayer } from '../lib/productSplash';
-import { getProductBaseTitle, getProductShortName } from '../lib/productDisplay';
+import { getProductBaseTitle, getProductCategoryTitle, getProductShortName } from '../lib/productDisplay';
 import { ToneHalo } from './ToneHalo';
+import { ViewProductLabel } from './ViewProductLabel';
 import { COMING_SOON_PRICE_CLASS, ComingSoonArt, isPhotoPending } from './ComingSoonArt';
 import styles from './ProductShowcaseCard.module.scss';
 
@@ -83,7 +83,7 @@ export const ProductShowcaseCard = ({
 }: Props) => {
   const accent = accentFor(product);
   const tone = toneStyles[accent];
-  const category = categoryDetails[product.category]?.title ?? 'Producto';
+  const category = getProductCategoryTitle(product);
   const url = getProductUrl(product.slug);
   const splashes = getProductSplash(product);
   const isComingSoon = isProductComingSoon(product);
@@ -106,11 +106,7 @@ export const ProductShowcaseCard = ({
     </>
   );
 
-  const cta = (
-    <span className='text-sm font-semibold text-tinta underline decoration-tinta/30 underline-offset-4 transition-colors duration-200 group-hover:decoration-tinta'>
-      Ver producto
-    </span>
-  );
+  const cta = <ViewProductLabel />;
 
   const titleClass =
     'font-display text-[15px] font-semibold leading-[1.2] tracking-tight text-tinta cq-sm:text-lg cq-sm:leading-[1.1]';

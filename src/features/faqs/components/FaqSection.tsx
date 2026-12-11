@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { WHATSAPP_URL } from '@/lib/site';
 import { faqItems } from '../data/questions';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { Button } from '@/components/ui/Button/Button';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 
@@ -18,12 +19,9 @@ export const FaqSection = () => {
         <Stagger inView className='flex flex-col gap-5 lg:sticky lg:top-28 lg:self-start'>
           <Eyebrow>Preguntas frecuentes</Eyebrow>
 
-          <h2
-            id='faq-titulo'
-            className='font-display text-4xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-5xl'
-          >
+          <SectionTitle size='lg' id='faq-titulo'>
             Lo que más nos preguntan
-          </h2>
+          </SectionTitle>
 
           <p className='max-w-md text-tinta-media'>Sobre el kéfir y cómo elaboramos nuestros productos.</p>
 

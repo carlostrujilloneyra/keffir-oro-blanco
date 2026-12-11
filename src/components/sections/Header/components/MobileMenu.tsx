@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
-import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { NAV_ITEMS, SUB_MENUS, type NavSlug } from '@/components/sections/Header/data/navItems';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
 import { cn } from '@/lib/utils';
-import { WHATSAPP_URL } from '@/lib/site';
-import { WhatsAppIcon } from '@/components/ui/icons';
-import { Button } from '@/components/ui/Button/Button';
 import { PackCard } from '@/features/products/components/PackCard';
+import { WhatsAppOrderButton } from './WhatsAppOrderButton';
 
 type Props = {
   open: boolean;
@@ -234,13 +232,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
             </nav>
 
             <motion.div variants={item} className='border-t border-papel-sombra/60 p-4'>
-              <Button asChild variant='primary' className='w-full py-3'>
-                <Link href={WHATSAPP_URL} target='_blank' rel='noopener noreferrer' onClick={onClose}>
-                  <WhatsAppIcon className='h-5 w-5' />
-                  Pedir por WhatsApp
-                  <ArrowUpRight className='h-4 w-4' />
-                </Link>
-              </Button>
+              <WhatsAppOrderButton className='w-full py-3' onClick={onClose} />
             </motion.div>
           </motion.div>
         )}

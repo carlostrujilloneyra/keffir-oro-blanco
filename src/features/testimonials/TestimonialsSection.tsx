@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Badge } from '@/components/ui/Badge/Badge';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 import { testimonials, type Testimonial } from './data/testimonials.data';
 
@@ -43,12 +44,9 @@ export const TestimonialsSection = () => (
   <section aria-labelledby='testimonios-titulo' className='w-full bg-papel py-8 md:py-12'>
     <Stagger inView className='mb-8 flex flex-col items-center gap-2 text-center lg:mb-12'>
       <Eyebrow>Testimonios</Eyebrow>
-      <h2
-        id='testimonios-titulo'
-        className='font-display text-4xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-5xl'
-      >
+      <SectionTitle size='lg' id='testimonios-titulo'>
         Historias que nos inspiran
-      </h2>
+      </SectionTitle>
     </Stagger>
 
     {/* Móvil: fila deslizable (scroll-snap, sin JS) para no apilar una torre. Desktop: 3 columnas. */}

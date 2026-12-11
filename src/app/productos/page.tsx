@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { categoryDetails, getCategorySubcategorySummaries, ProductCategory } from '@/features/products';
 import { ProductGrid } from '@/features/products/components/ProductGrid';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 import { formatFromPrice } from '@/lib/formatPrice';
 import { buildPageMetadata } from '@/lib/metadata';
@@ -36,9 +37,9 @@ export default function CatalogPage() {
         <Stagger className='flex flex-col gap-4'>
           <Eyebrow>Catálogo</Eyebrow>
 
-          <h1 className='font-display text-4xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-5xl'>
+          <SectionTitle size='lg' as='h1'>
             Nuestros productos
-          </h1>
+          </SectionTitle>
 
           <nav aria-label='Categorías del catálogo' className='flex flex-wrap gap-2'>
             {catalog.map(({ category, details, count }) => (

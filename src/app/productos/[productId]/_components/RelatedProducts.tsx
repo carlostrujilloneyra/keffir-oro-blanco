@@ -1,6 +1,7 @@
 import { type Product } from '@/features/products';
-import { ProductShowcaseCard } from '@/features/products/components/ProductShowcaseCard';
+import { ProductGrid } from '@/features/products/components/ProductGrid';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 
 interface RelatedProductsProps {
   products: Product[];
@@ -17,22 +18,12 @@ export const RelatedProducts = ({ products }: RelatedProductsProps) => {
     >
       <div className='mb-8 flex flex-col gap-2 lg:mb-10'>
         <Eyebrow>También te puede gustar</Eyebrow>
-        <h2
-          id='relacionados-titulo'
-          className='font-display text-3xl font-semibold tracking-tight text-tinta lg:text-4xl'
-        >
+        <SectionTitle size='md' id='relacionados-titulo'>
           Descubre más
-        </h2>
+        </SectionTitle>
       </div>
 
-      {/* Colección de productos → <ul>: el lector de pantalla anuncia cuántos hay. */}
-      <ul className='grid grid-cols-2 gap-4 tablet:gap-5 md:grid-cols-3 lg:grid-cols-4'>
-        {products.map((product) => (
-          <li key={product.id}>
-            <ProductShowcaseCard product={product} />
-          </li>
-        ))}
-      </ul>
+      <ProductGrid products={products} />
     </section>
   );
 };

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { CATALOG_URL } from '@/lib/routes';
 import { WHATSAPP_URL } from '@/lib/site';
 
@@ -14,9 +15,9 @@ export const NotFound = ({ title, description }: NotFoundProps) => (
   <section className='flex min-h-[60vh] w-full flex-col items-center justify-center gap-5 py-16 text-center'>
     <Eyebrow>Error 404</Eyebrow>
 
-    <h1 className='font-display text-4xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-5xl'>
+    <SectionTitle size='lg' as='h1'>
       {title}
-    </h1>
+    </SectionTitle>
     <p className='max-w-md text-tinta-media'>{description}</p>
 
     <div className='mt-2 flex flex-wrap justify-center gap-3'>

@@ -17,7 +17,7 @@ import { ValuesBento } from '@/components/sections/ValuesBento/ValuesBento';
 import { JsonLd } from '@/components/JsonLd';
 import { buildBreadcrumbJsonLd } from '@/lib/jsonLd';
 import { buildPageMetadata } from '@/lib/metadata';
-import { CategoryHero } from '../_components/CategoryHero';
+import { CategoryHero, type HeroChipNav } from '../_components/CategoryHero';
 import { SubcategoryComparison } from '../_components/SubcategoryComparison';
 import { formatPrice } from '@/lib/formatPrice';
 import { getCategoryUrl, getProductUrl, getSubcategoryUrl } from '@/lib/routes';
@@ -53,7 +53,8 @@ export default function SubcategoriaPage({ params }: { params: Params }) {
     Un acceso por producto: varias tallas → "Desde" (solo las disponibles) y la talla
     principal (la URL canónica). Sin tallas disponibles, "Próximamente".
   */
-  const productLinks = {
+  const chipNav: HeroChipNav = {
+    ariaLabel: `Productos de ${sub.title}`,
     title: sub.chipsTitle ?? 'Elige tu sabor',
     items: groups.map(({ product, sizes }) => {
       const variants = getSizeVariants(product);
@@ -85,7 +86,7 @@ export default function SubcategoriaPage({ params }: { params: Params }) {
         imageScale={sub.imageScale}
         count={count}
         panel={sub.panel}
-        productLinks={productLinks}
+        chipNav={chipNav}
         parent={{ title: parent.title, href: getCategoryUrl(parent.slug) }}
       />
 

@@ -5,6 +5,7 @@ import { useStaggerVariants } from '@/components/ui/Motion/Motion';
 import { getProductById, promotedCollection } from '@/features/products';
 import { ProductShelfItem } from '@/features/products/components/ProductShelfItem';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 
 const shelf = [getProductById('manteca-1l'), ...promotedCollection];
 
@@ -23,12 +24,9 @@ export const MainSection = () => {
       <motion.div variants={item} className='mb-6 flex flex-col gap-2 tablet:mb-8 lg:mb-10'>
         <Eyebrow>Nuestra selección</Eyebrow>
 
-        <h2
-          id='destacados-titulo'
-          className='font-display text-3xl font-semibold leading-[1.05] tracking-tight text-tinta tablet:text-4xl lg:text-5xl'
-        >
+        <SectionTitle size='lg-stepped' id='destacados-titulo'>
           Por dónde empezar
-        </h2>
+        </SectionTitle>
       </motion.div>
 
       <ul className='grid gap-3 tablet:grid-cols-2 tablet:gap-4 lg:grid-cols-3'>

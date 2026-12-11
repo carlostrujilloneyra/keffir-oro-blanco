@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { formatFromPrice } from '@/lib/formatPrice';
 import { withAlpha } from '@/lib/color';
 import { inlineMarkdown } from '@/lib/inlineMarkdown';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
@@ -18,6 +17,15 @@ const CHIP_CLASS = cn(
 const CONTENT_CLASS =
   'relative z-10 flex max-w-full flex-col justify-center gap-3 px-1 pb-2 tablet:min-h-[320px] tablet:px-6 tablet:py-8 lg:min-h-[380px] lg:gap-4 lg:px-6 lg:py-10';
 
+export type HeroChipNav = {
+  ariaLabel: string;
+  title: string;
+  items: { label: string; href: string; priceLabel?: string }[];
+  /* Accesos a subcategorías: en mobile, chips compactos solo con el nombre (precio desde
+     tablet), y un ancho máximo que reparte 4 chips en 2 + 2 en vez de dejar uno solo abajo. */
+  isSubcategoryNav?: boolean;
+};
+
 type Props = {
   title: string;
   eyebrow: string;
@@ -28,11 +36,9 @@ type Props = {
   imageScale?: number;
   count: number;
   panel: SubcategoryPanel;
-  /* Subcategorías: un acceso por producto en vez del contador. */
-  productLinks?: { title: string; items: { label: string; priceLabel: string; href: string }[] };
+  /* Chips de acceso (subcategorías o productos). Sin ellos, se muestra solo el contador. */
+  chipNav?: HeroChipNav;
   parent?: { title: string; href: string };
-  /* Accesos a las subcategorías con su precio "Desde" (sin él, nada disponible aún). Si faltan, se muestra solo el contador. */
-  shortcuts?: { label: string; href: string; fromPrice?: number }[];
 };
 
 export const CategoryHero = ({
@@ -44,9 +50,8 @@ export const CategoryHero = ({
   imageScale = 1,
   count,
   panel,
-  productLinks,
+  chipNav,
   parent,
-  shortcuts,
 }: Props) => {
   /* Luz del sabor arriba a la izquierda (14%) sobre el fondo de la etiqueta. */
   const background = `radial-gradient(70% 90% at 12% 18%, ${withAlpha(panel.glow, 0.14)}, ${withAlpha(panel.glow, 0)} 70%), ${panel.backdrop}`;
@@ -88,34 +93,20 @@ export const CategoryHero = ({
 
         <p className='max-w-xl text-[13px] text-papel/80 md:text-base'>{inlineMarkdown(description)}</p>
 
-        {shortcuts && shortcuts.length > 0 ? (
-          <nav aria-label={`Tipos de ${title}`} className='mt-2 flex flex-col gap-3'>
-            <p className='text-xs font-medium text-papel/70 md:text-sm'>Elige por tipo · {count} productos</p>
-            {/* Sin scroll: todos visibles. En móvil, chips compactos solo con el nombre;
-              desde tablet, con su precio "Desde". El ancho máximo reparte 4 chips en 2 + 2
-              en vez de dejar una sola en la última fila. */}
-            <ul className='flex max-w-[35rem] flex-wrap gap-2'>
-              {shortcuts.map(({ label, href, fromPrice }) => (
+        {chipNav ? (
+          <nav aria-label={chipNav.ariaLabel} className='mt-2 flex flex-col gap-3'>
+            <p className='text-xs font-medium text-papel/70 md:text-sm'>{chipNav.title}</p>
+            {/* Sin scroll: todos visibles. */}
+            <ul className={cn('flex flex-wrap gap-2', chipNav.isSubcategoryNav && 'max-w-[35rem]')}>
+              {chipNav.items.map(({ label, href, priceLabel }) => (
                 <li key={href}>
                   <Link href={href} className={CHIP_CLASS}>
                     <span className='text-[13px] font-semibold text-papel tablet:text-sm'>{label}</span>
-                    {fromPrice !== undefined && (
-                      <span className='hidden text-xs text-papel/70 tablet:block'>{formatFromPrice(fromPrice)}</span>
+                    {priceLabel && (
+                      <span className={cn('text-xs text-papel/70', chipNav.isSubcategoryNav && 'hidden tablet:block')}>
+                        {priceLabel}
+                      </span>
                     )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : productLinks ? (
-          <nav aria-label={`Productos de ${title}`} className='mt-2 flex flex-col gap-3'>
-            <p className='text-xs font-medium text-papel/70 md:text-sm'>{productLinks.title}</p>
-            <ul className='flex flex-wrap gap-2'>
-              {productLinks.items.map(({ label, priceLabel, href }) => (
-                <li key={href}>
-                  <Link href={href} className={CHIP_CLASS}>
-                    <span className='text-[13px] font-semibold text-papel tablet:text-sm'>{label}</span>
-                    <span className='text-xs text-papel/70'>{priceLabel}</span>
                   </Link>
                 </li>
               ))}

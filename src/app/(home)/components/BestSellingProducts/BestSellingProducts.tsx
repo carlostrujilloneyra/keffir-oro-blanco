@@ -4,6 +4,7 @@ import { bestSellersCollection } from '@/features/products';
 import { ProductShowcaseCard } from '@/features/products/components/ProductShowcaseCard';
 import { CoverflowCarousel } from '@/components/ui/CoverflowCarousel/CoverflowCarousel';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 
 export const BestSellingProducts = () => {
   return (
@@ -12,12 +13,9 @@ export const BestSellingProducts = () => {
         <div className='mb-10 flex flex-col items-center gap-2 text-center lg:mb-12'>
           <Eyebrow>Favoritos de la casa</Eyebrow>
 
-          <h2
-            id='mas-vendidos-titulo'
-            className='font-display text-4xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-5xl'
-          >
+          <SectionTitle size='lg' id='mas-vendidos-titulo'>
             Productos más vendidos
-          </h2>
+          </SectionTitle>
         </div>
 
         <CoverflowCarousel

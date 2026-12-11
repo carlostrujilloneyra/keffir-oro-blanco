@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { BackToTop } from './components/BackToTop';
-import { FooterReveal } from './components/FooterReveal';
 import { FOOTER_LINKS, SOCIAL_LINKS } from './data';
 import { Button } from '@/components/ui/Button/Button';
+import { Reveal } from '@/components/ui/Motion/Motion';
 import { CONTACT_EMAIL, SITE_NAME, WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/lib/site';
 
 const currentYear = new Date().getFullYear();
@@ -16,7 +16,11 @@ export const Footer = () => (
       className='pointer-events-none absolute -bottom-40 -right-40 h-[28rem] w-[28rem] bg-[radial-gradient(closest-side,rgba(209,30,130,0.35),rgba(112,64,204,0.12)_55%,transparent)]'
     />
     <div className='container-max relative px-6 py-14 tablet:px-10 lg:px-18 lg:py-16'>
-      <FooterReveal className='flex flex-col gap-8 border-b border-papel/10 pb-10 lg:flex-row lg:items-end lg:justify-between'>
+      <Reveal
+        inView
+        y={24}
+        className='flex flex-col gap-8 border-b border-papel/10 pb-10 lg:flex-row lg:items-end lg:justify-between'
+      >
         <div className='max-w-md'>
           <Link href='/' aria-label='Ir al inicio' className='inline-flex'>
             <span className='font-display text-3xl font-bold tracking-tight text-papel lg:text-[2.5rem]'>
@@ -34,9 +38,14 @@ export const Footer = () => (
             <ArrowUpRight className='h-4 w-4' />
           </Link>
         </Button>
-      </FooterReveal>
+      </Reveal>
 
-      <FooterReveal delay={0.08} className='flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between'>
+      <Reveal
+        inView
+        y={24}
+        delay={0.08}
+        className='flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between'
+      >
         <nav aria-label='Pie de página'>
           <ul className='flex flex-wrap gap-x-6'>
             {FOOTER_LINKS.map((link) => (
@@ -89,9 +98,11 @@ export const Footer = () => (
             ))}
           </ul>
         </div>
-      </FooterReveal>
+      </Reveal>
 
-      <FooterReveal
+      <Reveal
+        inView
+        y={24}
         delay={0.16}
         className='flex flex-col gap-4 border-t border-papel/10 pt-6 md:flex-row md:items-center md:justify-between'
       >
@@ -99,7 +110,7 @@ export const Footer = () => (
           © {currentYear} {SITE_NAME}. Todos los derechos reservados.
         </p>
         <BackToTop />
-      </FooterReveal>
+      </Reveal>
     </div>
   </footer>
 );

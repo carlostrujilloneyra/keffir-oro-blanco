@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import {
   getAvailableFromPrice,
   getFromPriceLabel,
@@ -32,12 +33,9 @@ export const SubcategoryComparison = ({ comparison, groups }: Props) => {
     <section aria-labelledby='comparacion-titulo' className='flex w-full max-w-4xl flex-col gap-6 pb-8 md:pb-12'>
       <div className='flex flex-col gap-3'>
         <Eyebrow>Cuál elegir</Eyebrow>
-        <h2
-          id='comparacion-titulo'
-          className='font-display text-3xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-4xl'
-        >
+        <SectionTitle size='md' id='comparacion-titulo'>
           {comparison.title}
-        </h2>
+        </SectionTitle>
       </div>
 
       <div className='rounded-card bg-papel-hueso px-4 py-2 tablet:px-8 tablet:py-4'>

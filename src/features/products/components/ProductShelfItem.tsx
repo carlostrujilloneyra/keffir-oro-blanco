@@ -4,14 +4,15 @@ import { formatPrice } from '@/lib/formatPrice';
 import { getProductUrl } from '@/lib/routes';
 import { inlineMarkdown } from '@/lib/inlineMarkdown';
 import { keepUnitsTogether } from '@/lib/keepUnitsTogether';
-import { categoryDetails } from '../data/categories';
 import { type Product } from '../types/product.type';
 import { accentFor } from '../lib/productAccent';
+import { getProductCategoryTitle } from '../lib/productDisplay';
 import { ToneHalo } from './ToneHalo';
+import { ViewProductLabel } from './ViewProductLabel';
 
 /* Fila compacta de "estante": foto, nombre, un beneficio y precio. */
 export const ProductShelfItem = ({ product }: { product: Product }) => {
-  const category = categoryDetails[product.category]?.title ?? 'Producto';
+  const category = getProductCategoryTitle(product);
   const [benefit] = product.benefits ?? [];
 
   return (
@@ -42,9 +43,7 @@ export const ProductShelfItem = ({ product }: { product: Product }) => {
         )}
         <div className='mt-1 flex items-center justify-between gap-3'>
           <span className='font-display text-base font-semibold text-tinta'>{formatPrice(product.price)}</span>
-          <span className='text-sm font-semibold text-tinta underline decoration-tinta/30 underline-offset-4 transition-colors duration-200 group-hover:decoration-tinta'>
-            Ver producto
-          </span>
+          <ViewProductLabel />
         </div>
       </div>
     </Link>

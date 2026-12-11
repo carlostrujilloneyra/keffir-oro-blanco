@@ -4,6 +4,7 @@ import { Leaf, Sparkles, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { inlineMarkdown } from '@/lib/inlineMarkdown';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 import { categoryDetails, ProductCategory, sectionPanelBackground, type SectionTone } from '@/features/products';
 import { getCategoryUrl } from '@/lib/routes';
@@ -32,12 +33,9 @@ export const CategoriesSection = () => {
       <Stagger inView className='mb-10 flex flex-col gap-2 lg:mb-12'>
         <Eyebrow>Explora por categoría</Eyebrow>
 
-        <h2
-          id='categorias-titulo'
-          className='font-display text-4xl font-semibold leading-[1.05] tracking-tight text-tinta lg:text-5xl'
-        >
+        <SectionTitle size='lg' id='categorias-titulo'>
           Dos mundos, un mismo cuidado
-        </h2>
+        </SectionTitle>
       </Stagger>
 
       {/* Las categorías son un conjunto de hermanas equivalentes → lista. */}

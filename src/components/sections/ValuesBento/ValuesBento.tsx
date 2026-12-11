@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { WHATSAPP_URL } from '@/lib/site';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
+import { SectionTitle } from '@/components/ui/SectionTitle/SectionTitle';
 import { Button } from '@/components/ui/Button/Button';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 
@@ -22,12 +23,9 @@ export const ValuesBento = () => (
     <header className='mb-3 lg:mb-8'>
       <Stagger inView className='flex flex-col gap-4'>
         <Eyebrow>Por qué TRIALFERI</Eyebrow>
-        <h2
-          id='valores-titulo'
-          className='font-display text-3xl font-semibold leading-[1.05] tracking-tight text-tinta tablet:text-4xl lg:text-6xl'
-        >
+        <SectionTitle size='xl' id='valores-titulo'>
           Productos naturales, hechos a mano
-        </h2>
+        </SectionTitle>
         <p className='max-w-xl text-tinta-media md:text-lg'>
           Elegimos cada ingrediente en su origen y lo preparamos a mano, sin atajos.
         </p>
