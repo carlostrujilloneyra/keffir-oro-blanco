@@ -4,6 +4,7 @@ import {
   categoryDetails,
   getAvailableFromPrice,
   getDefaultVariant,
+  getFromPriceLabel,
   getProductShortName,
   getSizeVariants,
   getSubcategoryImage,
@@ -59,8 +60,7 @@ export default function SubcategoriaPage({ params }: { params: Params }) {
       const fromPrice = getAvailableFromPrice(variants);
       return {
         label: getProductShortName(product),
-        priceLabel:
-          fromPrice === undefined ? 'Próximamente' : sizes > 1 ? `Desde ${formatPrice(fromPrice)}` : formatPrice(fromPrice),
+        priceLabel: sizes > 1 || fromPrice === undefined ? getFromPriceLabel(fromPrice) : formatPrice(fromPrice),
         href: getProductUrl(getDefaultVariant(variants).slug),
       };
     }),

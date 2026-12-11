@@ -1,6 +1,7 @@
 import { ProductCategory } from './categories';
 import { getProductById } from './collections';
 import type { Product } from '../types/product.type';
+import { isDraftVisible } from '@/lib/draft';
 
 export interface Pack {
   id: string;
@@ -31,10 +32,8 @@ const packs: Pack[] = [
   },
 ];
 
-const isVisible = (pack: Pack) => !pack.draft || process.env.NODE_ENV !== 'production';
-
 /* Pack visible de una categoría (o undefined): los borradores no salen en producción. */
 export const getCategoryPack = (category: ProductCategory): Pack | undefined =>
-  packs.find((pack) => pack.category === category && isVisible(pack));
+  packs.find((pack) => pack.category === category && isDraftVisible(pack));
 
 export const getPackProducts = (pack: Pack): Product[] => pack.productIds.map(getProductById);

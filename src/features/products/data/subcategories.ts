@@ -168,12 +168,20 @@ export const getSubcategorySummary = (subcategory: SubcategoryDetail) => {
   };
 };
 
-/* Imagen del hero:la propia si se definió, si no la del primer producto. */
+/* Subcategorías de una categoría con productos, en el orden del menú (las vacías no se listan). */
+export const getCategorySubcategorySummaries = (category: ProductCategory) =>
+  subcategoryDetails
+    .filter((sub) => sub.category === category)
+    .map((sub) => ({ sub, ...getSubcategorySummary(sub) }))
+    .filter(({ count }) => count > 0);
+
+/* Imagen del hero: la propia si se definió, si no la del primer producto. Sin ninguna, rompe el build (no un <Image> vacío). */
 export const getSubcategoryImage = (subcategory: SubcategoryDetail): string => {
   if (subcategory.imageUrl) return subcategory.imageUrl;
 
   const [first] = getSubcategoryProducts(subcategory);
-  return first ? getProductImage(first) : '';
+  if (!first) throw new Error(`Subcategoría "${subcategory.slug}" sin imagen ni productos`);
+  return getProductImage(first);
 };
 
 /*

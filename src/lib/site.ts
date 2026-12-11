@@ -19,6 +19,11 @@ export const CURRENCY = 'PEN';
 export const WHATSAPP_NUMBER = '51941462492';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const WHATSAPP_DISPLAY = '941 462 492';
+
+export const INSTAGRAM_URL = 'https://www.instagram.com/trialferi/';
+export const TIKTOK_URL = 'https://www.tiktok.com/@trialferi';
+/* Perfiles de la marca para el JSON-LD (`sameAs`). */
+export const SOCIAL_PROFILE_URLS = [INSTAGRAM_URL, TIKTOK_URL];
 /* TODO: correo real. Mientras sea undefined no se muestra (footer) ni se publica (JSON-LD). */
 export const CONTACT_EMAIL: string | undefined = undefined;
 

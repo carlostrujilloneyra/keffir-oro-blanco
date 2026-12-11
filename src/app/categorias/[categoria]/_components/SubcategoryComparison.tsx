@@ -1,7 +1,7 @@
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
-import { formatPrice } from '@/lib/formatPrice';
 import {
   getAvailableFromPrice,
+  getFromPriceLabel,
   getSizeVariants,
   type ProductGroup,
   type SubcategoryComparison as Comparison,
@@ -25,8 +25,7 @@ export const SubcategoryComparison = ({ comparison, groups }: Props) => {
       label,
       cells: columns.map((column) => values[column.name] ?? '—'),
     })),
-    { label: 'Precio', cells: columns.map(({ fromPrice }) => (fromPrice !== undefined ? `Desde ${formatPrice(fromPrice)}` : 'Próximamente')),
-    },
+    { label: 'Precio', cells: columns.map(({ fromPrice }) => getFromPriceLabel(fromPrice)) },
   ];
 
   return (

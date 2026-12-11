@@ -1,15 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { formatPrice } from '@/lib/formatPrice';
+import { formatFromPrice, formatPrice } from '@/lib/formatPrice';
 import { getProductUrl } from '@/lib/routes';
 import { keepUnitsTogether } from '@/lib/keepUnitsTogether';
 import { ShimmerBadge } from '@/components/ui/Badge/ShimmerBadge';
-import { badgeConfig, getDisplayTags } from '../data/badgeConfig';
+import { badgeConfig } from '../data/badgeConfig';
 import { categoryDetails } from '../data/categories';
 import { getSizeVariants } from '../data/collections';
 import { type Product } from '../types/product.type';
 import { accentFor, toneStyles } from '../lib/productAccent';
+import { isComingSoon as isProductComingSoon } from '../lib/productAvailability';
 import { getProductSplash, type SplashLayer } from '../lib/productSplash';
 import { getProductBaseTitle, getProductShortName } from '../lib/productDisplay';
 import { ToneHalo } from './ToneHalo';
@@ -85,7 +86,7 @@ export const ProductShowcaseCard = ({
   const category = categoryDetails[product.category]?.title ?? 'Producto';
   const url = getProductUrl(product.slug);
   const splashes = getProductSplash(product);
-  const isComingSoon = getDisplayTags(product)[0] === 'coming-soon';
+  const isComingSoon = isProductComingSoon(product);
   const isProductPhotoPending = isPhotoPending(product);
 
   // "Ver producto" es enlace real solo cuando la card no navega entera pero está centrada.
@@ -161,7 +162,7 @@ export const ProductShowcaseCard = ({
               isProductPhotoPending ? COMING_SOON_PRICE_CLASS : 'bg-tinta text-papel',
             )}
           >
-            {fromPrice !== undefined ? `Desde ${formatPrice(fromPrice)}` : formatPrice(product.price)}
+            {fromPrice !== undefined ? formatFromPrice(fromPrice) : formatPrice(product.price)}
           </span>
           {isComingSoon && (
             <ShimmerBadge variant={badgeConfig['coming-soon'].variant} className='px-2 py-0.5 cq-sm:px-2.5 cq-sm:py-1'>

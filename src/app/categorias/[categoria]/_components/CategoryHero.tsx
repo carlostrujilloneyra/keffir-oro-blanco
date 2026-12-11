@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { formatPrice } from '@/lib/formatPrice';
+import { formatFromPrice } from '@/lib/formatPrice';
 import { withAlpha } from '@/lib/color';
 import { inlineMarkdown } from '@/lib/inlineMarkdown';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
@@ -100,7 +100,7 @@ export const CategoryHero = ({
                   <Link href={href} className={CHIP_CLASS}>
                     <span className='text-[13px] font-semibold text-papel tablet:text-sm'>{label}</span>
                     {fromPrice !== undefined && (
-                      <span className='hidden text-xs text-papel/70 tablet:block'>Desde {formatPrice(fromPrice)}</span>
+                      <span className='hidden text-xs text-papel/70 tablet:block'>{formatFromPrice(fromPrice)}</span>
                     )}
                   </Link>
                 </li>

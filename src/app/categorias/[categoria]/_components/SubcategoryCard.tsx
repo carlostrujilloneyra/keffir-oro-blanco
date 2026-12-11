@@ -1,9 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { formatPrice } from '@/lib/formatPrice';
 import { getSubcategoryUrl } from '@/lib/routes';
-import { getSubcategoryImage, type SubcategoryDetail, toneStyles } from '@/features/products';
+import { getFromPriceLabel, getSubcategoryImage, type SubcategoryDetail, toneStyles } from '@/features/products';
 import { ToneHalo } from '@/features/products/components/ToneHalo';
 
 type Props = {
@@ -45,9 +44,7 @@ export const SubcategoryCard = ({ subcategory, fromPrice, count }: Props) => {
         <p className='line-clamp-2 text-sm text-tinta-media'>{firstSentence(subcategory.description)}</p>
 
         <div className='mt-auto flex items-center justify-between gap-3 border-t border-papel-sombra/70 pt-3 text-sm'>
-          <span className='font-display font-semibold text-tinta'>
-            {fromPrice !== undefined ? `Desde ${formatPrice(fromPrice)}` : 'Próximamente'}
-          </span>
+          <span className='font-display font-semibold text-tinta'>{getFromPriceLabel(fromPrice)}</span>
           <span className='text-tinta-media'>
             {count} {count === 1 ? 'producto' : 'productos'}
           </span>

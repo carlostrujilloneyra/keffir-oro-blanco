@@ -11,13 +11,14 @@ export {
   getRelatedProducts,
   getProductGroups,
   getAvailableFromPrice,
-  isAvailable,
 } from './data/collections';
+export { getProductAvailability, isAvailable, isComingSoon } from './lib/productAvailability';
 export type { ProductGroup } from './data/collections';
 export {
   subcategoryDetails,
   getSubcategoryProducts,
   getSubcategorySummary,
+  getCategorySubcategorySummaries,
   getSubcategoryImage,
   resolveSubcategory,
 } from './data/subcategories';
@@ -30,7 +31,7 @@ export type { SubcategorySlug } from './data/subcategoryIndex';
 export type { SubcategoryDetail, SubcategoryComparison, SubcategoryPanel } from './data/subcategories';
 export type { Tone, SectionTone } from './lib/productAccent';
 
-export { getProductBaseTitle, getProductImage, getProductShortName } from './lib/productDisplay';
+export { getFromPriceLabel, getProductBaseTitle, getProductImage, getProductShortName } from './lib/productDisplay';
 export { buildProductMetaDescription } from './lib/productSeo';
 export { accentFor, toneStyles, tonePanelBackground } from './lib/productAccent';
 export { badgeConfig, getDisplayTags, isAttributeTag } from './data/badgeConfig';

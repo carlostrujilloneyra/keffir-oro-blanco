@@ -1,6 +1,7 @@
 import { InstagramIcon, TiktokIcon } from '@/components/ui/icons';
 import { ProductCategory } from '@/features/products';
 import { CATALOG_URL, FAQ_URL, getCategoryUrl } from '@/lib/routes';
+import { INSTAGRAM_URL, TIKTOK_URL } from '@/lib/site';
 
 export interface FooterLink {
   label: string;
@@ -22,6 +23,6 @@ export interface SocialLink {
 }
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'Instagram', href: 'https://www.instagram.com/trialferi/', icon: InstagramIcon },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@trialferi', icon: TiktokIcon },
+  { label: 'Instagram', href: INSTAGRAM_URL, icon: InstagramIcon },
+  { label: 'TikTok', href: TIKTOK_URL, icon: TiktokIcon },
 ];

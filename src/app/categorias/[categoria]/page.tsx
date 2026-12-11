@@ -4,8 +4,8 @@ import {
   allProducts,
   bestSellersCollection,
   categoryDetails,
+  getCategorySubcategorySummaries,
   getProductGroups,
-  getSubcategorySummary,
   isProductCategory,
   ProductCategory,
   subcategoryDetails,
@@ -48,10 +48,7 @@ export default function CategoriaPage({ params }: { params: Params }) {
   if (!isProductCategory(categoria)) notFound();
 
   const details = categoryDetails[categoria];
-  const subcategories = subcategoryDetails
-    .filter((sub) => sub.category === categoria)
-    .map((sub) => ({ sub, ...getSubcategorySummary(sub) }))
-    .filter(({ count }) => count > 0);
+  const subcategories = getCategorySubcategorySummaries(categoria);
 
   /* Fondo "etiqueta" de la categoría: el de su primera subcategoría. */
   const panel = subcategoryDetails.find((sub) => sub.category === categoria)?.panel;

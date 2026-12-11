@@ -8,6 +8,7 @@ import {
   getProductShortName,
   getSizeVariants,
   getSubcategoryProducts,
+  isAvailable,
   ProductCategory,
   subcategoryDetails,
   type Pack,
@@ -90,7 +91,7 @@ const buildEntry = (sub: SubcategoryDetail, keep: ProductFilter): SubMenuEntry |
   /* Un chip por producto (no por talla); los que aún no se venden no llevan atajo. */
   const chips = getProductGroups(products)
     .map(({ product }) => getDefaultVariant(getSizeVariants(product)))
-    .filter((variant) => variant.availability !== 'coming-soon' && variant.availability !== 'sold-out')
+    .filter(isAvailable)
     .map((variant) => ({ label: getProductShortName(variant), href: getProductUrl(variant.slug) }));
 
   return {
@@ -108,7 +109,8 @@ const buildGroup = (subs: SubcategoryDetail[], keep: ProductFilter, title?: stri
 });
 
 /* Si la categoría mezcla productos con y sin lácteos, el menú se parte en dos grupos (ayuda a intolerantes). */
-const mixesDairy = (products: Product[]) => products.some((p) => p.containsDairy) && products.some((p) => !p.containsDairy);
+const mixesDairy = (products: Product[]) =>
+  products.some((p) => p.containsDairy) && products.some((p) => !p.containsDairy);
 
 const buildSubMenu = (category: ProductCategory): SubMenuData => {
   const subs = subcategoryDetails.filter((sub) => sub.category === category);

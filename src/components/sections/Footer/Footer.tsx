@@ -4,7 +4,7 @@ import { BackToTop } from './components/BackToTop';
 import { FooterReveal } from './components/FooterReveal';
 import { FOOTER_LINKS, SOCIAL_LINKS } from './data';
 import { Button } from '@/components/ui/Button/Button';
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/lib/site';
+import { CONTACT_EMAIL, SITE_NAME, WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/lib/site';
 
 const currentYear = new Date().getFullYear();
 
@@ -20,7 +20,7 @@ export const Footer = () => (
         <div className='max-w-md'>
           <Link href='/' aria-label='Ir al inicio' className='inline-flex'>
             <span className='font-display text-3xl font-bold tracking-tight text-papel lg:text-[2.5rem]'>
-              TRIALFERI
+              {SITE_NAME}
             </span>
           </Link>
           <p className='mt-3 text-sm leading-relaxed text-papel/70 lg:text-base'>
@@ -95,7 +95,9 @@ export const Footer = () => (
         delay={0.16}
         className='flex flex-col gap-4 border-t border-papel/10 pt-6 md:flex-row md:items-center md:justify-between'
       >
-        <p className='text-xs text-papel/60 lg:text-sm'>© {currentYear} TRIALFERI. Todos los derechos reservados.</p>
+        <p className='text-xs text-papel/60 lg:text-sm'>
+          © {currentYear} {SITE_NAME}. Todos los derechos reservados.
+        </p>
         <BackToTop />
       </FooterReveal>
     </div>

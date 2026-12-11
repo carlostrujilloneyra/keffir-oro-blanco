@@ -1,5 +1,6 @@
 import { allProducts } from './products';
 import type { Product } from '../types/product.type';
+import { isAvailable, isComingSoon } from '../lib/productAvailability';
 import { getProductUrl } from '@/lib/routes';
 
 /* Lanza si el id no existe: un enlace a un producto borrado rompe el build, no la web. */
@@ -33,9 +34,6 @@ export const getDefaultVariant = (variants: Product[]): Product => {
   if (bestSellers.length === 0) return variants[0];
   return bestSellers.reduce((top, p) => (p.price > top.price ? p : top));
 };
-
-/* Sin `availability` = a la venta. */
-export const isAvailable = (product: Product): boolean => (product.availability ?? 'available') === 'available';
 
 /* Precio "Desde": solo cuenta lo que se puede pedir hoy. Sin nada disponible, undefined (no se muestra). */
 export const getAvailableFromPrice = (products: Product[]): number | undefined => {
@@ -77,7 +75,5 @@ export const getRelatedProducts = (product: Product, limit = 4): Product[] => {
     .slice(0, limit);
 };
 
-export const bestSellersCollection = allProducts.filter(
-  (p) => p.tags?.includes('best-seller') && p.availability !== 'coming-soon',
-);
+export const bestSellersCollection = allProducts.filter((p) => p.tags?.includes('best-seller') && !isComingSoon(p));
 export const promotedCollection = allProducts.filter((p) => p.tags?.includes('discover'));

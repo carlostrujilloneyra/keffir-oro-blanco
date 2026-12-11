@@ -1,11 +1,17 @@
-import { CONTACT_EMAIL, CURRENCY, LOGO_PATH, SITE_NAME, SITE_URL, WHATSAPP_NUMBER } from '@/lib/site';
+import {
+  CONTACT_EMAIL,
+  CURRENCY,
+  LOGO_PATH,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_PROFILE_URLS,
+  WHATSAPP_NUMBER,
+} from '@/lib/site';
 import { getProductUrl } from '@/lib/routes';
-import { getProductImage, type Product, type ProductAvailability } from '@/features/products';
+import { getProductAvailability, getProductImage, type Product, type ProductAvailability } from '@/features/products';
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-
-const SOCIAL_PROFILES = ['https://www.instagram.com/trialferi/', 'https://www.tiktok.com/@trialferi'];
 
 export const organizationJsonLd = {
   '@context': 'https://schema.org',
@@ -36,7 +42,7 @@ export const organizationJsonLd = {
     areaServed: 'PE',
     availableLanguage: ['Spanish'],
   },
-  sameAs: SOCIAL_PROFILES,
+  sameAs: SOCIAL_PROFILE_URLS,
 };
 
 export const websiteJsonLd = {
@@ -76,9 +82,6 @@ const schemaAvailability: Record<ProductAvailability, string> = {
   'sold-out': 'https://schema.org/OutOfStock',
 };
 
-/* `availability` ausente = disponible. Se publica tal cual, para no afirmar stock que no hay. */
-const getAvailability = (product: Product): ProductAvailability => product.availability ?? 'available';
-
 /*
   schema.org Product. Toda ficha publica el Offer de su propia talla (el precio que
   muestra); un AggregateOffer con el rango del grupo contradecía el precio visible.
@@ -91,7 +94,8 @@ export const buildProductJsonLd = (product: Product, categoryTitle?: string) => 
     '@type': 'Offer',
     price: product.price,
     priceCurrency: CURRENCY,
-    availability: schemaAvailability[getAvailability(product)],
+    /* Se publica tal cual, para no afirmar stock que no hay. */
+    availability: schemaAvailability[getProductAvailability(product)],
     url,
   };
 

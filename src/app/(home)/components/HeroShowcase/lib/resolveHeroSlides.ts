@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   getAvailableFromPrice,
+  getFromPriceLabel,
   getProductBaseTitle,
   getProductById,
   getProductGroups,
@@ -12,7 +13,8 @@ import {
   subcategoryDetails,
   type Product,
 } from '@/features/products';
-import { formatPrice } from '@/lib/formatPrice';
+import { formatFromPrice, formatPrice } from '@/lib/formatPrice';
+import { isDraftVisible } from '@/lib/draft';
 import { getSubcategoryUrl } from '@/lib/routes';
 import type { HeroImage as HeroPhotoSource, HeroSlide, HeroVideo } from '../data/heroSlides';
 
@@ -45,8 +47,6 @@ type SlideTarget = Pick<ResolvedHeroSlide, 'id' | 'flavor' | 'url' | 'cardLinkLa
 /* Un cuadrado de una foto 3:2 no llega a centrar un producto que está al 75%: se pega a la derecha. */
 const THUMBNAIL_POSITION = 'right center';
 
-const isVisible = (slide: HeroSlide) => !slide.draft || process.env.NODE_ENV !== 'production';
-
 /* Se evalúa en build: dejar la foto en public/ basta para que aparezca en el siguiente. */
 const existsInPublic = (src: string) => fs.existsSync(path.join(process.cwd(), 'public', src));
 
@@ -66,7 +66,7 @@ const productTarget = (productId: string): SlideTarget => {
     title: getProductBaseTitle(product),
     url: getProductUrlById(productId),
     cardLinkLabel: 'Ver producto',
-    priceLabel: sizes > 1 ? `Desde ${formatPrice(fromPrice)}` : formatPrice(product.price),
+    priceLabel: sizes > 1 ? formatFromPrice(fromPrice) : formatPrice(product.price),
     products: [product],
   };
 };
@@ -83,7 +83,7 @@ const collectionTarget = (productIds: string[], slug: string, flavor: string): S
     title: subcategory.title,
     url: getSubcategoryUrl(subcategory.category, subcategory.slug),
     cardLinkLabel: 'Ver opciones',
-    priceLabel: fromPrice !== undefined ? `Desde ${formatPrice(fromPrice)}` : 'Próximamente',
+    priceLabel: getFromPriceLabel(fromPrice),
     products,
   };
 };
@@ -113,4 +113,4 @@ const resolveSlide = (slide: HeroSlide): ResolvedHeroSlide => {
 };
 
 export const resolveHeroSlides = (slides: HeroSlide[]): ResolvedHeroSlide[] =>
-  slides.filter(isVisible).map(resolveSlide);
+  slides.filter(isDraftVisible).map(resolveSlide);

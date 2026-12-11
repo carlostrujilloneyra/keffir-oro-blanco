@@ -14,6 +14,8 @@ import {
   buildProductMetaDescription,
   isAttributeTag,
   getDisplayTags,
+  isAvailable as isProductAvailable,
+  isComingSoon as isProductComingSoon,
   badgeConfig,
   accentFor,
   tonePanelBackground,
@@ -90,8 +92,8 @@ export default function ProductPage({ params }: ProductPageProps) {
   const sizeVariants = getSizeVariants(product);
   const relatedProducts = getRelatedProducts(product);
 
-  const isComingSoon = product.availability === 'coming-soon';
-  const isAvailable = product.availability !== 'sold-out' && !isComingSoon;
+  const isComingSoon = isProductComingSoon(product);
+  const isAvailable = isProductAvailable(product);
 
   const jsonLd = buildProductJsonLd(product, category?.title);
 

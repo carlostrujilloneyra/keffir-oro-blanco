@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { categoryDetails, getSubcategorySummary, ProductCategory, subcategoryDetails } from '@/features/products';
+import { categoryDetails, getCategorySubcategorySummaries, ProductCategory } from '@/features/products';
 import { ProductGrid } from '@/features/products/components/ProductGrid';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
-import { formatPrice } from '@/lib/formatPrice';
+import { formatFromPrice } from '@/lib/formatPrice';
 import { buildPageMetadata } from '@/lib/metadata';
 import { CATALOG_URL, getCategoryUrl, getSubcategoryUrl } from '@/lib/routes';
 
@@ -19,10 +19,7 @@ const MAX_PER_GROUP = 4;
 
 /* Categoría → subcategorías con productos. Las subcategorías vacías no se muestran. */
 const catalog = Object.values(ProductCategory).map((category) => {
-  const groups = subcategoryDetails
-    .filter((sub) => sub.category === category)
-    .map((sub) => ({ sub, ...getSubcategorySummary(sub) }))
-    .filter(({ count }) => count > 0);
+  const groups = getCategorySubcategorySummaries(category);
 
   return {
     category,
@@ -93,7 +90,7 @@ export default function CatalogPage() {
                       </Link>
                     </h3>
                     {fromPrice !== undefined && (
-                      <p className='text-sm text-tinta-media'>Desde {formatPrice(fromPrice)}</p>
+                      <p className='text-sm text-tinta-media'>{formatFromPrice(fromPrice)}</p>
                     )}
                   </div>
 

@@ -1,3 +1,5 @@
+import { formatFromPrice } from '@/lib/formatPrice';
+import { badgeConfig } from '../data/badgeConfig';
 import type { Product } from '../types/product.type';
 
 /* `title` termina en la talla ("… natural 1 L"); esto la quita para hablar del producto y no del SKU. */
@@ -10,3 +12,7 @@ export const getProductImage = (product: Product): string => product.featuredIma
 
 /* Nombre corto ("Fresa", "Vaca") para chips y mini-cards; sin `shortName`, el título sin talla. */
 export const getProductShortName = (product: Product): string => product.shortName ?? getProductBaseTitle(product);
+
+/* "Desde S/ X" de un grupo; sin nada disponible (`fromPrice` undefined), "Próximamente". */
+export const getFromPriceLabel = (fromPrice: number | undefined): string =>
+  fromPrice === undefined ? badgeConfig['coming-soon'].label : formatFromPrice(fromPrice);

@@ -1,5 +1,7 @@
 import { badgeVariants } from '@/components/ui/Badge/Badge';
 import type { VariantProps } from 'class-variance-authority';
+import type { Product } from '../types/product.type';
+import { isComingSoon } from '../lib/productAvailability';
 
 // Inferir el tipo de variante desde el Badge component para sincronización automática
 type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
@@ -120,9 +122,9 @@ export const badgeConfig = {
 export type BadgeType = keyof typeof badgeConfig;
 
 /* Tags visibles de un producto: 'Próximamente' sustituye a 'Nuevo' y va primero. */
-export const getDisplayTags = (product: { tags?: BadgeType[]; availability?: string }): BadgeType[] => {
+export const getDisplayTags = (product: Pick<Product, 'tags' | 'availability'>): BadgeType[] => {
   const tags = product.tags ?? [];
-  if (product.availability !== 'coming-soon') return tags;
+  if (!isComingSoon(product)) return tags;
   return ['coming-soon', ...tags.filter((tag) => tag !== 'new')];
 };
 
