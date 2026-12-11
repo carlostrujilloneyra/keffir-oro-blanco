@@ -1,53 +1,11 @@
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
-import { NAV_ITEMS, NavSlug, SUB_MENUS, type SubMenuEntry } from '@/components/sections/Header/data/navItems';
+import { NAV_ITEMS, NavSlug, SUB_MENUS } from '@/components/sections/Header/data/navItems';
 import { PackCard } from '@/features/products/components/PackCard';
+import { SubMenuEntryItem } from '../../SubMenuEntryItem';
 
 type ClickHandler = (e: React.MouseEvent<HTMLElement>) => void;
-
-const EntryItem = ({ label, href, description, icon, chips, onClick }: SubMenuEntry & { onClick: ClickHandler }) => (
-  /*
-    Enlace estirado: el ::after del título cubre toda la fila, así que clicar en
-    cualquier parte lleva a la subcategoría. Los chips quedan encima (z-10) con su
-    propio enlace; no se anidan anclas.
-  */
-  <li className='group/entry relative grid grid-cols-[auto_1fr] gap-3 rounded-chip p-3 hover:bg-papel-hueso'>
-    <span className='flex h-6 w-6 items-center justify-center text-fucsia'>{icon}</span>
-
-    <div className='min-w-0'>
-      <Link
-        href={href}
-        onClick={onClick}
-        className="text-sm font-semibold text-tinta transition-colors after:absolute after:inset-0 after:rounded-chip after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-fucsia group-hover/entry:text-fucsia-oscuro"
-      >
-        {label}
-      </Link>
-
-      {description && (
-        <p className='mt-0.5 line-clamp-2 text-xs leading-snug text-tinta-suave md:text-[13px]'>{description}</p>
-      )}
-
-      {chips.length > 0 && (
-        /* Atajo directo al producto, sin abrir otro nivel de menú. */
-        <ul className='mt-2 flex flex-wrap gap-1.5'>
-          {chips.map((chip) => (
-            <li key={chip.href}>
-              <Link
-                href={chip.href}
-                onClick={onClick}
-                /* Velo de tinta: se apoya igual sobre papel (reposo) y papel-hueso (hover). */
-                className='relative z-10 inline-flex rounded-badge bg-tinta/[0.06] px-2.5 py-1 text-xs font-medium text-tinta-media transition-colors hover:bg-fucsia/10 hover:text-fucsia-oscuro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fucsia'
-              >
-                {chip.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  </li>
-);
 
 type SubMenuProps = { slug: NavSlug; closed?: boolean; onNavigate?: () => void };
 
@@ -91,7 +49,7 @@ export const SubMenu = ({ slug, closed = false, onNavigate }: SubMenuProps) => {
                   {group.title && <Eyebrow className='mb-1 ml-3'>{group.title}</Eyebrow>}
                   <ul className='flex flex-col gap-1'>
                     {group.entries.map((entry) => (
-                      <EntryItem key={entry.href} {...entry} onClick={handleClick} />
+                      <SubMenuEntryItem key={entry.href} {...entry} variant='desktop' onClick={handleClick} />
                     ))}
                   </ul>
                 </div>

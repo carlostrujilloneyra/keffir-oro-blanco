@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'motion/react';
@@ -19,6 +19,7 @@ const SCROLL_EXPAND_THRESHOLD = 8;
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () =>
@@ -89,6 +90,7 @@ export const Header = () => {
           <WhatsAppOrderButton className='hidden lg:inline-flex' />
 
           <motion.button
+            ref={menuButtonRef}
             type='button'
             onClick={() => setIsMenuOpen(true)}
             aria-label='Abrir menú'
@@ -100,7 +102,7 @@ export const Header = () => {
         </motion.div>
       </motion.div>
 
-      <MobileMenu open={isMenuOpen} onClose={closeMenu} />
+      <MobileMenu open={isMenuOpen} onClose={closeMenu} returnFocusRef={menuButtonRef} />
     </header>
   );
 };

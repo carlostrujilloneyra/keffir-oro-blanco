@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button/Button';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 
 export const FaqSection = () => {
-  if (!faqItems || faqItems.length === 0) return null;
+  if (faqItems.length === 0) return null;
 
   return (
     /* Sin padding lateral propio: <main> ya da el margen de la página. */

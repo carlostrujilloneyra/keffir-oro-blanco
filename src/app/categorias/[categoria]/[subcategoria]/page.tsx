@@ -17,6 +17,7 @@ import { ValuesBento } from '@/components/sections/ValuesBento/ValuesBento';
 import { JsonLd } from '@/components/JsonLd';
 import { buildBreadcrumbJsonLd } from '@/lib/jsonLd';
 import { buildPageMetadata } from '@/lib/metadata';
+import { CatalogEmptyState } from '../_components/CatalogEmptyState';
 import { CategoryHero, type HeroChipNav } from '../_components/CategoryHero';
 import { SubcategoryComparison } from '../_components/SubcategoryComparison';
 import { formatPrice } from '@/lib/formatPrice';
@@ -91,15 +92,11 @@ export default function SubcategoriaPage({ params }: { params: Params }) {
       />
 
       <section aria-label={`Productos de ${sub.title}`} className='w-full bg-papel py-8 md:py-12'>
-        <div>
-          {products.length > 0 ? (
-            <ProductGrid products={products} context='category' />
-          ) : (
-            <div className='rounded-card bg-papel-hueso p-10 text-center'>
-              <p className='text-tinta-media'>Pronto tendremos productos en esta subcategoría.</p>
-            </div>
-          )}
-        </div>
+        {products.length > 0 ? (
+          <ProductGrid products={products} context='category' />
+        ) : (
+          <CatalogEmptyState message='Pronto tendremos productos en esta subcategoría.' />
+        )}
       </section>
 
       {sub.comparison && <SubcategoryComparison comparison={sub.comparison} groups={groups} />}

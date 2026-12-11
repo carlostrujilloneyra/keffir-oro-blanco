@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Keyboard } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Swiper as SwiperType } from 'swiper';
+import { cn } from '@/lib/utils';
 
 import 'swiper/css';
 
@@ -16,10 +17,10 @@ interface ProductImageGalleryProps {
   panelBackground: string;
 }
 
-const IMG_SIZES = '(max-width: 1024px) 100vw, 50vw';
+const IMAGE_SIZES = '(max-width: 1024px) 100vw, 50vw';
 
 const BlurBackdrop = ({ src }: { src: string }) => (
-  <Image src={src} alt='' aria-hidden fill sizes={IMG_SIZES} className='scale-125 object-cover blur-2xl' />
+  <Image src={src} alt='' aria-hidden fill sizes={IMAGE_SIZES} className='scale-125 object-cover blur-2xl' />
 );
 
 const ProductPhoto = ({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) => (
@@ -27,20 +28,20 @@ const ProductPhoto = ({ src, alt, priority = false }: { src: string; alt: string
     src={src}
     alt={alt}
     fill
-    sizes={IMG_SIZES}
+    sizes={IMAGE_SIZES}
     className='object-contain p-4 drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)] tablet:p-6'
     priority={priority}
   />
 );
 
-const arrowClass =
+const ARROW_CLASS =
   'absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/25 text-papel backdrop-blur-md transition-colors duration-200 hover:bg-black/45 tablet:flex';
 
 export function ProductImageGallery({ images, productTitle, panelBackground }: ProductImageGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
 
-  if (!images || images.length === 0) return null;
+  if (images.length === 0) return null;
 
   if (images.length === 1) {
     return (
@@ -65,9 +66,10 @@ export function ProductImageGallery({ images, productTitle, panelBackground }: P
           <div
             key={image}
             aria-hidden
-            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-              index === activeIndex ? 'opacity-45' : 'opacity-0'
-            }`}
+            className={cn(
+              'absolute inset-0 transition-opacity duration-700 ease-out',
+              index === activeIndex ? 'opacity-45' : 'opacity-0',
+            )}
           >
             <BlurBackdrop src={image} />
           </div>
@@ -98,7 +100,7 @@ export function ProductImageGallery({ images, productTitle, panelBackground }: P
         <button
           type='button'
           onClick={() => swiper?.slidePrev()}
-          className={`${arrowClass} left-3`}
+          className={cn(ARROW_CLASS, 'left-3')}
           aria-label='Imagen anterior'
         >
           <ChevronLeft className='h-5 w-5' />
@@ -106,7 +108,7 @@ export function ProductImageGallery({ images, productTitle, panelBackground }: P
         <button
           type='button'
           onClick={() => swiper?.slideNext()}
-          className={`${arrowClass} right-3`}
+          className={cn(ARROW_CLASS, 'right-3')}
           aria-label='Imagen siguiente'
         >
           <ChevronRight className='h-5 w-5' />
@@ -128,9 +130,10 @@ export function ProductImageGallery({ images, productTitle, panelBackground }: P
             aria-label={`Ver imagen ${index + 1}`}
             aria-current={activeIndex === index}
             /* En móvil ancho fijo + scroll; desde tablet se reparten el ancho. */
-            className={`relative aspect-square w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-papel-hueso transition-all duration-200 tablet:w-auto tablet:min-w-0 tablet:flex-1 tablet:shrink ${
-              activeIndex === index ? 'border-fucsia' : 'border-transparent opacity-60 hover:opacity-100'
-            }`}
+            className={cn(
+              'relative aspect-square w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-papel-hueso transition-all duration-200 tablet:w-auto tablet:min-w-0 tablet:flex-1 tablet:shrink',
+              activeIndex === index ? 'border-fucsia' : 'border-transparent opacity-60 hover:opacity-100',
+            )}
           >
             <Image
               src={image}

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   allProducts,
   categoryDetails,
@@ -9,13 +9,10 @@ import {
   getProductBySlug,
   getRelatedProducts,
   getSizeVariants,
-  getProductBaseTitle,
   getProductImage,
   buildProductMetaDescription,
   isAttributeTag,
   getDisplayTags,
-  isAvailable as isProductAvailable,
-  isComingSoon as isProductComingSoon,
   badgeConfig,
   accentFor,
   tonePanelBackground,
@@ -26,13 +23,13 @@ import { ShimmerBadge } from '@/components/ui/Badge/ShimmerBadge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/Accordion';
 import { PRODUCT_ACCORDION_TRIGGER_CLASS } from './_components/productAccordion';
 import { formatPrice } from '@/lib/formatPrice';
-import { buildWhatsAppUrl } from '@/lib/site';
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from '@/lib/jsonLd';
 import { buildPageMetadata } from '@/lib/metadata';
 import { JsonLd } from '@/components/JsonLd';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 import {
   BenefitsList,
+  Breadcrumbs,
   LabelClaims,
   ProductTags,
   RelatedProducts,
@@ -43,6 +40,7 @@ import {
 import { getCategoryUrl, getProductUrl } from '@/lib/routes';
 import { Button } from '@/components/ui/Button/Button';
 import { keepUnitsTogether } from '@/lib/keepUnitsTogether';
+import { getProductCta } from './_lib/productCta';
 
 interface ProductPageProps {
   params: {
@@ -93,76 +91,26 @@ export default function ProductPage({ params }: ProductPageProps) {
   const sizeVariants = getSizeVariants(product);
   const relatedProducts = getRelatedProducts(product);
 
-  const isComingSoon = isProductComingSoon(product);
-  const isAvailable = isProductAvailable(product);
+  const cta = getProductCta(product);
 
-  const jsonLd = buildProductJsonLd(product, category?.title);
+  const jsonLd = buildProductJsonLd(product, category.title);
 
-  /* Refleja las migas visibles de abajo, para que Google muestre la ruta. */
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  const breadcrumbTrail = [
     { name: 'Inicio', path: '/' },
-    ...(category ? [{ name: category.title, path: getCategoryUrl(category.slug) }] : []),
+    { name: category.title, path: getCategoryUrl(category.slug) },
+  ];
+  /* Refleja las migas visibles, para que Google muestre la ruta. */
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    ...breadcrumbTrail,
     { name: product.title, path: getProductUrl(product.slug) },
   ]);
-
-  /* Sin carrito: el pedido es por WhatsApp con el producto precargado; la talla va en su propia línea. */
-  const { size } = product;
-  const baseTitle = getProductBaseTitle(product);
-
-  const orderUrl = buildWhatsAppUrl(
-    [
-      'Hola, quisiera pedir:',
-      '',
-      `*${baseTitle}*`,
-      size ? `Presentación: ${size} — ${formatPrice(product.price)}` : `Precio: ${formatPrice(product.price)}`,
-      'Cantidad: 1',
-      '',
-      '¿Me confirmas y coordinamos la entrega?',
-    ].join('\n'),
-  );
-
-  /* shortName de las kombuchas de sabor es solo el sabor; si ya dice "Kombucha", no se repite. */
-  const flavor = (product.shortName ?? baseTitle).toLowerCase();
-  const notifyUrl = buildWhatsAppUrl(
-    `Hola, quiero que me avisen cuando salga ${flavor.startsWith('kombucha') ? 'la' : 'la kombucha de'} ${flavor}`,
-  );
-
-  const restockUrl = buildWhatsAppUrl(`Hola, ¿cuándo vuelve a haber *${baseTitle}*${size ? ` de ${size}` : ''}?`);
 
   return (
     <div className='py-6 tablet:py-8 lg:py-10'>
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
-      <nav aria-label='Migas de pan' className='mb-8 text-sm text-tinta-suave lg:mb-10'>
-        <Link
-          href={category ? getCategoryUrl(category.slug) : '/'}
-          className='-ml-1 inline-flex min-h-11 items-center gap-1 pr-2 font-medium transition-colors hover:text-fucsia-oscuro tablet:hidden'
-        >
-          <ChevronLeft className='h-4 w-4' />
-          {category ? category.title : 'Inicio'}
-        </Link>
-
-        <div className='hidden flex-wrap items-center gap-x-2.5 gap-y-1 tablet:flex'>
-          <Link href='/' className='font-medium transition-colors hover:text-fucsia-oscuro'>
-            Inicio
-          </Link>
-
-          {category && (
-            <>
-              <ChevronRight className='h-4 w-4 text-tinta-suave/50' />
-              <Link
-                href={getCategoryUrl(category.slug)}
-                className='font-medium transition-colors hover:text-fucsia-oscuro'
-              >
-                {category.title}
-              </Link>
-            </>
-          )}
-          <ChevronRight className='h-4 w-4 text-tinta-suave/50' />
-          <span className='font-semibold text-tinta'>{product.title}</span>
-        </div>
-      </nav>
+      <Breadcrumbs trail={breadcrumbTrail} current={product.title} />
 
       <article className='grid gap-8 lg:grid-cols-2 lg:gap-14'>
         {/* min-w-0: sin esto el grid dimensiona la columna por el max-content
@@ -208,37 +156,19 @@ export default function ProductPage({ params }: ProductPageProps) {
             <SizeSelector variants={sizeVariants} currentSlug={product.slug} />
           </div>
 
-          {/*
-            El estado sigue a `availability` para no contradecir al JSON-LD: si la
-            página ofrece pedir, Google lee InStock; si no, OutOfStock.
-          */}
           <div className='flex flex-col gap-2'>
-            <Button
-              asChild
-              variant={isAvailable || isComingSoon ? 'primary' : 'dark'}
-              className='w-full py-4 text-base lg:py-4'
-            >
-              <Link
-                href={isComingSoon ? notifyUrl : isAvailable ? orderUrl : restockUrl}
-                target='_blank'
-                rel='noopener noreferrer'
-              >
-                {isComingSoon ? 'Avísame por WhatsApp' : isAvailable ? 'Pedir por WhatsApp' : 'Avísame cuando vuelva'}
+            <Button asChild variant={cta.variant} className='w-full py-4 text-base lg:py-4'>
+              <Link href={cta.href} target='_blank' rel='noopener noreferrer'>
+                {cta.label}
                 <ArrowUpRight className='h-4 w-4' />
               </Link>
             </Button>
-            <p className='text-center text-xs text-tinta-suave'>
-              {isComingSoon
-                ? 'Escríbenos y te avisamos cuando salga.'
-                : isAvailable
-                  ? 'Coordinamos entrega y pago por WhatsApp.'
-                  : 'Este lote está agotado. Escríbenos y te avisamos del siguiente.'}
-            </p>
+            <p className='text-center text-xs text-tinta-suave'>{cta.note}</p>
           </div>
 
           <LabelClaims tags={attributeTags} />
 
-          <BenefitsList benefits={product.benefits || []} />
+          <BenefitsList benefits={product.benefits} />
 
           {/* Detalles en acordeón (descripción abierta por defecto) */}
           <Accordion type='single' collapsible defaultValue='description' className='mt-1'>
@@ -253,8 +183,8 @@ export default function ProductPage({ params }: ProductPageProps) {
               </AccordionItem>
             )}
 
-            <UsageInstructions howToUse={product.howToUse || ''} />
-            <ShelfLife shelfLife={product.shelfLife || ''} />
+            <UsageInstructions howToUse={product.howToUse} />
+            <ShelfLife shelfLife={product.shelfLife} />
           </Accordion>
         </Stagger>
       </article>

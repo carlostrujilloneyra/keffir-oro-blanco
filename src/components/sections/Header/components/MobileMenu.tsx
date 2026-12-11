@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import { ChevronDown, X } from 'lucide-react';
@@ -6,11 +6,36 @@ import { NAV_ITEMS, SUB_MENUS, type NavSlug } from '@/components/sections/Header
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
 import { cn } from '@/lib/utils';
 import { PackCard } from '@/features/products/components/PackCard';
+import { SubMenuEntryItem } from './SubMenuEntryItem';
 import { WhatsAppOrderButton } from './WhatsAppOrderButton';
 
 type Props = {
   open: boolean;
   onClose: () => void;
+  /* Botón que abrió el menú: recibe el foco al cerrar. */
+  returnFocusRef: React.RefObject<HTMLElement>;
+};
+
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/* Tab y Shift+Tab dan la vuelta dentro del panel (aria-modal): el foco no sale a la página de atrás. */
+const trapFocus = (e: KeyboardEvent, container: HTMLElement) => {
+  /* Los submenús cerrados quedan `invisible`: sus enlaces no cuentan. */
+  const focusables = [...container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(
+    (el) => getComputedStyle(el).visibility !== 'hidden',
+  );
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (!first || !last) return;
+
+  const isOutside = !container.contains(document.activeElement);
+  if (e.shiftKey && (document.activeElement === first || isOutside)) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (document.activeElement === last || isOutside)) {
+    e.preventDefault();
+    first.focus();
+  }
 };
 
 const overlayVariants: Variants = {
@@ -39,7 +64,7 @@ const itemVariants: Variants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.28, ease: 'easeOut' } },
 };
 
-export const MobileMenu = ({ open, onClose }: Props) => {
+export const MobileMenu = ({ open, onClose, returnFocusRef }: Props) => {
   const [expandedSlug, setExpandedSlug] = useState<NavSlug | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -48,22 +73,38 @@ export const MobileMenu = ({ open, onClose }: Props) => {
     : panelVariants;
   const item: Variants = shouldReduceMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : itemVariants;
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  /* Todo cierre pasa por aquí: el menú vuelve a abrir con las categorías plegadas. */
+  const handleClose = useCallback(() => {
+    setExpandedSlug(null);
+    onClose();
+  }, [onClose]);
+
+  /* Al abrir: bloquea el scroll y lleva el foco al panel. Al cerrar: lo devuelve al botón que lo abrió. */
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (open) window.addEventListener('keydown', onKey);
+    if (!open) return;
+    const returnFocusTarget = returnFocusRef.current;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
 
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
+      returnFocusTarget?.focus();
     };
-  }, [open, onClose]);
+  }, [open, returnFocusRef]);
 
   useEffect(() => {
-    if (!open) setExpandedSlug(null);
-  }, [open]);
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+      else if (e.key === 'Tab' && panelRef.current) trapFocus(e, panelRef.current);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, handleClose]);
 
   return (
     <>
@@ -73,7 +114,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
             key='overlay'
             type='button'
             aria-label='Cerrar menú'
-            onClick={onClose}
+            onClick={handleClose}
             variants={overlayVariants}
             initial='hidden'
             animate='visible'
@@ -89,6 +130,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
           /* Panel modal, no contenido tangencial: <div role='dialog'>, no <aside>. */
           <motion.div
             key='panel'
+            ref={panelRef}
             variants={panel}
             initial='hidden'
             animate='visible'
@@ -104,8 +146,9 @@ export const MobileMenu = ({ open, onClose }: Props) => {
             >
               <span className='text-sm font-semibold text-tinta-suave'>Menú</span>
               <button
+                ref={closeButtonRef}
                 type='button'
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label='Cerrar menú'
                 className='flex h-11 w-11 items-center justify-center rounded-full text-tinta transition-colors hover:bg-papel-hueso'
               >
@@ -123,7 +166,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                   return (
                     <motion.li key={slug} variants={item} className='border-b border-papel-sombra/50'>
                       {hasSub ? (
-                        // Con submenú: el tap NO navega, solo abre/cierra (evita salir sin querer).
+                        /* Con submenú: el tap NO navega, solo abre/cierra (evita salir sin querer). */
                         <button
                           type='button'
                           onClick={() => setExpandedSlug(isOpen ? null : slug)}
@@ -141,7 +184,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                       ) : (
                         <Link
                           href={href}
-                          onClick={onClose}
+                          onClick={handleClose}
                           className='block py-4 font-display text-lg font-semibold text-tinta'
                         >
                           {label}
@@ -151,15 +194,17 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                       {hasSub && (
                         <div
                           className={cn(
-                            'grid transition-[grid-template-rows] duration-300 ease-in-out',
-                            isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+                            /* `invisible` al plegar: los enlaces ocultos salen del orden de Tab. La visibilidad
+                               también transiciona, así que cambia recién al final del pliegue. */
+                            'grid transition-[grid-template-rows,visibility] duration-300 ease-in-out',
+                            isOpen ? 'grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
                           )}
                         >
                           <div className='overflow-hidden pb-3'>
                             {/* Enlace explícito a la categoría (la navegación intencional). */}
                             <Link
                               href={href}
-                              onClick={onClose}
+                              onClick={handleClose}
                               className='block rounded-chip px-2 py-2.5 text-sm font-semibold text-fucsia-oscuro underline decoration-fucsia/30 underline-offset-4'
                             >
                               Ver los {subMenu.total} productos de {label}
@@ -169,49 +214,13 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                               <div key={group.title ?? groupIndex} className='mt-2'>
                                 {group.title && <Eyebrow className='mb-1 ml-2'>{group.title}</Eyebrow>}
                                 <ul>
-                                  {group.entries.map(({ label: subLabel, href: subHref, description, icon, chips }) => (
-                                    /* Enlace estirado, igual que en el SubMenu de escritorio. */
-                                    <li
-                                      key={subHref}
-                                      className='relative flex items-start gap-3 rounded-chip px-2 py-3'
-                                    >
-                                      <span className='flex h-6 w-6 shrink-0 items-center justify-center text-fucsia'>
-                                        {icon}
-                                      </span>
-
-                                      <div className='min-w-0'>
-                                        <Link
-                                          href={subHref}
-                                          onClick={onClose}
-                                          className="text-sm font-semibold text-tinta transition-colors after:absolute after:inset-0 after:rounded-chip after:content-[''] hover:text-fucsia-oscuro"
-                                        >
-                                          {subLabel}
-                                        </Link>
-
-                                        {description && (
-                                          <p className='mt-0.5 line-clamp-2 text-xs leading-snug text-tinta-suave'>
-                                            {description}
-                                          </p>
-                                        )}
-
-                                        {chips.length > 0 && (
-                                          <ul className='mt-2 flex flex-wrap gap-1.5'>
-                                            {chips.map((chip) => (
-                                              <li key={chip.href}>
-                                                <Link
-                                                  href={chip.href}
-                                                  onClick={onClose}
-                                                  /* Mismo velo que en escritorio (ver SubMenu). */
-                                                  className='relative z-10 inline-flex rounded-badge bg-tinta/[0.06] px-2.5 py-1.5 text-xs font-medium text-tinta-media transition-colors hover:bg-fucsia/10 hover:text-fucsia-oscuro'
-                                                >
-                                                  {chip.label}
-                                                </Link>
-                                              </li>
-                                            ))}
-                                          </ul>
-                                        )}
-                                      </div>
-                                    </li>
+                                  {group.entries.map((entry) => (
+                                    <SubMenuEntryItem
+                                      key={entry.href}
+                                      {...entry}
+                                      variant='mobile'
+                                      onClick={handleClose}
+                                    />
                                   ))}
                                 </ul>
                               </div>
@@ -219,7 +228,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
 
                             {subMenu.pack && (
                               <div className='mt-3'>
-                                <PackCard pack={subMenu.pack} onSelect={onClose} />
+                                <PackCard pack={subMenu.pack} onSelect={handleClose} />
                               </div>
                             )}
                           </div>
@@ -232,7 +241,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
             </nav>
 
             <motion.div variants={item} className='border-t border-papel-sombra/60 p-4'>
-              <WhatsAppOrderButton className='w-full py-3' onClick={onClose} />
+              <WhatsAppOrderButton className='w-full py-3' onClick={handleClose} />
             </motion.div>
           </motion.div>
         )}

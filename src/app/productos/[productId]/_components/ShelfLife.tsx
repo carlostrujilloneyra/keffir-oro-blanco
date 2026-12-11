@@ -4,7 +4,7 @@ import { PRODUCT_ACCORDION_TRIGGER_CLASS } from './productAccordion';
 import { Clock } from 'lucide-react';
 
 interface ShelfLifeProps {
-  shelfLife: string;
+  shelfLife?: string;
 }
 
 export const ShelfLife = ({ shelfLife }: ShelfLifeProps) => {

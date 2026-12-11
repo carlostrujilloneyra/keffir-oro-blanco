@@ -18,6 +18,7 @@ import { ValuesBento } from '@/components/sections/ValuesBento/ValuesBento';
 import { JsonLd } from '@/components/JsonLd';
 import { buildBreadcrumbJsonLd } from '@/lib/jsonLd';
 import { buildPageMetadata } from '@/lib/metadata';
+import { CatalogEmptyState } from './_components/CatalogEmptyState';
 import { CategoryHero, type HeroChipNav } from './_components/CategoryHero';
 import { formatFromPrice } from '@/lib/formatPrice';
 import { SubcategoryCard } from './_components/SubcategoryCard';
@@ -109,9 +110,7 @@ export default function CategoriaPage({ params }: { params: Params }) {
             </ul>
           </Reveal>
         ) : (
-          <div className='rounded-card bg-papel-hueso p-10 text-center'>
-            <p className='text-tinta-media'>Pronto tendremos productos en esta categoría.</p>
-          </div>
+          <CatalogEmptyState message='Pronto tendremos productos en esta categoría.' />
         )}
       </section>
 

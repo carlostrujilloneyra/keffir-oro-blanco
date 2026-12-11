@@ -2,7 +2,7 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/
 import { PRODUCT_ACCORDION_TRIGGER_CLASS } from './productAccordion';
 
 interface UsageInstructionsProps {
-  howToUse: React.ReactNode;
+  howToUse?: React.ReactNode;
 }
 
 export const UsageInstructions = ({ howToUse }: UsageInstructionsProps) => {

@@ -12,7 +12,7 @@ export {
   getProductGroups,
   getAvailableFromPrice,
 } from './data/collections';
-export { getProductAvailability, isAvailable, isComingSoon } from './lib/productAvailability';
+export { getProductAvailability, isAvailable } from './lib/productAvailability';
 export type { ProductGroup } from './data/collections';
 export {
   subcategoryDetails,
@@ -35,4 +35,4 @@ export { getFromPriceLabel, getProductBaseTitle, getProductImage, getProductShor
 export { buildProductMetaDescription } from './lib/productSeo';
 export { accentFor, toneStyles, tonePanelBackground, sectionPanelBackground } from './lib/productAccent';
 export { badgeConfig, getDisplayTags, isAttributeTag } from './data/badgeConfig';
-export type { BadgeType } from './data/badgeConfig';
+export type { BadgeConfig, BadgeType } from './data/badgeConfig';

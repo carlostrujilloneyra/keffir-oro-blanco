@@ -46,32 +46,32 @@ const HOVER_FADE = '[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-
   Salpicado del sabor. Aparece al hover, o fijo cuando la card está destacada
   (centro del coverflow); en táctil (sin hover) se ve siempre. Decorativo.
 */
+/* Entrada de las capas sin `motion` propio (ver SplashLayer). */
+const DEFAULT_SPLASH_MOTION = {
+  ease: 'ease-out',
+  enter: '[@media(hover:hover)]:scale-90 [@media(hover:hover)]:group-hover:scale-100',
+};
+
 const SplashLayers = ({ layers, highlighted }: { layers: SplashLayer[]; highlighted: boolean }) =>
-  layers.map((layer) => (
-    <div
-      key={layer.src}
-      aria-hidden
-      style={{ transitionDelay: layer.delay }}
-      className={
-        layer.motion
-          ? cn(
-              'pointer-events-none absolute transition-all duration-500',
-              layer.motion.ease,
-              layer.className,
-              highlighted ? 'opacity-100' : cn('opacity-100', HOVER_FADE, layer.motion.enter),
-            )
-          : cn(
-              'pointer-events-none absolute transition-all duration-500 ease-out',
-              layer.className,
-              highlighted
-                ? 'scale-100 opacity-100'
-                : 'scale-100 opacity-100 [@media(hover:hover)]:scale-90 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100',
-            )
-      }
-    >
-      <Image src={layer.src} alt='' aria-hidden fill sizes={IMAGE_SIZES} className='object-contain' />
-    </div>
-  ));
+  layers.map((layer) => {
+    const { ease, enter } = layer.motion ?? DEFAULT_SPLASH_MOTION;
+
+    return (
+      <div
+        key={layer.src}
+        aria-hidden
+        style={{ transitionDelay: layer.delay }}
+        className={cn(
+          'pointer-events-none absolute opacity-100 transition-all duration-500',
+          ease,
+          layer.className,
+          !highlighted && [HOVER_FADE, enter],
+        )}
+      >
+        <Image src={layer.src} alt='' aria-hidden fill sizes={IMAGE_SIZES} className='object-contain' />
+      </div>
+    );
+  });
 
 export const ProductShowcaseCard = ({
   product,
