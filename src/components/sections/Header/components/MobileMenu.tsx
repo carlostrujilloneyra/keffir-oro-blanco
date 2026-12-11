@@ -162,7 +162,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                             <Link
                               href={href}
                               onClick={onClose}
-                              className='block rounded-[8px] px-2 py-2.5 text-sm font-semibold text-fucsia-oscuro underline decoration-fucsia/30 underline-offset-4'
+                              className='block rounded-chip px-2 py-2.5 text-sm font-semibold text-fucsia-oscuro underline decoration-fucsia/30 underline-offset-4'
                             >
                               Ver los {subMenu.total} productos de {label}
                             </Link>
@@ -175,7 +175,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                                     /* Enlace estirado, igual que en el SubMenu de escritorio. */
                                     <li
                                       key={subHref}
-                                      className='relative flex items-start gap-3 rounded-[8px] px-2 py-3'
+                                      className='relative flex items-start gap-3 rounded-chip px-2 py-3'
                                     >
                                       <span className='flex h-6 w-6 shrink-0 items-center justify-center text-fucsia'>
                                         {icon}
@@ -185,7 +185,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                                         <Link
                                           href={subHref}
                                           onClick={onClose}
-                                          className="text-sm font-semibold text-tinta transition-colors after:absolute after:inset-0 after:rounded-[8px] after:content-[''] hover:text-fucsia-oscuro"
+                                          className="text-sm font-semibold text-tinta transition-colors after:absolute after:inset-0 after:rounded-chip after:content-[''] hover:text-fucsia-oscuro"
                                         >
                                           {subLabel}
                                         </Link>
@@ -204,7 +204,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                                                   href={chip.href}
                                                   onClick={onClose}
                                                   /* Mismo velo que en escritorio (ver SubMenu). */
-                                                  className='relative z-10 inline-flex rounded-[4px] bg-tinta/[0.06] px-2.5 py-1.5 text-xs font-medium text-tinta-media transition-colors hover:bg-fucsia/10 hover:text-fucsia-oscuro'
+                                                  className='relative z-10 inline-flex rounded-badge bg-tinta/[0.06] px-2.5 py-1.5 text-xs font-medium text-tinta-media transition-colors hover:bg-fucsia/10 hover:text-fucsia-oscuro'
                                                 >
                                                   {chip.label}
                                                 </Link>

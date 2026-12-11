@@ -24,6 +24,7 @@ import { ProductImageGallery } from '@/features/products/components/ProductImage
 import { COMING_SOON_PRICE_CLASS, ComingSoonArt, isPhotoPending } from '@/features/products/components/ComingSoonArt';
 import { ShimmerBadge } from '@/components/ui/Badge/ShimmerBadge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/Accordion';
+import { PRODUCT_ACCORDION_TRIGGER_CLASS } from './_components/productAccordion';
 import { formatPrice } from '@/lib/formatPrice';
 import { buildWhatsAppUrl } from '@/lib/site';
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from '@/lib/jsonLd';
@@ -128,8 +129,6 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   const restockUrl = buildWhatsAppUrl(`Hola, ¿cuándo vuelve a haber *${baseTitle}*${size ? ` de ${size}` : ''}?`);
 
-  const accordionTrigger = 'font-display text-base font-semibold text-tinta hover:no-underline tablet:text-lg';
-
   return (
     <div className='py-6 tablet:py-8 lg:py-10'>
       <JsonLd data={jsonLd} />
@@ -176,7 +175,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                 <ComingSoonArt product={product} />
                 <div className='absolute left-5 top-5 flex flex-col items-start gap-1.5 tablet:left-6 tablet:top-6'>
                   <span
-                    className={`rounded-[4px] px-2.5 py-1 font-display text-sm font-semibold tracking-tight ${COMING_SOON_PRICE_CLASS}`}
+                    className={`rounded-badge px-2.5 py-1 font-display text-sm font-semibold tracking-tight ${COMING_SOON_PRICE_CLASS}`}
                   >
                     {formatPrice(product.price)}
                   </span>
@@ -245,7 +244,7 @@ export default function ProductPage({ params }: ProductPageProps) {
           <Accordion type='single' collapsible defaultValue='description' className='mt-1'>
             {product.longDescription && (
               <AccordionItem value='description' className='w-full'>
-                <AccordionTrigger className={accordionTrigger}>Descripción</AccordionTrigger>
+                <AccordionTrigger className={PRODUCT_ACCORDION_TRIGGER_CLASS}>Descripción</AccordionTrigger>
                 <AccordionContent>
                   <div className='flex flex-col gap-3 text-sm leading-relaxed text-tinta-media tablet:text-base'>
                     {product.longDescription}

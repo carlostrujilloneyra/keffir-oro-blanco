@@ -74,6 +74,21 @@ export const tonePanelBackground: Record<Tone, string> = {
     '#101232',
 };
 
+/* Fondo de las cards de categoría del inicio: velo oscuro + glow arriba a la derecha
+   + glow abajo a la izquierda + base oscura. Valor de `background` en línea. */
+export const sectionPanelBackground: Record<SectionTone, string> = {
+  verde:
+    'linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),' +
+    'radial-gradient(80% 130% at 100% 0%, rgba(47,125,82,0.70), rgba(47,125,82,0.38) 34%, rgba(22,32,26,0) 76%),' +
+    'radial-gradient(85% 150% at 0% 100%, rgba(47,125,82,0.55), rgba(30,58,47,0.30) 42%, rgba(22,32,26,0) 82%),' +
+    '#1A2A21',
+  miel:
+    'linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),' +
+    'radial-gradient(80% 130% at 100% 0%, rgba(242,183,5,0.45), rgba(242,183,5,0.24) 34%, rgba(22,32,26,0) 76%),' +
+    'radial-gradient(85% 150% at 0% 100%, rgba(201,134,14,0.38), rgba(201,134,14,0.20) 42%, rgba(22,32,26,0) 82%),' +
+    '#16201A',
+};
+
 export const accentFor = (product: Product): Tone => {
   const s = `${product.title} ${product.slug}`.toLowerCase();
   /* Kombuchas de sabor: el color de su ingrediente, antes que el miel de las kombuchas. */

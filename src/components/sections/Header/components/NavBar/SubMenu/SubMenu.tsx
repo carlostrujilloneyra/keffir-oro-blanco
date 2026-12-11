@@ -12,14 +12,14 @@ const EntryItem = ({ label, href, description, icon, chips, onClick }: SubMenuEn
     cualquier parte lleva a la subcategoría. Los chips quedan encima (z-10) con su
     propio enlace; no se anidan anclas.
   */
-  <li className='group/entry relative grid grid-cols-[auto_1fr] gap-3 rounded-[8px] p-3 hover:bg-papel-hueso'>
+  <li className='group/entry relative grid grid-cols-[auto_1fr] gap-3 rounded-chip p-3 hover:bg-papel-hueso'>
     <span className='flex h-6 w-6 items-center justify-center text-fucsia'>{icon}</span>
 
     <div className='min-w-0'>
       <Link
         href={href}
         onClick={onClick}
-        className="text-sm font-semibold text-tinta transition-colors after:absolute after:inset-0 after:rounded-[8px] after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-fucsia group-hover/entry:text-fucsia-oscuro"
+        className="text-sm font-semibold text-tinta transition-colors after:absolute after:inset-0 after:rounded-chip after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-fucsia group-hover/entry:text-fucsia-oscuro"
       >
         {label}
       </Link>
@@ -37,7 +37,7 @@ const EntryItem = ({ label, href, description, icon, chips, onClick }: SubMenuEn
                 href={chip.href}
                 onClick={onClick}
                 /* Velo de tinta: se apoya igual sobre papel (reposo) y papel-hueso (hover). */
-                className='relative z-10 inline-flex rounded-[4px] bg-tinta/[0.06] px-2.5 py-1 text-xs font-medium text-tinta-media transition-colors hover:bg-fucsia/10 hover:text-fucsia-oscuro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fucsia'
+                className='relative z-10 inline-flex rounded-badge bg-tinta/[0.06] px-2.5 py-1 text-xs font-medium text-tinta-media transition-colors hover:bg-fucsia/10 hover:text-fucsia-oscuro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fucsia'
               >
                 {chip.label}
               </Link>
@@ -73,7 +73,7 @@ export const SubMenu = ({ slug, closed = false, onNavigate }: SubMenuProps) => {
     >
       <div
         className={cn(
-          'rounded-card border border-papel-sombra bg-papel shadow-[0_18px_45px_-12px_rgba(22,32,26,0.28)]',
+          'rounded-card border border-papel-sombra bg-papel shadow-[0_18px_45px_-12px_theme(colors.tinta.DEFAULT/28%)]',
           columns > 1 ? 'w-[min(960px,calc(100vw-4rem))]' : 'w-[460px]',
         )}
       >

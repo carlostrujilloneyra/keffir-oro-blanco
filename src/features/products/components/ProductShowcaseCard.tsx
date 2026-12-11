@@ -158,7 +158,7 @@ export const ProductShowcaseCard = ({
         <div className='absolute left-2 top-2 flex flex-col items-start gap-1 cq-sm:left-3 cq-sm:top-3'>
           <span
             className={cn(
-              'rounded-[4px] px-2 py-0.5 font-display text-xs font-semibold tracking-tight cq-sm:px-2.5 cq-sm:py-1 cq-sm:text-sm',
+              'rounded-badge px-2 py-0.5 font-display text-xs font-semibold tracking-tight cq-sm:px-2.5 cq-sm:py-1 cq-sm:text-sm',
               isProductPhotoPending ? COMING_SOON_PRICE_CLASS : 'bg-tinta text-papel',
             )}
           >

@@ -29,7 +29,7 @@ export const FlavorCard = ({ flavor, thumbnail, priceLabel, url, linkLabel, tone
     <div
       className={cn(
         'relative shrink-0 overflow-hidden',
-        thumbnail.fit === 'cover' ? 'h-12 w-12 rounded-[8px] lg:h-16 lg:w-16' : 'h-20 w-12',
+        thumbnail.fit === 'cover' ? 'h-12 w-12 rounded-chip lg:h-16 lg:w-16' : 'h-20 w-12',
       )}
     >
       <Image

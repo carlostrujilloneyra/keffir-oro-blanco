@@ -12,6 +12,9 @@ import {
 } from './coverflowLayout';
 import styles from './CoverflowCarousel.module.css';
 
+/* Por debajo de `md` (768px) de Tailwind: layout mobile, sin flechas. */
+const MOBILE_MEDIA_QUERY = '(max-width: 767px)';
+
 type Props<T extends { id: number | string }> = {
   items: T[];
   /* isCenter = true cuando la card es la central (la grande). */
@@ -32,7 +35,7 @@ export function CoverflowCarousel<T extends { id: number | string }>({ items, re
 
   // Detecta viewport mobile (evita mismatch SSR: arranca en desktop).
   useEffect(() => {
-    const mql = window.matchMedia('(max-width: 767px)');
+    const mql = window.matchMedia(MOBILE_MEDIA_QUERY);
     const update = () => setIsMobile(mql.matches);
     update();
     mql.addEventListener('change', update);
@@ -127,10 +130,20 @@ export function CoverflowCarousel<T extends { id: number | string }>({ items, re
 
       {!isMobile && (
         <div className={styles.navigation}>
-          <button className={`${styles.arrow} ${styles.arrowPrev}`} onClick={goToPrevious} aria-label='Anterior'>
+          <button
+            type='button'
+            className={`${styles.arrow} ${styles.arrowPrev}`}
+            onClick={goToPrevious}
+            aria-label='Anterior'
+          >
             <ChevronLeft className='h-5 w-5' />
           </button>
-          <button className={`${styles.arrow} ${styles.arrowNext}`} onClick={goToNext} aria-label='Siguiente'>
+          <button
+            type='button'
+            className={`${styles.arrow} ${styles.arrowNext}`}
+            onClick={goToNext}
+            aria-label='Siguiente'
+          >
             <ChevronRight className='h-5 w-5' />
           </button>
         </div>
@@ -141,6 +154,7 @@ export function CoverflowCarousel<T extends { id: number | string }>({ items, re
         {items.map((item, index) => (
           <button
             key={item.id}
+            type='button'
             className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ''}`}
             onClick={() => setActiveIndex(index)}
             aria-label={`Ir al producto ${index + 1}`}

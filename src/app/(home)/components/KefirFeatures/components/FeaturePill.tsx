@@ -24,6 +24,8 @@ export const FeaturePill = forwardRef<HTMLButtonElement, Props>(
         layout={!shouldReduceMotion}
         transition={LAYOUT_TRANSITION}
         role='presentation'
+        /* Radio inline y no `rounded-card`: motion solo corrige la deformación del radio
+           durante la animación `layout` si está en `style`. */
         style={{ borderRadius: 12 }}
         /* Sobre papel en mobile y sobre el panel oscuro desde lg: la inactiva cambia de fondo para seguir viéndose. */
         className={cn(

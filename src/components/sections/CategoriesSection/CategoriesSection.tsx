@@ -5,32 +5,14 @@ import { cn } from '@/lib/utils';
 import { inlineMarkdown } from '@/lib/inlineMarkdown';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
-import { categoryDetails, ProductCategory, type SectionTone } from '@/features/products';
+import { categoryDetails, ProductCategory, sectionPanelBackground, type SectionTone } from '@/features/products';
 import { getCategoryUrl } from '@/lib/routes';
 import { Button } from '@/components/ui/Button/Button';
 
-interface CategoryThemeStyle {
-  gradient: string;
-  halo: string;
-}
-
-const toneStyles: Record<SectionTone, CategoryThemeStyle> = {
-  verde: {
-    gradient:
-      'linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),' +
-      'radial-gradient(80% 130% at 100% 0%, rgba(47,125,82,0.70), rgba(47,125,82,0.38) 34%, rgba(22,32,26,0) 76%),' +
-      'radial-gradient(85% 150% at 0% 100%, rgba(47,125,82,0.55), rgba(30,58,47,0.30) 42%, rgba(22,32,26,0) 82%),' +
-      '#1A2A21',
-    halo: 'bg-verde/40',
-  },
-  miel: {
-    gradient:
-      'linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),' +
-      'radial-gradient(80% 130% at 100% 0%, rgba(242,183,5,0.45), rgba(242,183,5,0.24) 34%, rgba(22,32,26,0) 76%),' +
-      'radial-gradient(85% 150% at 0% 100%, rgba(201,134,14,0.38), rgba(201,134,14,0.20) 42%, rgba(22,32,26,0) 82%),' +
-      '#16201A',
-    halo: 'bg-miel/30',
-  },
+/* Halo detrás de la foto; más intenso que el de productAccent porque va sobre el panel oscuro. */
+const categoryHaloClass: Record<SectionTone, string> = {
+  verde: 'bg-verde/40',
+  miel: 'bg-miel/30',
 };
 
 /* Solo lo propio de la home (sello). Texto, imagen y tono vienen de categoryDetails. */
@@ -61,26 +43,25 @@ export const CategoriesSection = () => {
       {/* Las categorías son un conjunto de hermanas equivalentes → lista. */}
       <Reveal inView y={24}>
         <ul className='grid gap-5 tablet:gap-6 lg:grid-cols-2'>
-          {categories.map((cat) => {
-            const t = toneStyles[cat.tone];
-            const TagIcon = cat.tagIcon;
+          {categories.map((category) => {
+            const TagIcon = category.tagIcon;
 
             return (
               <li
-                key={cat.slug}
-                style={{ background: t.gradient }}
+                key={category.slug}
+                style={{ background: sectionPanelBackground[category.tone] }}
                 className='group relative flex flex-col overflow-hidden rounded-panel'
               >
                 <div className='relative h-80 tablet:h-[360px] lg:h-[480px]'>
                   <div
                     className={cn(
                       'absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-transform duration-500 ease-out group-hover:scale-110',
-                      t.halo,
+                      categoryHaloClass[category.tone],
                     )}
                   />
                   <Image
-                    src={cat.imageUrl}
-                    alt={cat.imageAlt}
+                    src={category.imageUrl}
+                    alt={category.imageAlt}
                     fill
                     sizes='(min-width: 1024px) 45vw, 92vw'
                     className='object-contain px-8 pb-4 pt-20 transition-transform duration-500 ease-out group-hover:scale-105 tablet:p-6 tablet:pt-20'
@@ -88,24 +69,24 @@ export const CategoriesSection = () => {
 
                   <span className='absolute left-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-papel shadow-sm backdrop-blur-md'>
                     <TagIcon className='h-3.5 w-3.5' />
-                    {cat.tag}
+                    {category.tag}
                   </span>
                 </div>
 
                 <div className='flex flex-1 flex-col gap-4 px-7 pb-9 pt-6 tablet:px-8 tablet:py-8 lg:p-10'>
-                  <Eyebrow variant='light'>{cat.eyebrow}</Eyebrow>
+                  <Eyebrow variant='light'>{category.eyebrow}</Eyebrow>
 
                   <h3 className='font-display text-3xl font-semibold leading-[1.05] tracking-tight text-papel lg:text-[40px]'>
-                    {cat.title}
+                    {category.title}
                   </h3>
 
                   <p className='mb-2 max-w-prose text-sm leading-relaxed text-papel/85 md:text-justify md:text-[17px]'>
-                    {inlineMarkdown(cat.description)}
+                    {inlineMarkdown(category.description)}
                   </p>
 
                   {/* mt-auto: el botón va al fondo, así queda alineado entre cards aunque el texto mida distinto. */}
                   <Button asChild variant='primary' className='mt-auto'>
-                    <Link href={getCategoryUrl(cat.slug)}>Ver categoría</Link>
+                    <Link href={getCategoryUrl(category.slug)}>Ver categoría</Link>
                   </Button>
                 </div>
               </li>

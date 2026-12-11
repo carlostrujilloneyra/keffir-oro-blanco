@@ -30,7 +30,7 @@ export const Button = ({ variant = 'primary', className, asChild = false, spin =
   return (
     <Comp
       className={cn(
-        'inline-flex w-fit items-center justify-center gap-2 rounded-[10px] text-sm font-semibold transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fucsia focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 lg:text-base',
+        'inline-flex w-fit items-center justify-center gap-2 rounded-button text-sm font-semibold transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fucsia focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 lg:text-base',
         VARIANT[variant],
         spin && variant === 'primary' && styles.spin,
         className,

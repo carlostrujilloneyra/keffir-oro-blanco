@@ -84,6 +84,9 @@ const config: Config = {
         xl: '4px',
         '2xl': '4px',
         '3xl': '6px',
+        badge: '4px', // Badges y sellos de precio
+        chip: '8px', // Chips, miniaturas e ítems de menú
+        button: '10px', // Botones y opciones seleccionables
         card: '12px', // Superficies tipo card
         panel: '28px', // Bloques grandes (heros, secciones oscuras)
         full: '9999px',

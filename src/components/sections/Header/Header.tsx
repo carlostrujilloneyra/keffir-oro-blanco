@@ -13,12 +13,20 @@ import { WhatsAppIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/Button/Button';
 import { useStaggerVariants } from '@/components/ui/Motion/Motion';
 
+/* Histéresis: el header se compacta pasados 40px y vuelve recién bajo 8px, para que
+   no parpadee cuando el scroll se queda cerca de un solo umbral. */
+const SCROLL_COMPACT_THRESHOLD = 40;
+const SCROLL_EXPAND_THRESHOLD = 8;
+
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled((prev) => (prev ? window.scrollY > 8 : window.scrollY > 40));
+    const onScroll = () =>
+      setIsScrolled((prev) =>
+        prev ? window.scrollY > SCROLL_EXPAND_THRESHOLD : window.scrollY > SCROLL_COMPACT_THRESHOLD,
+      );
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -39,7 +47,7 @@ export const Header = () => {
       className={cn(
         'sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300',
         isScrolled
-          ? 'border-papel-sombra/70 bg-papel/85 shadow-[0_1px_24px_rgba(30,58,47,0.07)] backdrop-blur-md'
+          ? 'border-papel-sombra/70 bg-papel/85 shadow-[0_1px_24px_theme(colors.bosque/7%)] backdrop-blur-md'
           : 'border-transparent bg-papel-hueso',
       )}
     >

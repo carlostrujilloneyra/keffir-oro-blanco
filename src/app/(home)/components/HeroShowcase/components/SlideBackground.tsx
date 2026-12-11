@@ -4,6 +4,7 @@ import { useReducedMotion } from 'motion/react';
 import { tonePanelBackground } from '@/features/products';
 import { ToneHalo } from '@/features/products/components/ToneHalo';
 import { withAlpha } from '@/lib/color';
+import { cn } from '@/lib/utils';
 import type { HeroVideo as HeroVideoSource } from '../data/heroSlides';
 import type { ResolvedHeroSlide } from '../lib/resolveHeroSlides';
 
@@ -102,12 +103,17 @@ export const SlideBackground = ({ slide, priority, videoPaused }: Props) => {
       {/* Contraste del texto (desde lg): del fondo de la foto a transparente; sin foto, tinta. */}
       <div
         aria-hidden
-        className='absolute inset-0 hidden lg:block'
-        style={{
-          background: photo
-            ? `linear-gradient(to right, ${withAlpha(photo.backdrop, 0.9)}, ${withAlpha(photo.backdrop, 0.6)} 45%, ${withAlpha(photo.backdrop, 0)})`
-            : 'linear-gradient(to right, rgba(22,32,26,0.9), rgba(22,32,26,0.6) 45%, rgba(22,32,26,0))',
-        }}
+        className={cn(
+          'absolute inset-0 hidden lg:block',
+          !photo && 'bg-gradient-to-r from-tinta/90 via-tinta/60 via-45% to-tinta/0',
+        )}
+        style={
+          photo
+            ? {
+                background: `linear-gradient(to right, ${withAlpha(photo.backdrop, 0.9)}, ${withAlpha(photo.backdrop, 0.6)} 45%, ${withAlpha(photo.backdrop, 0)})`,
+              }
+            : undefined
+        }
       />
 
       {/* Luz del sabor detrás del título: abajo del cuadrado de la foto en mobile, arriba a la izquierda desde lg. */}

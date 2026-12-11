@@ -21,7 +21,7 @@ const TestimonialNote = ({ testimonial }: { testimonial: Testimonial }) => (
           alt=''
           width={56}
           height={56}
-          className='h-12 w-12 shrink-0 rounded-[8px] object-cover'
+          className='h-12 w-12 shrink-0 rounded-chip object-cover'
         />
         <span className='font-display text-base font-semibold text-tinta lg:text-lg'>{testimonial.name}</span>
       </div>

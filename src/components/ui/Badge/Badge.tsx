@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
     soon     → "Próximamente": contorno tinta, sobre fondos claros
     soon-inverse → "Próximamente" sobre paneles oscuros o de color (contorno papel) */
 const badgeVariants = cva(
-  'inline-flex items-center rounded-[4px] px-2.5 py-1 font-sans text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-fucsia focus-visible:ring-offset-1 focus-visible:ring-offset-papel',
+  'inline-flex items-center rounded-badge px-2.5 py-1 font-sans text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-fucsia focus-visible:ring-offset-1 focus-visible:ring-offset-papel',
   {
     variants: {
       variant: {

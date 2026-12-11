@@ -12,7 +12,7 @@ import styles from './CategoryHero.module.scss';
 
 const CHIP_CLASS = cn(
   styles.chip,
-  'flex min-h-11 flex-col justify-center rounded-[8px] px-3 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-papel tablet:py-2',
+  'flex min-h-11 flex-col justify-center rounded-chip px-3 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-papel tablet:py-2',
 );
 
 const CONTENT_CLASS =

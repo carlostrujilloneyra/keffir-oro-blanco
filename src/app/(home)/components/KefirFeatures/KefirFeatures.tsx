@@ -14,7 +14,7 @@ const PANEL_ID = 'conoce-el-kefir-panel';
 const getTabId = (id: string) => `conoce-el-kefir-${id}`;
 
 const stepClass =
-  'flex h-11 w-11 items-center justify-center rounded-[10px] bg-tinta/80 text-papel backdrop-blur-md transition duration-200 hover:bg-tinta lg:bg-papel/10 lg:hover:bg-papel/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-miel active:scale-90 disabled:pointer-events-none disabled:opacity-40';
+  'flex h-11 w-11 items-center justify-center rounded-button bg-tinta/80 text-papel backdrop-blur-md transition duration-200 hover:bg-tinta lg:bg-papel/10 lg:hover:bg-papel/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-miel active:scale-90 disabled:pointer-events-none disabled:opacity-40';
 
 export const KefirFeatures = () => {
   const [activeIndex, setActiveIndex] = useState(0);

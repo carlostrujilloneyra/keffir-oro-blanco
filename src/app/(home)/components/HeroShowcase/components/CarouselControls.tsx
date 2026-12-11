@@ -13,7 +13,7 @@ type Props = {
 };
 
 const BUTTON_CLASS =
-  'flex h-11 w-11 items-center justify-center rounded-[10px] bg-tinta/55 text-papel ring-1 ring-inset ring-papel/15 backdrop-blur-md transition duration-200 hover:bg-tinta/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-miel active:scale-90';
+  'flex h-11 w-11 items-center justify-center rounded-button bg-tinta/55 text-papel ring-1 ring-inset ring-papel/15 backdrop-blur-md transition duration-200 hover:bg-tinta/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-miel active:scale-90';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 

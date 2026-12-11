@@ -13,6 +13,9 @@ import type { ResolvedHeroSlide } from './lib/resolveHeroSlides';
 
 const TEXT_CLASS = 'flex flex-col items-start gap-5';
 
+/* Igual a `scroll-pl-6` de la fila de mini-cards: la card activa queda alineada con el padding. */
+const CARDS_SCROLL_PADDING_PX = 24;
+
 export const HeroShowcaseCarousel = ({ slides }: { slides: ResolvedHeroSlide[] }) => {
   const carousel = useHeroCarousel(slides.length);
   const { activeIndex, paused } = carousel;
@@ -23,7 +26,11 @@ export const HeroShowcaseCarousel = ({ slides }: { slides: ResolvedHeroSlide[] }
   useEffect(() => {
     const list = cardsRef.current;
     const card = list?.children[activeIndex] as HTMLElement | undefined;
-    if (list && card) list.scrollTo({ left: card.offsetLeft - 24, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+    if (list && card)
+      list.scrollTo({
+        left: card.offsetLeft - CARDS_SCROLL_PADDING_PX,
+        behavior: shouldReduceMotion ? 'auto' : 'smooth',
+      });
   }, [activeIndex, shouldReduceMotion]);
 
   if (slides.length === 0) return null;

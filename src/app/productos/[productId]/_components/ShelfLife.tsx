@@ -1,4 +1,5 @@
 import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/Accordion';
+import { PRODUCT_ACCORDION_TRIGGER_CLASS } from './productAccordion';
 
 import { Clock } from 'lucide-react';
 
@@ -11,9 +12,7 @@ export const ShelfLife = ({ shelfLife }: ShelfLifeProps) => {
 
   return (
     <AccordionItem value='shelf-life'>
-      <AccordionTrigger className='font-display text-base font-semibold text-tinta hover:no-underline tablet:text-lg'>
-        Tiempo de vida
-      </AccordionTrigger>
+      <AccordionTrigger className={PRODUCT_ACCORDION_TRIGGER_CLASS}>Tiempo de vida</AccordionTrigger>
 
       <AccordionContent>
         <div className='flex items-center gap-2 text-tinta-media tablet:gap-3'>
