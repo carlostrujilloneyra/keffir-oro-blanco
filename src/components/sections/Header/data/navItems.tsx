@@ -50,7 +50,7 @@ interface SubMenuGroup {
   entries: SubMenuEntry[];
 }
 
-export interface SubMenu {
+export interface SubMenuData {
   /* Menú móvil: los mismos grupos que el panel de escritorio, uno tras otro. */
   groups: SubMenuGroup[];
   /*
@@ -110,7 +110,7 @@ const buildGroup = (subs: SubcategoryDetail[], keep: ProductFilter, title?: stri
 /* Si la categoría mezcla productos con y sin lácteos, el menú se parte en dos grupos (ayuda a intolerantes). */
 const mixesDairy = (products: Product[]) => products.some((p) => p.containsDairy) && products.some((p) => !p.containsDairy);
 
-const buildSubMenu = (category: ProductCategory): SubMenu => {
+const buildSubMenu = (category: ProductCategory): SubMenuData => {
   const subs = subcategoryDetails.filter((sub) => sub.category === category);
   const products = allProducts.filter((product) => product.category === category);
   const splitByDairy = mixesDairy(products);
@@ -139,4 +139,4 @@ const buildSubMenu = (category: ProductCategory): SubMenu => {
 
 export const SUB_MENUS = Object.fromEntries(
   Object.values(ProductCategory).map((category) => [category, buildSubMenu(category)]),
-) as Record<NavSlug, SubMenu>;
+) as Record<NavSlug, SubMenuData>;

@@ -9,14 +9,14 @@ type Props = {
 };
 
 export const FooterReveal = ({ children, className, delay = 0 }: Props) => {
-  const reduce = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
 
   /*
-    Con reduce se quitan las dos formas de movimiento, igual que en
+    Con reduced motion se quitan las dos formas de movimiento, igual que en
     MainSection: el desplazamiento (y) y la cascada (delay → 0). Queda solo el
     fundido, que no dispara el reflejo vestibular.
   */
-  const variants: Variants = reduce
+  const variants: Variants = shouldReduceMotion
     ? {
         hidden: { opacity: 0 },
         visible: { opacity: 1, transition: { duration: 0.4, delay: 0 } },

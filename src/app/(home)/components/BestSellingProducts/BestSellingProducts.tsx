@@ -21,8 +21,8 @@ export const BestSellingProducts = () => {
         </div>
 
         <CoverflowCarousel
-          products={bestSellersCollection}
-          renderCard={(product, isCenter) => (
+          items={bestSellersCollection}
+          renderItem={(product, isCenter) => (
             <ProductShowcaseCard product={product} highlighted={isCenter} asLink={false} />
           )}
         />

@@ -18,7 +18,7 @@ import type { HeroImage as HeroPhotoSource, HeroSlide, HeroVideo } from '../data
 
 /* Solo servidor: usa fs para saber qué fotos existen en public/. */
 
-type HeroImage = { src: string; alt: string };
+type SlideImage = { src: string; alt: string };
 
 type SlideCopy = Pick<HeroSlide, 'tone' | 'eyebrow' | 'headline' | 'description' | 'ctaLabel'>;
 
@@ -29,11 +29,11 @@ export type ResolvedHeroSlide = SlideCopy & {
   cardLinkLabel: string;
   priceLabel: string;
   /* Fallback sin foto: las botellas, en el orden de los productos. */
-  bottles: HeroImage[];
-  photo?: HeroImage & Pick<HeroPhotoSource, 'backdrop' | 'glow' | 'focus'>;
+  bottles: SlideImage[];
+  photo?: SlideImage & Pick<HeroPhotoSource, 'backdrop' | 'glow' | 'focus'>;
   video?: HeroVideo;
   /* Mini-card: recorte de la foto del slide o, sin foto, la botella. */
-  thumbnail: HeroImage & { fit: 'cover' | 'contain'; position?: string };
+  thumbnail: SlideImage & { fit: 'cover' | 'contain'; position?: string };
 };
 
 /* Lo que aporta el producto o la colección; el resto del slide es copy. */
@@ -50,7 +50,10 @@ const isVisible = (slide: HeroSlide) => !slide.draft || process.env.NODE_ENV !==
 /* Se evalúa en build: dejar la foto en public/ basta para que aparezca en el siguiente. */
 const existsInPublic = (src: string) => fs.existsSync(path.join(process.cwd(), 'public', src));
 
-const toImage = (product: Product): HeroImage => ({ src: getProductImage(product), alt: getProductBaseTitle(product) });
+const toImage = (product: Product): SlideImage => ({
+  src: getProductImage(product),
+  alt: getProductBaseTitle(product),
+});
 
 /* getProductById lanza si el id no existe: un slide roto rompe el build, no la web. */
 const productTarget = (productId: string): SlideTarget => {

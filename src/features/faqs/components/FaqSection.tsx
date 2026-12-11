@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { ArrowUpRight, Plus } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/accordion';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/Accordion';
 import { WHATSAPP_URL } from '@/lib/site';
-import { questionsData } from '../data/questions';
+import { faqItems } from '../data/questions';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
 import { Button } from '@/components/ui/Button/Button';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
 
 export const FaqSection = () => {
-  if (!questionsData || questionsData.length === 0) return null;
+  if (!faqItems || faqItems.length === 0) return null;
 
   return (
     /* Sin padding lateral propio: <main> ya da el margen de la página. */
@@ -44,10 +44,10 @@ export const FaqSection = () => {
           <Accordion
             type='single'
             collapsible
-            defaultValue={questionsData[0].value}
+            defaultValue={faqItems[0].value}
             className='divide-y divide-papel-sombra border-y border-papel-sombra'
           >
-            {questionsData.map(({ value, question, answer }) => (
+            {faqItems.map(({ value, question, answer }) => (
               <AccordionItem key={value} value={value} className='border-b-0'>
                 <AccordionTrigger className='group items-start gap-6 py-6 text-left font-display text-base font-semibold text-tinta transition-colors duration-200 hover:text-fucsia-oscuro hover:no-underline tablet:text-lg [&>svg]:hidden'>
                   {question}

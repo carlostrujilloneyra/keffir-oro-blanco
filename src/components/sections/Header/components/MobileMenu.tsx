@@ -42,13 +42,13 @@ const itemVariants: Variants = {
 };
 
 export const MobileMenu = ({ open, onClose }: Props) => {
-  const [expanded, setExpanded] = useState<NavSlug | null>(null);
-  const reduce = useReducedMotion();
+  const [expandedSlug, setExpandedSlug] = useState<NavSlug | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
-  const panel: Variants = reduce
+  const panel: Variants = shouldReduceMotion
     ? { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { when: 'beforeChildren' } }, exit: { opacity: 0 } }
     : panelVariants;
-  const item: Variants = reduce ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : itemVariants;
+  const item: Variants = shouldReduceMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : itemVariants;
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -64,7 +64,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
   }, [open, onClose]);
 
   useEffect(() => {
-    if (!open) setExpanded(null);
+    if (!open) setExpandedSlug(null);
   }, [open]);
 
   return (
@@ -118,7 +118,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
             <nav aria-label='Principal (móvil)' className='flex-1 overflow-y-auto px-4 py-4'>
               <ul>
                 {NAV_ITEMS.map(({ label, href, slug }) => {
-                  const isOpen = expanded === slug;
+                  const isOpen = expandedSlug === slug;
                   const subMenu = SUB_MENUS[slug];
                   const hasSub = subMenu.groups.some((group) => group.entries.length > 0);
 
@@ -128,7 +128,7 @@ export const MobileMenu = ({ open, onClose }: Props) => {
                         // Con submenú: el tap NO navega, solo abre/cierra (evita salir sin querer).
                         <button
                           type='button'
-                          onClick={() => setExpanded(isOpen ? null : slug)}
+                          onClick={() => setExpandedSlug(isOpen ? null : slug)}
                           aria-expanded={isOpen}
                           aria-label={`Ver ${label}`}
                           className='flex w-full items-center justify-between gap-2 py-4 text-left'

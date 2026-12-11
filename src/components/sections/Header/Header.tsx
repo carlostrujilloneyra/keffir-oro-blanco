@@ -14,19 +14,19 @@ import { Button } from '@/components/ui/Button/Button';
 import { useStaggerVariants } from '@/components/ui/Motion/Motion';
 
 export const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled((prev) => (prev ? window.scrollY > 8 : window.scrollY > 40));
+    const onScroll = () => setIsScrolled((prev) => (prev ? window.scrollY > 8 : window.scrollY > 40));
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
-  const { container: containerV, item: itemV } = useStaggerVariants({
+  const { container: containerVariants, item: itemVariants } = useStaggerVariants({
     stagger: 0.14,
     delay: 0.12,
     y: -14,
@@ -38,30 +38,30 @@ export const Header = () => {
     <header
       className={cn(
         'sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300',
-        scrolled
+        isScrolled
           ? 'border-papel-sombra/70 bg-papel/85 shadow-[0_1px_24px_rgba(30,58,47,0.07)] backdrop-blur-md'
           : 'border-transparent bg-papel-hueso',
       )}
     >
       <motion.div
-        variants={containerV}
+        variants={containerVariants}
         initial='hidden'
         animate='visible'
         className={cn(
           'container-max flex items-center justify-between gap-4 px-6 tablet:px-10 lg:px-18',
           'transition-[min-height,padding] duration-300',
-          scrolled
+          isScrolled
             ? 'min-h-[68px] py-2.5 tablet:min-h-[78px] tablet:py-3'
             : 'min-h-[72px] py-3 tablet:min-h-[88px] tablet:py-4',
         )}
       >
-        <motion.div variants={itemV}>
+        <motion.div variants={itemVariants}>
           <Link
             href='/'
             aria-label='Ir al inicio'
             className={cn(
               'relative block shrink-0 transition-[height,width] duration-300',
-              scrolled ? 'h-8 w-[124px] lg:h-10 lg:w-[154px]' : 'h-9 w-[140px] lg:h-12 lg:w-[184px]',
+              isScrolled ? 'h-8 w-[124px] lg:h-10 lg:w-[154px]' : 'h-9 w-[140px] lg:h-12 lg:w-[184px]',
             )}
           >
             <Image
@@ -75,11 +75,11 @@ export const Header = () => {
           </Link>
         </motion.div>
 
-        <motion.div variants={itemV} className='hidden lg:block'>
+        <motion.div variants={itemVariants} className='hidden lg:block'>
           <NavBar className='flex' />
         </motion.div>
 
-        <motion.div variants={itemV} className='flex items-center gap-3'>
+        <motion.div variants={itemVariants} className='flex items-center gap-3'>
           <Button asChild variant='primary' className='hidden lg:inline-flex'>
             <Link href={WHATSAPP_URL} target='_blank' rel='noopener noreferrer'>
               <WhatsAppIcon className='h-5 w-5' />
@@ -90,7 +90,7 @@ export const Header = () => {
 
           <motion.button
             type='button'
-            onClick={() => setMenuOpen(true)}
+            onClick={() => setIsMenuOpen(true)}
             aria-label='Abrir menú'
             whileTap={{ scale: 0.9 }}
             className='flex h-11 w-11 items-center justify-center rounded-full text-tinta transition-colors hover:bg-papel-hueso lg:hidden'
@@ -100,7 +100,7 @@ export const Header = () => {
         </motion.div>
       </motion.div>
 
-      <MobileMenu open={menuOpen} onClose={closeMenu} />
+      <MobileMenu open={isMenuOpen} onClose={closeMenu} />
     </header>
   );
 };

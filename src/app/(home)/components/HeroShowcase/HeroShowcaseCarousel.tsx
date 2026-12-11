@@ -7,7 +7,7 @@ import { EASE_SUAVE, Stagger } from '@/components/ui/Motion/Motion';
 import { CarouselControls } from './components/CarouselControls';
 import { FlavorCard } from './components/FlavorCard';
 import { BOTTLE_SIZES, MOBILE_MEDIA_HEIGHT, PHOTO_SIZES, SlideBackground } from './components/SlideBackground';
-import { getSlideText } from './components/SlideText';
+import { renderSlideText } from './components/SlideText';
 import { useHeroCarousel } from './hooks/useHeroCarousel';
 import type { ResolvedHeroSlide } from './lib/resolveHeroSlides';
 
@@ -17,14 +17,14 @@ export const HeroShowcaseCarousel = ({ slides }: { slides: ResolvedHeroSlide[] }
   const carousel = useHeroCarousel(slides.length);
   const { activeIndex, paused } = carousel;
   const cardsRef = useRef<HTMLUListElement>(null);
-  const reduce = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
 
   /* scrollTo y no scrollIntoView: el autoplay no debe mover la página. */
   useEffect(() => {
     const list = cardsRef.current;
     const card = list?.children[activeIndex] as HTMLElement | undefined;
-    if (list && card) list.scrollTo({ left: card.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
-  }, [activeIndex, reduce]);
+    if (list && card) list.scrollTo({ left: card.offsetLeft - 24, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+  }, [activeIndex, shouldReduceMotion]);
 
   if (slides.length === 0) return null;
 
@@ -79,11 +79,11 @@ export const HeroShowcaseCarousel = ({ slides }: { slides: ResolvedHeroSlide[] }
               {slides.map((item) =>
                 item === slide ? (
                   <Stagger key={item.id} skipInitial={!carousel.hasChanged} className={TEXT_CLASS}>
-                    {getSlideText(item)}
+                    {renderSlideText(item)}
                   </Stagger>
                 ) : (
                   <div key={item.id} aria-hidden className={`invisible ${TEXT_CLASS}`}>
-                    {getSlideText(item)}
+                    {renderSlideText(item)}
                   </div>
                 ),
               )}

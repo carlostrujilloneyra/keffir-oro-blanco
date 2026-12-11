@@ -1,4 +1,4 @@
-import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/accordion';
+import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/Accordion';
 
 interface UsageInstructionsProps {
   howToUse: React.ReactNode;

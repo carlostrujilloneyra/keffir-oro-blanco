@@ -1,7 +1,7 @@
 import { ProductCategory } from '@/features/products';
 import { FAQ_URL, getSubcategoryUrl } from '@/lib/routes';
 
-type FeatureMedia =
+type FeatureMediaSource =
   /* `bleed`: la foto se corta abajo (mano, muñeca) y debe salir del borde del panel. */
   | { type: 'image'; src: string; alt: string; bleed?: boolean }
   /* Tomas en public/assets/videos/features/. */
@@ -12,7 +12,7 @@ export type Feature = {
   title: string;
   /* Solo lo que dicen las etiquetas, en máximo 2 líneas. */
   description: string;
-  media: FeatureMedia;
+  media: FeatureMediaSource;
   link?: { label: string; href: string };
 };
 

@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { useInView } from 'motion/react';
 
 import { cn } from '@/lib/utils';
-import { badgeVariants, type BadgeProps } from './badge';
+import { badgeVariants, type BadgeProps } from './Badge';
 import styles from './ShimmerBadge.module.scss';
 
 /* Badge con una franja de luz que lo cruza al entrar en pantalla (dos pasadas, sin bucle).

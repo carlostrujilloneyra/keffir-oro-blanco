@@ -1,4 +1,4 @@
-import { badgeVariants } from '@/components/ui/Badge/badge';
+import { badgeVariants } from '@/components/ui/Badge/Badge';
 import type { VariantProps } from 'class-variance-authority';
 
 // Inferir el tipo de variante desde el Badge component para sincronización automática

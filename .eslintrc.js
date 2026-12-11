@@ -4,40 +4,41 @@ module.exports = {
     browser: true,
     es2022: true,
   },
+  /*
+    `next/core-web-vitals` va primero: trae las reglas de Next y de hooks de React,
+    pero baja algunas de jsx-a11y a warning. Los presets de después las dejan como
+    estaban (react y jsx-a11y en su severidad recomendada).
+  */
   extends: [
     'eslint:recommended',
+    'next/core-web-vitals',
     'plugin:react/recommended',
     'plugin:react/jsx-runtime',
     'plugin:jsx-a11y/recommended',
-    'plugin:@next/next/recommended',
-    'plugin:@typescript-eslint/recommended', // Añadir las recomendaciones de TypeScript
+    'plugin:@typescript-eslint/recommended',
   ],
   settings: {
     react: {
       version: 'detect',
     },
   },
-  parser: '@typescript-eslint/parser', // Usar el parser de TypeScript
+  parser: '@typescript-eslint/parser',
   parserOptions: {
     ecmaVersion: 2022,
     sourceType: 'module',
     ecmaFeatures: { jsx: true },
     project: './tsconfig.eslint.json',
   },
-  plugins: ['react', '@typescript-eslint', '@next/eslint-plugin-next'], // Incluir el plugin de TypeScript
+  plugins: ['react', '@typescript-eslint'],
   rules: {
-    'no-unused-vars': 'off', // Desactivar la regla base
+    'no-unused-vars': 'off',
     'react/prop-types': 'off',
-    '@typescript-eslint/no-unused-vars': ['warn', { varsIgnorePattern: 'wo' }], // Usar la regla de TypeScript
+    '@typescript-eslint/no-unused-vars': 'warn',
     'no-mixed-spaces-and-tabs': 'error',
     'no-useless-escape': 'off',
     'react/jsx-uses-vars': 'error',
     'no-duplicate-imports': 'error',
     'no-eval': 'error',
     'no-multiple-empty-lines': 'error',
-    /*   camelcase: ['error', { properties: 'never' }], */
   },
 };
-
-// Instalar:
-// npm install eslint eslint-plugin-react eslint-plugin-jsx-a11y @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-config-next --save-dev

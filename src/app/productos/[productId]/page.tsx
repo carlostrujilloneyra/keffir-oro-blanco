@@ -21,7 +21,7 @@ import {
 import { ProductImageGallery } from '@/features/products/components/ProductImageGallery/ProductImageGallery';
 import { COMING_SOON_PRICE_CLASS, ComingSoonArt, isPhotoPending } from '@/features/products/components/ComingSoonArt';
 import { ShimmerBadge } from '@/components/ui/Badge/ShimmerBadge';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/accordion';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/Accordion';
 import { formatPrice } from '@/lib/formatPrice';
 import { buildWhatsAppUrl } from '@/lib/site';
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from '@/lib/jsonLd';

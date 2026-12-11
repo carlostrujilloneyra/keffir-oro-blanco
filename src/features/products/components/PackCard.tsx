@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge/badge';
+import { Badge } from '@/components/ui/Badge/Badge';
 import { Button } from '@/components/ui/Button/Button';
 import { formatPrice } from '@/lib/formatPrice';
 import { buildWhatsAppUrl } from '@/lib/site';

@@ -1,4 +1,4 @@
-import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/accordion';
+import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion/Accordion';
 
 import { Clock } from 'lucide-react';
 

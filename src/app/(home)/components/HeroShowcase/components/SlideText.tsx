@@ -5,7 +5,7 @@ import { CATALOG_URL } from '@/lib/routes';
 import type { ResolvedHeroSlide } from '../lib/resolveHeroSlides';
 
 /* Array y no fragmento: `Stagger` anima cada hijo directo por separado. */
-export const getSlideText = (slide: ResolvedHeroSlide) => [
+export const renderSlideText = (slide: ResolvedHeroSlide) => [
   <Eyebrow key='eyebrow' variant='light'>
     {slide.eyebrow}
   </Eyebrow>,

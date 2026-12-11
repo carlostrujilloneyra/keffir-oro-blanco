@@ -8,7 +8,7 @@ export interface Testimonial {
   mentions?: string[];
 }
 
-export const testimonialsArray: Testimonial[] = [
+export const testimonials: Testimonial[] = [
   {
     name: 'Nancy Mamani',
     highlight: 'Para que nuestro alimento sea nuestra medicina.',

@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import { Badge } from '@/components/ui/Badge/badge';
+import { Badge } from '@/components/ui/Badge/Badge';
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow';
 import { Reveal, Stagger } from '@/components/ui/Motion/Motion';
-import { testimonialsArray, type Testimonial } from './data/testimonials.data';
+import { testimonials, type Testimonial } from './data/testimonials.data';
 
 const TestimonialNote = ({ testimonial }: { testimonial: Testimonial }) => (
   <figure className='flex h-full flex-col gap-6 rounded-card bg-papel-hueso p-6 lg:p-7'>
@@ -54,7 +54,7 @@ export const TestimonialsSection = () => (
     {/* Móvil: fila deslizable (scroll-snap, sin JS) para no apilar una torre. Desktop: 3 columnas. */}
     <Reveal inView y={24}>
       <ul className='-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 scrollbar-none lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0'>
-        {testimonialsArray.map((testimonial) => (
+        {testimonials.map((testimonial) => (
           <li key={testimonial.name} className='w-[85%] shrink-0 snap-start tablet:w-[60%] lg:w-auto'>
             <TestimonialNote testimonial={testimonial} />
           </li>

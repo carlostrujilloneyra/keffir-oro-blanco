@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/Badge/badge';
+import { Badge } from '@/components/ui/Badge/Badge';
 import { ShimmerBadge } from '@/components/ui/Badge/ShimmerBadge';
 import { badgeConfig, type BadgeType } from '@/features/products';
 

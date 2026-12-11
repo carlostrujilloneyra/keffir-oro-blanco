@@ -13,13 +13,13 @@ import {
 import styles from './CoverflowCarousel.module.css';
 
 type Props<T extends { id: number | string }> = {
-  products: T[];
+  items: T[];
   /* isCenter = true cuando la card es la central (la grande). */
-  renderCard: (product: T, isCenter: boolean) => ReactNode;
+  renderItem: (item: T, isCenter: boolean) => ReactNode;
 };
 
-export function CoverflowCarousel<T extends { id: number | string }>({ products, renderCard }: Props<T>) {
-  const total = products.length;
+export function CoverflowCarousel<T extends { id: number | string }>({ items, renderItem }: Props<T>) {
+  const total = items.length;
 
   const [activeIndex, setActiveIndex] = useState(() => Math.floor(total / 2));
   const [isMobile, setIsMobile] = useState(false);
@@ -47,11 +47,11 @@ export function CoverflowCarousel<T extends { id: number | string }>({ products,
   // Guarda el offset previo de cada card para detectar el wrap.
   useEffect(() => {
     const nextOffsets: Record<string, number> = {};
-    products.forEach((product, index) => {
-      nextOffsets[String(product.id)] = getCircularOffset(index, activeIndex, total);
+    items.forEach((item, index) => {
+      nextOffsets[String(item.id)] = getCircularOffset(index, activeIndex, total);
     });
     previousOffsetsRef.current = nextOffsets;
-  }, [activeIndex, products, total]);
+  }, [activeIndex, items, total]);
 
   // Loop infinito: las flechas nunca llegan a un extremo, dan la vuelta.
   const goToPrevious = () => setActiveIndex((c) => (c - 1 + total) % total);
@@ -79,9 +79,9 @@ export function CoverflowCarousel<T extends { id: number | string }>({ products,
         onTouchStart={isMobile ? handleTouchStart : undefined}
         onTouchEnd={isMobile ? handleTouchEnd : undefined}
       >
-        {products.map((product, index) => {
+        {items.map((item, index) => {
           const offset = getCircularOffset(index, activeIndex, total);
-          const previousOffset = previousOffsetsRef.current[String(product.id)];
+          const previousOffset = previousOffsetsRef.current[String(item.id)];
 
           // La card "dio la vuelta" si su offset saltó más de media rueda.
           const isWrapping = previousOffset !== undefined && Math.abs(offset - previousOffset) > total / 2;
@@ -95,8 +95,8 @@ export function CoverflowCarousel<T extends { id: number | string }>({ products,
           // Card central: contenedor simple (su "Ver producto" navega al detalle).
           if (isCenter) {
             return (
-              <div key={product.id} className={`${styles.slot} ${styles.slotActive}`} style={style}>
-                {renderCard(product, true)}
+              <div key={item.id} className={`${styles.slot} ${styles.slotActive}`} style={style}>
+                {renderItem(item, true)}
               </div>
             );
           }
@@ -104,7 +104,7 @@ export function CoverflowCarousel<T extends { id: number | string }>({ products,
           // Cards laterales: clic (o Enter/Espacio) las centra, no navegan.
           return (
             <div
-              key={product.id}
+              key={item.id}
               className={styles.slot}
               style={style}
               role='button'
@@ -119,7 +119,7 @@ export function CoverflowCarousel<T extends { id: number | string }>({ products,
                 }
               }}
             >
-              {renderCard(product, false)}
+              {renderItem(item, false)}
             </div>
           );
         })}
@@ -138,9 +138,9 @@ export function CoverflowCarousel<T extends { id: number | string }>({ products,
 
       {/* Dots de paginación: indican cuántos productos hay y en cuál estás (clave en mobile). */}
       <div className={styles.dots}>
-        {products.map((product, index) => (
+        {items.map((item, index) => (
           <button
-            key={product.id}
+            key={item.id}
             className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ''}`}
             onClick={() => setActiveIndex(index)}
             aria-label={`Ir al producto ${index + 1}`}

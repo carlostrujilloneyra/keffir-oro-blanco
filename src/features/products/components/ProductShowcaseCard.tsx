@@ -85,11 +85,11 @@ export const ProductShowcaseCard = ({
   const category = categoryDetails[product.category]?.title ?? 'Producto';
   const url = getProductUrl(product.slug);
   const splashes = getProductSplash(product);
-  const comingSoon = getDisplayTags(product)[0] === 'coming-soon';
-  const photoPending = isPhotoPending(product);
+  const isComingSoon = getDisplayTags(product)[0] === 'coming-soon';
+  const isProductPhotoPending = isPhotoPending(product);
 
   // "Ver producto" es enlace real solo cuando la card no navega entera pero está centrada.
-  const ctaIsLink = !asLink && highlighted;
+  const isCtaLink = !asLink && highlighted;
 
   const rootClass = cn(
     'group cq flex h-full w-full flex-col overflow-hidden rounded-card bg-papel-hueso transition-all duration-300 ease-out',
@@ -138,7 +138,7 @@ export const ProductShowcaseCard = ({
       {/* Panel de imagen con halo de fermento y sello de precio */}
       <div className='relative aspect-square overflow-hidden'>
         {/* PROVISIONAL: sin foto propia, el color del sabor en vez de la botella (ver ComingSoonArt). */}
-        {photoPending ? (
+        {isProductPhotoPending ? (
           <ComingSoonArt product={product} />
         ) : (
           <>
@@ -158,12 +158,12 @@ export const ProductShowcaseCard = ({
           <span
             className={cn(
               'rounded-[4px] px-2 py-0.5 font-display text-xs font-semibold tracking-tight cq-sm:px-2.5 cq-sm:py-1 cq-sm:text-sm',
-              photoPending ? COMING_SOON_PRICE_CLASS : 'bg-tinta text-papel',
+              isProductPhotoPending ? COMING_SOON_PRICE_CLASS : 'bg-tinta text-papel',
             )}
           >
             {fromPrice !== undefined ? `Desde ${formatPrice(fromPrice)}` : formatPrice(product.price)}
           </span>
-          {comingSoon && (
+          {isComingSoon && (
             <ShimmerBadge variant={badgeConfig['coming-soon'].variant} className='px-2 py-0.5 cq-sm:px-2.5 cq-sm:py-1'>
               {badgeConfig['coming-soon'].label}
             </ShimmerBadge>
@@ -174,7 +174,7 @@ export const ProductShowcaseCard = ({
       <div className='flex flex-grow flex-col gap-2 p-3 cq-sm:p-4'>
         {header}
 
-        {ctaIsLink ? (
+        {isCtaLink ? (
           <Link href={url} onClick={(e) => e.stopPropagation()} className={FOOTER_CLASS}>
             {cta}
           </Link>

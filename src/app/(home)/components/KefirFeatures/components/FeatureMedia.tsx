@@ -19,7 +19,7 @@ const IMAGE_SIZES = '(min-width: 1024px) 60vw, 100vw';
 const MEDIA_CLASS = 'absolute inset-0 lg:left-[340px]';
 
 export const FeatureMedia = ({ feature, tabId, panelId, className }: Props) => {
-  const reduce = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
   const { media, link } = feature;
 
   return (
@@ -37,13 +37,13 @@ export const FeatureMedia = ({ feature, tabId, panelId, className }: Props) => {
       <AnimatePresence mode='popLayout' initial={false}>
         <motion.div
           key={feature.id}
-          initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0 : 0.9, ease: EASE_SUAVE }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.9, ease: EASE_SUAVE }}
           className={MEDIA_CLASS}
         >
-          {media.type === 'video' && !reduce ? (
+          {media.type === 'video' && !shouldReduceMotion ? (
             <video
               src={media.src}
               poster={media.poster}

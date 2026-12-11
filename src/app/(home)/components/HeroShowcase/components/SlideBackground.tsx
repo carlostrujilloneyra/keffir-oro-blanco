@@ -48,7 +48,7 @@ type Props = { slide: ResolvedHeroSlide; priority: boolean; videoPaused: boolean
 
 /* Fondo del slide: video, foto o, sin foto, las botellas sobre el degradado del tono. */
 export const SlideBackground = ({ slide, priority, videoPaused }: Props) => {
-  const reduce = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
   const { photo, video, bottles } = slide;
 
   return (
@@ -58,7 +58,7 @@ export const SlideBackground = ({ slide, priority, videoPaused }: Props) => {
 
       {/* En mobile ocupa la franja superior (MOBILE_MEDIA_HEIGHT); el texto va debajo, sobre el degradado. */}
       <div className={`absolute inset-x-0 top-0 ${MOBILE_MEDIA_HEIGHT} lg:inset-0 lg:h-auto`}>
-        {video && !reduce ? (
+        {video && !shouldReduceMotion ? (
           <HeroVideo video={video} paused={videoPaused} />
         ) : photo ? (
           /*

@@ -16,13 +16,15 @@ type StaggerOptions = {
 
 /* Cascada fade + desplazamiento. Con reduced motion queda solo el fundido, sin cascada. */
 export const useStaggerVariants = ({ stagger, delay = 0, y, duration, ease = EASE_SUAVE }: StaggerOptions) => {
-  const reduce = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
 
   const container: Variants = {
     hidden: {},
-    visible: { transition: { staggerChildren: reduce ? 0 : stagger, delayChildren: reduce ? 0 : delay } },
+    visible: {
+      transition: { staggerChildren: shouldReduceMotion ? 0 : stagger, delayChildren: shouldReduceMotion ? 0 : delay },
+    },
   };
-  const item: Variants = reduce
+  const item: Variants = shouldReduceMotion
     ? { hidden: { opacity: 0 }, visible: { opacity: 1 } }
     : { hidden: { opacity: 0, y }, visible: { opacity: 1, y: 0, transition: { duration, ease } } };
 
@@ -43,9 +45,9 @@ type RevealProps = {
 /* Revelado simple (fade + desplazamiento). Aísla la animación en cliente para
    que las páginas y secciones sigan siendo Server Components. */
 export const Reveal = ({ children, className, style, delay = 0, x = 0, y = 16, inView = false }: RevealProps) => {
-  const reduce = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
 
-  const variants: Variants = reduce
+  const variants: Variants = shouldReduceMotion
     ? { hidden: { opacity: 0 }, visible: { opacity: 1 } }
     : {
         hidden: { opacity: 0, x, y },

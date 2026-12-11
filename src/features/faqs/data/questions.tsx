@@ -1,6 +1,6 @@
 import { FaqItem } from '../types/question.type';
 
-export const questionsData: FaqItem[] = [
+export const faqItems: FaqItem[] = [
   {
     value: 'q1',
     question: '¿Qué es el kéfir y por qué es bueno para mí?',
