@@ -16,13 +16,13 @@ export type Layout = {
   visibleSideCards: number;
 };
 
-// Aire vertical extra para que la card central escalada no se recorte.
+/* Aire vertical extra para que la card central escalada no se recorte. */
 export const STAGE_VERTICAL_PADDING = 56;
 
-// Distancia mínima (px) de un swipe para que cuente como cambio de card en mobile.
+/* Distancia mínima (px) de un swipe para que cuente como cambio de card en mobile. */
 export const SWIPE_THRESHOLD = 40;
 
-// Medidas ajustadas al tamaño real de la ProductShowcaseCard.
+/* Medidas ajustadas al tamaño real de la ProductShowcaseCard. */
 const DESKTOP_LAYOUT = {
   cardWidth: 300,
   cardHeight: 440,
@@ -32,8 +32,8 @@ const DESKTOP_LAYOUT = {
   sideScale: 0.84,
 };
 
-// Mobile: card central con buen ancho, gap corto y laterales al 80% para que
-// aun así "asomen" a los costados (que se note que hay más productos).
+/* Mobile: card central con buen ancho, gap corto y laterales al 80% para que
+   aun así "asomen" a los costados (que se note que hay más productos). */
 const MOBILE_LAYOUT = {
   cardWidth: 236,
   cardHeight: 400,
@@ -70,7 +70,7 @@ const getTranslateX = (offset: number, layout: Layout): number => {
   return direction * (centerToFirstSide + (steps - 1) * betweenSides);
 };
 
-// Ancho total del contenido visible (para centrar el carrusel y pegar las flechas a sus bordes).
+/* Ancho total del contenido visible (para centrar el carrusel y pegar las flechas a sus bordes). */
 export const getContentWidth = (layout: Layout): number => {
   const sideHalf = (layout.cardWidth * layout.sideScale) / 2;
   return 2 * (getTranslateX(layout.visibleSideCards, layout) + sideHalf);
@@ -91,7 +91,7 @@ export const getCardStyle = (offset: number, animate: boolean, layout: Layout): 
     opacity: isHidden ? 0 : 1,
     zIndex: layout.visibleSideCards + 1 - distance,
     pointerEvents: isHidden ? 'none' : 'auto',
-    transition: animate ? undefined : 'none', // 'none' = teletransporte sin animar (al dar la vuelta)
+    transition: animate ? undefined : 'none' /* 'none' = teletransporte sin animar (al dar la vuelta) */,
   };
 };
 

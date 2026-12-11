@@ -16,7 +16,7 @@ export function ProductTags({ tags }: ProductTagsProps) {
         const BadgeComponent = config.shimmer ? ShimmerBadge : Badge;
 
         return (
-          <BadgeComponent key={tag} variant={config.variant} title={config.description}>
+          <BadgeComponent key={tag} variant={config.variant}>
             {config.label}
           </BadgeComponent>
         );

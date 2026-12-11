@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { type Product } from '../types/product.type';
-import { accentFor, tonePanelBackground } from '../lib/productAccent';
+import { tonePanelBackground } from '../lib/productAccent';
 import { isComingSoon } from '../lib/productAvailability';
 import { ToneHalo } from './ToneHalo';
 import styles from './ComingSoonArt.module.scss';
@@ -16,11 +16,13 @@ export const isPhotoPending = (product: Product) => isComingSoon(product);
 export const COMING_SOON_PRICE_CLASS = cn(styles.price, 'text-papel');
 
 export const ComingSoonArt = ({ product, className }: { product: Product; className?: string }) => {
-  const tone = accentFor(product);
-
   return (
-    <div aria-hidden className={cn('absolute inset-0', className)} style={{ background: tonePanelBackground[tone] }}>
-      <ToneHalo tone={tone} />
+    <div
+      aria-hidden
+      className={cn('absolute inset-0', className)}
+      style={{ background: tonePanelBackground[product.tone] }}
+    >
+      <ToneHalo tone={product.tone} />
     </div>
   );
 };

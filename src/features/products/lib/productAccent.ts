@@ -1,7 +1,5 @@
-import type { Product } from '../types/product.type';
-
-/* Acento de marca derivado del sabor del producto. Centralizado para que todas
-   las cards de producto (coverflow, promo, etc.) usen la misma lógica y tokens. */
+/* Acentos de marca por tono. Cada producto declara el suyo en `tone` (data/products.tsx);
+   aquí están las clases y fondos que usan todas las cards y paneles. */
 
 export type Tone = 'verde' | 'fucsia' | 'miel' | 'guisante' | 'azul' | 'arandano';
 
@@ -87,16 +85,4 @@ export const sectionPanelBackground: Record<SectionTone, string> = {
     'radial-gradient(80% 130% at 100% 0%, rgba(242,183,5,0.45), rgba(242,183,5,0.24) 34%, rgba(22,32,26,0) 76%),' +
     'radial-gradient(85% 150% at 0% 100%, rgba(201,134,14,0.38), rgba(201,134,14,0.20) 42%, rgba(22,32,26,0) 82%),' +
     '#16201A',
-};
-
-export const accentFor = (product: Product): Tone => {
-  const s = `${product.title} ${product.slug}`.toLowerCase();
-  /* Kombuchas de sabor: el color de su ingrediente, antes que el miel de las kombuchas. */
-  if (/guisante/.test(s)) return 'guisante';
-  if (/espirulina/.test(s)) return 'azul';
-  if (/kombucha.*ar[aá]ndano/.test(s)) return 'arandano';
-  if (/kombucha.*pitahaya/.test(s)) return 'fucsia';
-  if (/kombucha|agua|miel/.test(s)) return 'miel';
-  if (/ar[aá]ndano|fresa|frut|mora|fruta|bosque/.test(s)) return 'fucsia';
-  return 'verde';
 };

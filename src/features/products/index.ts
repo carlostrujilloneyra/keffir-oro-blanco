@@ -33,6 +33,6 @@ export type { Tone, SectionTone } from './lib/productAccent';
 
 export { getFromPriceLabel, getProductBaseTitle, getProductImage, getProductShortName } from './lib/productDisplay';
 export { buildProductMetaDescription } from './lib/productSeo';
-export { accentFor, toneStyles, tonePanelBackground, sectionPanelBackground } from './lib/productAccent';
+export { toneStyles, tonePanelBackground, sectionPanelBackground } from './lib/productAccent';
 export { badgeConfig, getDisplayTags, isAttributeTag } from './data/badgeConfig';
 export type { BadgeConfig, BadgeType } from './data/badgeConfig';

@@ -1,148 +1,50 @@
-# Ejemplos de Uso de Badges
+# Badges de producto
 
-## 🏷️ Badges Disponibles
+La configuración vive en `badgeConfig.ts`: cada tag tiene su `label`, su `variant` (inferida de `Badge`) y, si corresponde, `shimmer`. Solo se usan claims verificables: antes de agregar un tag nuevo, confirma que el producto lo cumple.
 
-### Badges de Popularidad
+## Tags disponibles
 
-```typescript
-tags: ['new', 'best-seller', 'recommended'];
-```
+### Novedad / urgencia (`alert`, fucsia)
 
-- **new**: "Nuevo" - Producto recién agregado
-- **best-seller**: "Más vendido" - Uno de los más populares
-- **recommended**: "Recomendado" - Recomendado por expertos
-- **main-product**: "Destacado" - Producto destacado
-- **discover**: "Descubre" - Descubre este producto
+- **new**: "Nuevo"
+- **limited**: "Edición limitada"
 
-### Badges de Salud y Beneficios
+### Curaduría (`category`, tinta)
 
-```typescript
-tags: ['fresh', 'probiotic', 'healthy', 'natural'];
-```
+- **best-seller**: "Más vendido" (con brillo). Además define la talla representativa del grupo: ver `getDefaultVariant()`.
+- **recommended**: "Recomendado"
+- **discover**: "Descubre" (también arma la colección `discover`)
 
-- **fresh**: "Producto fresco" - Producto fresco y de calidad
-- **probiotic**: "Alto en probióticos" - Rico en probióticos
-- **healthy**: "Saludable" - Opción saludable y nutritiva
-- **natural**: "100% natural" - Sin aditivos ni conservantes
-- **organic**: "Orgánico" - Certificado orgánico
-- **sugar-free**: "Sin azúcar añadida" - Sin azúcares añadidos
-- **lactose-free**: "Fácil digestión" — no usar en kéfir: tiene lactosa reducida, no es sin lactosa
-- **vegan**: "Vegano" - Producto 100% vegano
+### Atributos (`neutral`)
 
-### Badges de Características
+Salen en la ficha bajo "Lo que dice su etiqueta", no junto al título.
 
-```typescript
-tags: ['artisan', 'local', 'limited', 'seasonal'];
-```
-
-- **artisan**: "Artesanal" - Elaborado artesanalmente
-- **local**: "Producto local" - Producido localmente
-- **limited**: "Edición limitada" - Disponibilidad limitada
-- **seasonal**: "De temporada" - Producto de temporada
-
-## 📝 Ejemplos de Productos
-
-### Kéfir de leche de vaca (1 L)
-
-```typescript
-{ id: 'kefir-vaca-1l', size: '1 L', price: 24.0, tags: ['probiotic', 'best-seller'] }
-```
-
-**Resultado**: Muestra badges de "Más vendido" y "Alto en probióticos"
-
-### Kéfir de agua (vegano)
-
-```typescript
-{ id: 'kefir-agua-1l', size: '1 L', price: 19.0, tags: ['recommended', 'best-seller', 'vegan', 'probiotic'] }
-```
-
-**Resultado**: Muestra badges de "Recomendado", "Más vendido", "Vegano", "Alto en probióticos"
-
-### Sal de Maras
-
-```typescript
-{ id: 'sal-de-maras', price: 19, tags: ['new', 'natural', 'artisan'] }
-```
-
-**Resultado**: Muestra badges de "Nuevo", "100% natural", "Artesanal"
-
-### Kombucha natural (1 L)
-
-```typescript
-{ id: 'kombucha-1l', size: '1 L', price: 21.5, tags: ['new', 'vegan', 'probiotic'] }
-```
-
-**Resultado**: Muestra badges de "Nuevo", "Vegano", "Alto en probióticos"
-
-### Chucrut morado
-
-```typescript
-{ id: 'chucrut-morado', price: 14, tags: ['recommended', 'discover', 'vegan', 'natural', 'probiotic'] }
-```
-
-**Resultado**: Muestra badges de "Recomendado", "Descubre", "Vegano", "100% natural", "Alto en probióticos"
+- **probiotic**: "Alto en probióticos"
+- **natural**: "100% natural"
+- **sugar-free**: "Sin azúcar añadida"
+- **vegan**: "Vegano"
+- **artisan**: "Artesanal"
 
 ### Próximamente
 
-No es un tag: se activa con `availability: 'coming-soon'` en la variante. El badge "Próximamente" va primero y reemplaza a "Nuevo" si lo tiene.
+No es un tag: se activa con `availability: 'coming-soon'` en la variante. `getDisplayTags()` agrega "Próximamente" primero y quita "Nuevo" si lo tiene.
 
 ```typescript
 { id: 'kombucha-pitahaya', size: '355 ml', price: 14.0, tags: ['new', 'limited', 'vegan', 'probiotic'], availability: 'coming-soon' }
 ```
 
-## 🎨 Variantes de Estilo
-
-Los badges usan diferentes variantes de color según su tipo:
-
-- **default**: Badges de popularidad principales (new, best-seller)
-- **secondary**: Badges de salud y beneficios (fresh, probiotic, healthy)
-- **stone**: Badges de características naturales (natural, organic, artisan, vegan)
-- **outline**: Badges de características especiales (discover, sugar-free, lactose-free, local, seasonal)
-- **destructive**: Badges de urgencia (limited)
-
-## 💡 Recomendaciones de Uso
-
-### Para Kéfires y Probióticos:
+## Ejemplos
 
 ```typescript
-tags: ['probiotic', 'fresh', 'healthy', 'natural'];
+/* Kéfir de leche de vaca 1 L → "Más vendido" + atributo "Alto en probióticos" */
+{ id: 'kefir-vaca-1l', size: '1 L', price: 24.0, tags: ['probiotic', 'best-seller'] }
+
+/* Chucrut morado → "Recomendado", "Descubre" + atributos "Vegano", "100% natural", "Alto en probióticos" */
+{ id: 'chucrut-morado', price: 14, tags: ['recommended', 'discover', 'vegan', 'natural', 'probiotic'] }
 ```
 
-### Para Productos Veganos:
+## Cómo agregar un badge a un producto
 
-```typescript
-tags: ['vegan', 'natural'];
-```
-
-### Para Productos Artesanales:
-
-```typescript
-tags: ['artisan', 'natural', 'local'];
-```
-
-### Para Productos Orgánicos:
-
-```typescript
-tags: ['organic', 'natural', 'healthy', 'sugar-free'];
-```
-
-### Para Ediciones Limitadas:
-
-```typescript
-tags: ['limited', 'seasonal', 'discover'];
-```
-
-## 🔧 Cómo Agregar Badges a un Producto
-
-1. Abre `src/features/products/data/products.tsx`
-2. Encuentra la familia del producto y su variante (talla) dentro de `variants`
-3. Agrega o modifica el array `tags` de esa variante:
-
-```typescript
-{ id: 'kefir-vaca-475', size: '475 ml', price: 14.0, tags: ['probiotic', 'fresh'] } // ← Agrega aquí
-```
-
-4. Los badges se mostrarán automáticamente en:
-   - Página de detalle del producto
-   - Tarjetas de producto (si se implementa)
-   - Listados de productos
+1. Abre `src/features/products/data/products.tsx`.
+2. Busca la familia del producto y su variante (talla) dentro de `variants`.
+3. Agrega el tag al array `tags` de esa variante. Si el tag no existe, decláralo antes en `badgeConfig.ts` con su variante.

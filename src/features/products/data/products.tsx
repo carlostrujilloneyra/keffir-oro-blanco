@@ -240,6 +240,7 @@ export const productFamilies: ProductFamily[] = [
   /* ── Probióticos · Kéfir de leche natural ────────────────────────────── */
   {
     name: 'kefir-leche-vaca',
+    tone: 'verde',
     subcategory: 'kefir-natural',
     shortName: 'Vaca',
     title: 'Kéfir de leche de vaca natural',
@@ -268,6 +269,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'kefir-leche-cabra',
+    tone: 'verde',
     subcategory: 'kefir-natural',
     shortName: 'Cabra',
     title: 'Kéfir de leche de cabra natural',
@@ -284,6 +286,7 @@ export const productFamilies: ProductFamily[] = [
   /* ── Probióticos · Kéfires frutados (475 ml, talla única) ────────────── */
   {
     name: 'kefir-pulpa-fresa',
+    tone: 'fucsia',
     subcategory: 'kefir-frutado',
     shortName: 'Fresa',
     title: 'Kéfir de leche de vaca con pulpa de fresa',
@@ -329,6 +332,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'kefir-pulpa-arandanos',
+    tone: 'fucsia',
     subcategory: 'kefir-frutado',
     shortName: 'Arándanos',
     title: 'Kéfir de leche de vaca con pulpa de arándanos',
@@ -374,6 +378,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'kefir-frutos-bosque',
+    tone: 'fucsia',
     subcategory: 'kefir-frutado',
     shortName: 'Frutos del bosque',
     title: 'Kéfir de leche de vaca con frutos del bosque',
@@ -414,6 +419,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'kefir-chocolate',
+    tone: 'verde',
     subcategory: 'kefir-frutado',
     shortName: 'Chocolate',
     title: 'Kéfir de leche de vaca con chocolate',
@@ -456,6 +462,7 @@ export const productFamilies: ProductFamily[] = [
   /* ── Probióticos · Kombucha y kéfir de agua ─────────────────────────── */
   {
     name: 'kombucha-natural',
+    tone: 'miel',
     subcategory: 'kombucha-y-kefir-de-agua',
     shortName: 'Kombucha natural',
     title: 'Kombucha natural',
@@ -472,6 +479,7 @@ export const productFamilies: ProductFamily[] = [
   /* ── Probióticos · Kombuchas de sabores (275 y 355 ml, cada una es un producto) ── */
   {
     name: 'kombucha-flor-de-guisante',
+    tone: 'guisante',
     shortName: 'Flor de guisante',
     title: 'Kombucha de flor de guisante con limón',
     ...kombucha355,
@@ -510,6 +518,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'kombucha-espirulina-azul',
+    tone: 'azul',
     shortName: 'Espirulina azul',
     title: 'Kombucha de espirulina azul con hierba luisa',
     ...kombucha355,
@@ -548,6 +557,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'kombucha-arandanos',
+    tone: 'arandano',
     shortName: 'Arándanos',
     title: 'Kombucha de arándanos con menta',
     ...kombucha355,
@@ -586,6 +596,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'kombucha-pitahaya',
+    tone: 'fucsia',
     shortName: 'Pitahaya',
     title: 'Kombucha de pitahaya',
     ...kombucha355,
@@ -626,6 +637,7 @@ export const productFamilies: ProductFamily[] = [
   /* Va detrás de las kombuchas: es su orden en la subcategoría. */
   {
     name: 'kefir-agua',
+    tone: 'miel',
     subcategory: 'kombucha-y-kefir-de-agua',
     shortName: 'Kéfir de agua',
     title: 'Kéfir de agua',
@@ -641,6 +653,7 @@ export const productFamilies: ProductFamily[] = [
   /* ── Tradicionales · Manteca de cerdo ────────────────────────────────── */
   {
     name: 'manteca-de-cerdo',
+    tone: 'verde',
     subcategory: 'para-cocinar',
     shortName: 'Manteca',
     title: 'Manteca de cerdo artesanal',
@@ -655,6 +668,7 @@ export const productFamilies: ProductFamily[] = [
   /* ── Tradicionales · Mermeladas (200 g, envase de vidrio, talla única) ─ */
   {
     name: 'mermelada-fresa',
+    tone: 'fucsia',
     subcategory: 'mermeladas',
     shortName: 'Fresa',
     title: 'Mermelada de fresa natural',
@@ -683,6 +697,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'mermelada-arandanos',
+    tone: 'fucsia',
     subcategory: 'mermeladas',
     shortName: 'Arándanos',
     title: 'Mermelada de arándanos natural',
@@ -711,6 +726,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'mermelada-quito-quito',
+    tone: 'verde',
     subcategory: 'mermeladas',
     shortName: 'Quito quito',
     title: 'Mermelada de Quito Quito',
@@ -741,6 +757,7 @@ export const productFamilies: ProductFamily[] = [
   /* ── Tradicionales · Otros (sin cambios; confirmar si siguen en catálogo) */
   {
     name: 'sal-de-maras',
+    tone: 'verde',
     subcategory: 'para-cocinar',
     shortName: 'Sal de Maras',
     title: 'Sal rosada de Maras, Cusco',
@@ -781,6 +798,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'chucrut-morado',
+    tone: 'fucsia',
     subcategory: 'fermentados',
     shortName: 'Chucrut morado',
     title: 'Chucrut Morado Fermentado',
@@ -825,6 +843,7 @@ export const productFamilies: ProductFamily[] = [
   },
   {
     name: 'crema-de-kefir-aceituna',
+    tone: 'verde',
     subcategory: 'fermentados',
     shortName: 'Crema de kéfir',
     title: 'Crema de Kéfir con aceitunas',

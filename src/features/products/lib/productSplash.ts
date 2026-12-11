@@ -15,12 +15,12 @@ export interface SplashLayer {
   motion?: { ease: string; enter: string };
 }
 
-// Frutados: dos splashes grandes anclados abajo, uno a cada lado — enmarcan la
-// base de la botella como las esquinas inferiores de la etiqueta física.
+/* Frutados: dos splashes grandes anclados abajo, uno a cada lado — enmarcan la
+   base de la botella como las esquinas inferiores de la etiqueta física. */
 const X_LEFT = 'left-[-16%]';
 const X_RIGHT = 'right-[-16%]';
-const SIZE = 'h-[72%] w-[74%]'; // tamaño por defecto
-const SIZE_LG = 'h-[96%] w-[98%]'; // un poco más grande (arándanos)
+const SIZE = 'h-[72%] w-[74%]'; /* tamaño por defecto */
+const SIZE_LG = 'h-[96%] w-[98%]'; /* un poco más grande (arándanos) */
 
 /* Composición de 2 capas grandes: abajo-izquierda y abajo-derecha.
     `posY` permite bajar/subir el par (por defecto pegado abajo). */

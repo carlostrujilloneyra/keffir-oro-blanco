@@ -1,6 +1,7 @@
 import type { ProductCategory } from '../data/categories';
 import type { BadgeType } from '../data/badgeConfig';
 import type { SubcategorySlug } from '../data/subcategoryIndex';
+import type { Tone } from '../lib/productAccent';
 
 /* Ausente = 'available'. Se publica en el JSON-LD (InStock / PreOrder / OutOfStock). */
 export type ProductAvailability = 'available' | 'coming-soon' | 'sold-out';
@@ -18,8 +19,11 @@ export interface Product {
   /* Nombre corto del sabor o producto ("Fresa", "Vaca"): chips del hero de subcategoría y mini-cards del inicio. Sin él, el título sin talla. */
   shortName?: string;
 
-  slug: string; // Derivado: `name` + talla compacta.
+  slug: string /* Derivado: `name` + talla compacta. */;
   title: string;
+
+  /* Color de acento del sabor: halo, sombra y paneles (ver productAccent). Lo comparten todas las tallas. */
+  tone: Tone;
 
   tags?: BadgeType[];
 
@@ -32,16 +36,16 @@ export interface Product {
      propio; las hermanas se agrupan por el campo `name` (mismo grupo). */
   size?: string;
 
-  // Rutas a las imágenes
-  featuredImage?: string; // Imagen principal de la ficha
-  thumbnailImage: string; // Cards y listados
-  galleryImages?: string[]; // Galería de la ficha
+  /* Rutas a las imágenes */
+  featuredImage?: string /* Imagen principal de la ficha */;
+  thumbnailImage: string /* Cards y listados */;
+  galleryImages?: string[] /* Galería de la ficha */;
   /* Imagen para compartir en redes (og:image): horizontal 1200×630, JPG < 300 KB.
     Convención: <carpeta del producto>/share.jpg. Si falta, se usa thumbnailImage. */
   shareImage?: string;
 
-  shortDescription: string; // Para tarjetas
-  longDescription?: React.ReactNode; // JSX de la ficha
+  shortDescription: string /* Para tarjetas */;
+  longDescription?: React.ReactNode /* JSX de la ficha */;
   /* Texto plano con **negrita**. Se renderiza con inlineMarkdown(). No es JSX
      a propósito: así el campo se serializa y puede venir de una API o un CMS. */
   benefits?: string[];
@@ -85,6 +89,7 @@ export interface ProductFamily
     Product,
     | 'name'
     | 'shortName'
+    | 'tone'
     | 'containsDairy'
     | 'featuredImage'
     | 'thumbnailImage'
@@ -97,6 +102,6 @@ export interface ProductFamily
     | 'shelfLife'
   > {
   subcategory: SubcategorySlug;
-  title: string; // Sin talla
+  title: string /* Sin talla */;
   variants: ProductVariant[];
 }

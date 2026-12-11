@@ -5,7 +5,6 @@ import { getProductUrl } from '@/lib/routes';
 import { inlineMarkdown } from '@/lib/inlineMarkdown';
 import { keepUnitsTogether } from '@/lib/keepUnitsTogether';
 import { type Product } from '../types/product.type';
-import { accentFor } from '../lib/productAccent';
 import { getProductCategoryTitle } from '../lib/productDisplay';
 import { ToneHalo } from './ToneHalo';
 import { ViewProductLabel } from './ViewProductLabel';
@@ -21,7 +20,7 @@ export const ProductShelfItem = ({ product }: { product: Product }) => {
       className='group flex h-full items-center gap-4 rounded-card bg-papel-hueso p-3 transition-transform duration-300 ease-suave hover:-translate-y-0.5 tablet:gap-5'
     >
       <div className='relative h-24 w-24 shrink-0 overflow-hidden rounded-chip bg-papel tablet:h-28 tablet:w-28'>
-        <ToneHalo tone={accentFor(product)} animated={false} />
+        <ToneHalo tone={product.tone} animated={false} />
         <Image
           src={product.thumbnailImage}
           alt={product.title}

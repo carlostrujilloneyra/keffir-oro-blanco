@@ -14,7 +14,6 @@ import {
   isAttributeTag,
   getDisplayTags,
   badgeConfig,
-  accentFor,
   tonePanelBackground,
 } from '@/features/products';
 import { ProductImageGallery } from '@/features/products/components/ProductImageGallery/ProductImageGallery';
@@ -136,7 +135,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               <ProductImageGallery
                 images={galleryImages}
                 productTitle={product.title}
-                panelBackground={tonePanelBackground[accentFor(product)]}
+                panelBackground={tonePanelBackground[product.tone]}
               />
             )}
           </Reveal>

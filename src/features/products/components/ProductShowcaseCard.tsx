@@ -8,7 +8,7 @@ import { ShimmerBadge } from '@/components/ui/Badge/ShimmerBadge';
 import { badgeConfig } from '../data/badgeConfig';
 import { getSizeVariants } from '../data/collections';
 import { type Product } from '../types/product.type';
-import { accentFor, toneStyles } from '../lib/productAccent';
+import { toneStyles } from '../lib/productAccent';
 import { isComingSoon as isProductComingSoon } from '../lib/productAvailability';
 import { getProductSplash, type SplashLayer } from '../lib/productSplash';
 import { getProductBaseTitle, getProductCategoryTitle, getProductShortName } from '../lib/productDisplay';
@@ -81,8 +81,7 @@ export const ProductShowcaseCard = ({
   hideSize = false,
   context = 'general',
 }: Props) => {
-  const accent = accentFor(product);
-  const tone = toneStyles[accent];
+  const tone = toneStyles[product.tone];
   const category = getProductCategoryTitle(product);
   const url = getProductUrl(product.slug);
   const splashes = getProductSplash(product);
@@ -101,7 +100,7 @@ export const ProductShowcaseCard = ({
 
   const backdrop = (
     <>
-      <ToneHalo tone={accent} />
+      <ToneHalo tone={product.tone} />
       <SplashLayers layers={splashes.filter((layer) => layer.placement !== 'front')} highlighted={highlighted} />
     </>
   );
