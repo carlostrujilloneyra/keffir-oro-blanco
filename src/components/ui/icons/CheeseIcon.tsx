@@ -8,11 +8,9 @@ export const CheeseIcon = (props: React.SVGProps<SVGSVGElement>) => (
     viewBox='0 0 24 24'
     fill='none'
     stroke='currentColor'
-    strokeWidth='2' // Antes: stroke-width
-    strokeLinecap='round' // Antes: stroke-linecap
-    strokeLinejoin='round' // Antes: stroke-linejoin
-    // El 'class' del SVG se ignora, porque lo controlaremos con 'className' a través de los props.
-    // {...props} pasa cualquier prop extra (como className) al elemento SVG.
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
     {...props}
   >
     <path stroke='none' d='M0 0h24v24H0z' fill='none' />

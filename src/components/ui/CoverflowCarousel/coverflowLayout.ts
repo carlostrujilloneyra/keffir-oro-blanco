@@ -56,7 +56,7 @@ export const getCircularOffset = (index: number, activeIndex: number, total: num
 };
 
 /* Posición horizontal (px) del centro de una card según su offset, con gap uniforme. */
-export const getTranslateX = (offset: number, layout: Layout): number => {
+const getTranslateX = (offset: number, layout: Layout): number => {
   if (offset === 0) return 0;
 
   const direction = Math.sign(offset);

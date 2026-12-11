@@ -18,7 +18,7 @@ import type { HeroImage as HeroPhotoSource, HeroSlide, HeroVideo } from '../data
 
 /* Solo servidor: usa fs para saber qué fotos existen en public/. */
 
-export type HeroImage = { src: string; alt: string };
+type HeroImage = { src: string; alt: string };
 
 type SlideCopy = Pick<HeroSlide, 'tone' | 'eyebrow' | 'headline' | 'description' | 'ctaLabel'>;
 

@@ -67,7 +67,7 @@ type VariantOverrides = Partial<
 >;
 
 /* Una talla de la familia: solo lo que cambia entre presentaciones. */
-export interface ProductVariant extends VariantOverrides {
+interface ProductVariant extends VariantOverrides {
   id: string;
   size?: string;
   price: number;

@@ -8,9 +8,9 @@ export const FruitIcon = (props: React.SVGProps<SVGSVGElement>) => (
     viewBox='0 0 24 24'
     fill='none'
     stroke='currentColor'
-    strokeWidth='2' // Antes: stroke-width
-    strokeLinecap='round' // Antes: stroke-linecap
-    strokeLinejoin='round' // Antes: stroke-linejoin
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
     {...props}
   >
     <path stroke='none' d='M0 0h24v24H0z' fill='none' />

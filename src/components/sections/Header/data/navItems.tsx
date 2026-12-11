@@ -44,7 +44,7 @@ export interface SubMenuEntry {
   chips: SubMenuChip[];
 }
 
-export interface SubMenuGroup {
+interface SubMenuGroup {
   /* Sin título cuando la categoría no mezcla productos con y sin lácteos. */
   title?: string;
   entries: SubMenuEntry[];

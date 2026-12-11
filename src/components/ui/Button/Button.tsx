@@ -13,7 +13,7 @@ const VARIANT = {
   link: 'text-tinta underline decoration-tinta/30 underline-offset-4 hover:decoration-tinta',
 } as const;
 
-export type ButtonVariant = keyof typeof VARIANT;
+type ButtonVariant = keyof typeof VARIANT;
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

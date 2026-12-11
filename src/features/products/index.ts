@@ -1,4 +1,4 @@
-export { allProducts, productFamilies } from './data/products';
+export { allProducts } from './data/products';
 export { ProductCategory, categoryDetails, isProductCategory } from './data/categories';
 export {
   bestSellersCollection,
@@ -22,10 +22,10 @@ export {
   resolveSubcategory,
 } from './data/subcategories';
 
-export { getCategoryPack, getPackProducts } from './data/packs';
+export { getCategoryPack } from './data/packs';
 export type { Pack } from './data/packs';
 
-export type { Product, ProductAvailability, ProductFamily, ProductVariant } from './types/product.type';
+export type { Product, ProductAvailability } from './types/product.type';
 export type { SubcategorySlug } from './data/subcategoryIndex';
 export type { SubcategoryDetail, SubcategoryComparison, SubcategoryPanel } from './data/subcategories';
 export type { Tone, SectionTone } from './lib/productAccent';

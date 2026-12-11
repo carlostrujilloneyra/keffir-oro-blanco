@@ -47,7 +47,6 @@ interface ProductPageProps {
   };
 }
 
-// Generar metadata dinámica para SEO
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const product = getProductBySlug(params.productId);
 
@@ -69,7 +68,6 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   });
 }
 
-// Generar rutas estáticas en build time
 export async function generateStaticParams() {
   return allProducts.map((product) => ({
     productId: product.slug,
@@ -132,11 +130,9 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className='py-6 tablet:py-8 lg:py-10'>
-      {/* Datos estructurados para SEO (schema.org) */}
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
-      {/* Migas de pan */}
       <nav aria-label='Migas de pan' className='mb-8 text-sm text-tinta-suave lg:mb-10'>
         <Link
           href={category ? getCategoryUrl(category.slug) : '/'}
@@ -168,7 +164,6 @@ export default function ProductPage({ params }: ProductPageProps) {
       </nav>
 
       <article className='grid gap-8 lg:grid-cols-2 lg:gap-14'>
-        {/* Columna de imágenes con carrusel */}
         {/* min-w-0: sin esto el grid dimensiona la columna por el max-content
             del carrusel y se dispara el ancho (scroll horizontal en móvil). */}
         <div className='min-w-0 lg:sticky lg:top-24 lg:self-start'>
@@ -212,7 +207,6 @@ export default function ProductPage({ params }: ProductPageProps) {
             <SizeSelector variants={sizeVariants} currentSlug={product.slug} />
           </div>
 
-          {/* CTA principal */}
           {/*
             El estado sigue a `availability` para no contradecir al JSON-LD: si la
             página ofrece pedir, Google lee InStock; si no, OutOfStock.
@@ -243,7 +237,6 @@ export default function ProductPage({ params }: ProductPageProps) {
 
           <LabelClaims tags={attributeTags} />
 
-          {/* Beneficios (siempre visibles) */}
           <BenefitsList benefits={product.benefits || []} />
 
           {/* Detalles en acordeón (descripción abierta por defecto) */}
@@ -265,7 +258,6 @@ export default function ProductPage({ params }: ProductPageProps) {
         </Stagger>
       </article>
 
-      {/* Productos relacionados */}
       <Reveal inView y={24}>
         <RelatedProducts products={relatedProducts} />
       </Reveal>
