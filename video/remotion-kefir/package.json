@@ -21,7 +21,10 @@
     "prueba:natural-vaca-cabra": "node scripts/render.mjs natural-vaca-cabra --prueba",
     "render:natural-vaca-cabra": "node scripts/render.mjs natural-vaca-cabra",
     "prueba:natural-vaca-cabra-ecocultivo": "node scripts/render.mjs natural-vaca-cabra-ecocultivo --prueba",
-    "render:natural-vaca-cabra-ecocultivo": "node scripts/render.mjs natural-vaca-cabra-ecocultivo"
+    "render:natural-vaca-cabra-ecocultivo": "node scripts/render.mjs natural-vaca-cabra-ecocultivo",
+    "preparar:como-tomar-kefir": "node scripts/preparar-como-tomar-kefir.mjs",
+    "prueba:como-tomar-kefir": "node scripts/render.mjs como-tomar-kefir --prueba",
+    "render:como-tomar-kefir": "node scripts/render.mjs como-tomar-kefir --solo-musica"
   },
   "dependencies": {
     "@react-three/drei": "9.122.0",

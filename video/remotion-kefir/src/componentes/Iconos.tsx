@@ -226,3 +226,19 @@ export const IconoEspiga: React.FC<P> = (p) => (
     <path d="M24 10c-2-2-2-5 0-7 2 2 2 5 0 7Z" />
   </Svg>
 );
+
+export const IconoNuez: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <path d="M24 6c-9 0-15 7-15 17 0 11 7 19 15 19s15-8 15-19C39 13 33 6 24 6Z" />
+    <path d="M24 6v36" />
+    <path d="M15 15c3 2 3 5 0 7 3 2 3 5 0 7M33 15c-3 2-3 5 0 7-3 2-3 5 0 7" />
+  </Svg>
+);
+
+export const IconoHoja: React.FC<P> = (p) => (
+  <Svg {...p}>
+    <path d="M9 39C8 20 21 8 40 8c1 20-9 33-29 33Z" />
+    <path d="M12 37C19 27 26 20 34 14" />
+    <path d="M19 30l-1-8M25 24l-1-8M24 29l8-1" />
+  </Svg>
+);

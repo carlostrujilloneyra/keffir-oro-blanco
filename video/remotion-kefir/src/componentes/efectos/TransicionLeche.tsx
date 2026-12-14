@@ -6,6 +6,14 @@ import {KEFIR, KEFIR_SOMBRA} from './leche';
 
 export const TRANSICION_DUR = 20 / 30; // 20 frames con el corte a la mitad
 
+/*
+  Ventana [fin del frente de arriba, inicio del frente de abajo] en la fracción de la transición. La de siempre cubre la
+  pantalla entera ~5 fotogramas; la corta (opt-in, `ola: 'corta'` en los datos de la escena) solo 2 al 100 % (4 al 90 % o
+  más) con el corte siempre cubierto: se ven las dos imágenes casi todo el paso.
+*/
+export const VENTANA_OLA: [number, number] = [0.55, 0.45];
+export const VENTANA_OLA_CORTA: [number, number] = [0.65, 0.42];
+
 // borde ondulado horizontal a la altura `y` (de izquierda a derecha), como puntos de un path SVG
 const onda = (y: number, fase: number, amp: number) =>
   Array.from({length: 19}, (_, i) => {
@@ -17,12 +25,12 @@ const onda = (y: number, fase: number, amp: number) =>
   Ola de kéfir que sube desde abajo y cubre la pantalla (frente ondulado con gotas que saltan), y se retira hacia arriba
   mostrando la escena siguiente. El corte de escena cae en `en`, con todo cubierto.
 */
-export const TransicionLeche: React.FC<{t: number; en: number; semilla?: string; color?: string; sombra?: string}> = ({t, en, semilla = 'ola', color = KEFIR, sombra = KEFIR_SOMBRA}) => {
+export const TransicionLeche: React.FC<{t: number; en: number; semilla?: string; color?: string; sombra?: string; ventana?: [number, number]}> = ({t, en, semilla = 'ola', color = KEFIR, sombra = KEFIR_SOMBRA, ventana = VENTANA_OLA}) => {
   const p = (t - en) / TRANSICION_DUR + 0.5;
   if (p <= 0 || p >= 1) return null;
   const AMP = 46;
-  const arriba = ALTO + 120 - (ALTO + 320) * rampa(p, 0, 0.55, 0, 1, EIO);
-  const abajo = ALTO + 120 - (ALTO + 320) * rampa(p, 0.45, 1, 0, 1, EIO);
+  const arriba = ALTO + 120 - (ALTO + 320) * rampa(p, 0, ventana[0], 0, 1, EIO);
+  const abajo = ALTO + 120 - (ALTO + 320) * rampa(p, ventana[1], 1, 0, 1, EIO);
   const fase = p * 7;
   const sup = onda(arriba, fase, AMP), inf = onda(abajo, fase + 1.3, AMP * 0.8);
   const d = `M${sup.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')} L${ANCHO} ${abajo + AMP * 2} ${inf.reverse().map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')} Z`;

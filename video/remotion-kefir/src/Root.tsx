@@ -39,6 +39,9 @@ export const Root: React.FC = () => (
     {/* variante EcoCultivo: mismo video hasta "…separa el tuyo hoy." + mapa y cierre de la tienda */}
     <Composition id="KefirNaturalVacaCabraEcocultivo" component={VideoEscenas} durationInFrames={Math.round(VIDEOS_ESCENAS['natural-vaca-cabra-ecocultivo'].duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO}
       defaultProps={propsEscenas('natural-vaca-cabra-ecocultivo')} />
+    {/* cómo tomar kéfir: tutorial en 3 pasos (fotos IA en capas 2.5D) */}
+    <Composition id="KefirComoTomar" component={VideoEscenas} durationInFrames={Math.round(VIDEOS_ESCENAS['como-tomar-kefir'].duracion * FPS)} fps={FPS} width={ANCHO} height={ALTO}
+      defaultProps={propsEscenas('como-tomar-kefir')} />
     {/* imagen fija para el estado de WhatsApp de EcoCultivo */}
     <Still id="EcocultivoCualEliges" component={CualEligesEcocultivo} width={ANCHO} height={ALTO} />
     <Still id="EcocultivoCualEligesLimpia" component={CualEligesEcocultivoLimpia} width={ANCHO} height={ALTO} />

@@ -1,3 +1,4 @@
+import {comoTomarKefir} from './como-tomar-kefir';
 import {frutosBosque} from './frutos-bosque';
 import {naturalVacaCabra} from './natural-vaca-cabra';
 import {naturalVacaCabraEcocultivo} from './natural-vaca-cabra-ecocultivo';
@@ -12,4 +13,5 @@ export const PRODUCTOS: Record<string, ProductoVideo> = {
 export const VIDEOS_ESCENAS: Record<string, VideoEscenasDatos> = {
   'natural-vaca-cabra': naturalVacaCabra,
   'natural-vaca-cabra-ecocultivo': naturalVacaCabraEcocultivo,
+  'como-tomar-kefir': comoTomarKefir,
 };

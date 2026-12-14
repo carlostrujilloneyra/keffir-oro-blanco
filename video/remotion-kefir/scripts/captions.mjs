@@ -119,6 +119,19 @@ const arreglos = {
     Te: [['te']],
     'cuida.': [['cuida.', 76.894, 77.12]],
   },
+  // voz-como-tomar-kefir-espaciada (+1.111 s antes de "Uno", de "Y guárdalo" y de "¿Dudas"). Los cortes de palabras pegadas y los
+  // grupos del número salen de los silencios de la voz espaciada.
+  'como-tomar-kefir': {
+    'Uno,': [['Uno:']],
+    'Dos,': [['Dos:']],
+    'Tres,': [['Tres:']],
+    Ysirve: [['Y', 13.961, 14.05], ['sirve', 14.05, 14.301]],
+    'tolerancia.¿Quieres': [['tolerancia.', 22.921, 23.894], ['¿Quieres', 24.171, 24.441]],
+    Yguárdalo: [['Y', 29.321, 29.4], ['guárdalo', 29.4, 29.902]],
+    'hoy.¿Dudas': [['hoy.', 43.082, 43.317], ['¿Dudas', 44.731, 45.043]],
+    '941-462-492.': [['941', 47.113, 47.852], ['462', 48.033, 48.923], ['492.', 49.122, 50.039]],
+    'Trialferi,': [['TRIALFERI...', 50.316, 50.933]],
+  },
 };
 
 for (const [variante, {voz}] of Object.entries(VARIANTES)) {

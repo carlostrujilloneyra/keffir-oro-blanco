@@ -1,3 +1,43 @@
+# Estado · KefirComoTomar (cómo tomar kéfir, natural de vaca 1 L) · terminado
+
+Video vertical 1080x1920, 30 fps, **54.7 s**, "¿Primera vez con kéfir?": tutorial en 3 pasos (agitar y servir 30 ML · mañana y noche ·
+aumentar poco a poco), variar, cuidado, dos tamaños y cierre. Secuenciador **`VideoEscenas`**; las 10 escenas se eligen en
+`src/datos/productos/como-tomar-kefir.ts`. Guion: `../videos/como-tomar-kefir/GUION.md`; método y lecciones: `../videos/como-tomar-kefir/HISTORIAL.md`.
+Solo imágenes IA `como-*.png` (más `natural-bowl.png` y `primera-vez.webp`), en capas 2.5D por código.
+
+## Escenas (cortes en golpes, 108 BPM; cada elemento entra cuando la voz lo dice)
+| Tiempo | Escena (tipo) | Imagen |
+|---|---|---|
+| 0–3.9 | Gancho: "¿PRIMERA VEZ CON KÉFIR?" → "NO EMPIECES CON UN VASO ENTERO", rebalse del vaso (`TitularFoto`) | `como-gancho-vaso-lleno` |
+| 3.9–6.7 | Promesa: "3 PASOS", cuenta 1·2·3 al golpe (`ConteoPasos`) | `como-cierre` |
+| 6.7–16.1 | Paso 1: número 1 detrás de la botella, vaivén, burbujas, "ESTÁ VIVO", zoom al vaso, contador 0→30 ML (`VaivenShot`) | `como-shot-30ml` |
+| 16.1–20.6 | Paso 2: mañana → noche, sol→luna, luz cálida→fría (`DiaNocheFotos`) | `como-manana`, `como-noche` |
+| 20.6–23.9 | Paso 3: "poco a poco", escalones sin cifras, mano anclada a la esquina (`BarraGradual`) | `primera-vez.webp` |
+| 23.9–28.9 | Variar: fichas FRUTAS · CEREALES · FRUTOS SECOS, frutos cayendo (`FotoTarjetas` + `TitularFoto`) | `natural-bowl`, `como-combinar` |
+| 28.9–36.1 | Cuidado: GUÁRDALO FRÍO, datos, sello "sin conservantes", luz de refri, vaho, beneficios grandes (`TitularFoto`) | `como-refri` |
+| 36.1–44.5 | Dos tamaños (rótulos "1 L" y "475 ML" con línea) → "HECHO POR LOTES" → "SEPARA EL TUYO HOY" (`TitularFoto`) | `como-presentaciones` |
+| 44.5–54.7 | Cierre: logo, "¿DUDAS O PEDIDOS?", WhatsApp, número tecleado (`CierreLogo`) | `como-cierre` |
+
+## Recursos y decisiones
+- Voz: `../assets/sfx/voz-como-tomar-kefir.mp3` → `public/audio/voz-como-tomar-kefir-espaciada.mp3` (`node scripts/espaciar-voz.mjs como-tomar-kefir`): 3 pausas de 2 golpes (1.111 s) antes de "Uno", "Y guárdalo" y "¿Dudas o pedidos?"; ninguna otra (la voz trae sus emociones y pausas).
+- Música: `musica-kefir.mp3` hasta 54.7 s (`scripts/preparar-como-tomar-kefir.mjs`: repite los 2 golpes del corte al cierre, 44.47); golpes en `src/datos/golpes-como-tomar-kefir.json`. El último golpe (53.9) cae 1 s después de "…con nosotros".
+- Imágenes: `preparar-como-tomar-kefir.mjs` las pasa a webp y arma, con Vision, la capa recortada del producto y el **fondo limpio** sin él (`<imagen>-capa.png`, `<imagen>-fondo.webp`). `primera-vez.webp` suaviza el borde de su mesa.
+- Logo: el de la botella chica de `como-presentaciones` salía con errores: `ParcheLogo` pega el logo real encima (coordenadas en los datos); los PNG no se tocaron.
+- **Toda foto cubre 1080×1920 siempre**: `CapasFoto` calcula en cada fotograma la escala mínima del fondo y sube el zoom si no alcanza (con `dy` > 0 el borde superior lo funde `fundeArriba`).
+- Olas de kéfir (28.9 s y 20.6 s) con `ola: 'corta'`: 2 fotogramas al 100 % (4 al 90 %); el gancho→promesa usa `whipIzq` (sin cobertura).
+- Subtítulos `#8AD2FF`, ocultos en el gancho y el cierre. Mezcla: voz −14, música −24 / −16. Sin versión sin música (`--solo-musica`).
+- Portada: `out/como-tomar-kefir-portada.png` ("¿PRIMERA VEZ CON KÉFIR?", segundo 1.6, sin subtítulos).
+
+## Comandos (Node 22, desde esta carpeta)
+```bash
+npm run preparar:como-tomar-kefir   # imágenes, capas, fondos y música (con caché; --forzar para rehacer)
+node scripts/tira.mjs como-tomar-kefir 7.0 21.9 43.5   # fotogramas sueltos → out/tira-como-tomar-kefir.jpg
+npm run prueba:como-tomar-kefir     # 720p
+npm run render:como-tomar-kefir     # out/kefir-como-tomar-kefir.mp4 + out/como-tomar-kefir-portada.png (sin versión sin música)
+```
+
+---
+
 # Estado · KefirNaturalVacaCabra (kéfir natural 1 L, vaca vs cabra) · terminado
 
 Video vertical 1080x1920, 30 fps, **65.9 s**, "¿Tapa negra o tapa dorada?". Primer video del secuenciador **`VideoEscenas`**

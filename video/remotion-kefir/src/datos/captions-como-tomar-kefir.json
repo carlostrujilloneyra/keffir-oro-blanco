@@ -1,0 +1,863 @@
+[
+ {
+  "text": "¿Primera",
+  "startMs": 70,
+  "endMs": 600,
+  "timestampMs": 335,
+  "confidence": null
+ },
+ {
+  "text": " vez",
+  "startMs": 600,
+  "endMs": 830,
+  "timestampMs": 715,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 830,
+  "endMs": 1060,
+  "timestampMs": 945,
+  "confidence": null
+ },
+ {
+  "text": " kéfir?",
+  "startMs": 1060,
+  "endMs": 1460,
+  "timestampMs": 1260,
+  "confidence": null
+ },
+ {
+  "text": " No",
+  "startMs": 1870,
+  "endMs": 1900,
+  "timestampMs": 1885,
+  "confidence": null
+ },
+ {
+  "text": " empieces",
+  "startMs": 1900,
+  "endMs": 2460,
+  "timestampMs": 2180,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 2550,
+  "endMs": 2750,
+  "timestampMs": 2650,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 2780,
+  "endMs": 2880,
+  "timestampMs": 2830,
+  "confidence": null
+ },
+ {
+  "text": " vaso",
+  "startMs": 3020,
+  "endMs": 3260,
+  "timestampMs": 3140,
+  "confidence": null
+ },
+ {
+  "text": " entero.",
+  "startMs": 3260,
+  "endMs": 3860,
+  "timestampMs": 3560,
+  "confidence": null
+ },
+ {
+  "text": " Hazlo",
+  "startMs": 3990,
+  "endMs": 4370,
+  "timestampMs": 4180,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 4370,
+  "endMs": 4580,
+  "timestampMs": 4475,
+  "confidence": null
+ },
+ {
+  "text": " tres",
+  "startMs": 4580,
+  "endMs": 4990,
+  "timestampMs": 4785,
+  "confidence": null
+ },
+ {
+  "text": " pasos.",
+  "startMs": 4990,
+  "endMs": 5540,
+  "timestampMs": 5265,
+  "confidence": null
+ },
+ {
+  "text": " Uno:",
+  "startMs": 6781,
+  "endMs": 7051,
+  "timestampMs": 6916,
+  "confidence": null
+ },
+ {
+  "text": " mueve",
+  "startMs": 7051,
+  "endMs": 7431,
+  "timestampMs": 7241,
+  "confidence": null
+ },
+ {
+  "text": " o",
+  "startMs": 7461,
+  "endMs": 7531,
+  "timestampMs": 7496,
+  "confidence": null
+ },
+ {
+  "text": " agita",
+  "startMs": 7531,
+  "endMs": 7791,
+  "timestampMs": 7661,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 7931,
+  "endMs": 8041,
+  "timestampMs": 7986,
+  "confidence": null
+ },
+ {
+  "text": " botella",
+  "startMs": 8111,
+  "endMs": 8711,
+  "timestampMs": 8411,
+  "confidence": null
+ },
+ {
+  "text": " despacio,",
+  "startMs": 8711,
+  "endMs": 9861,
+  "timestampMs": 9286,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 9861,
+  "endMs": 9971,
+  "timestampMs": 9916,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 10031,
+  "endMs": 10191,
+  "timestampMs": 10111,
+  "confidence": null
+ },
+ {
+  "text": " lado",
+  "startMs": 10201,
+  "endMs": 10251,
+  "timestampMs": 10226,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 10251,
+  "endMs": 10621,
+  "timestampMs": 10436,
+  "confidence": null
+ },
+ {
+  "text": " otro.",
+  "startMs": 10621,
+  "endMs": 11221,
+  "timestampMs": 10921,
+  "confidence": null
+ },
+ {
+  "text": " Si",
+  "startMs": 11381,
+  "endMs": 11391,
+  "timestampMs": 11386,
+  "confidence": null
+ },
+ {
+  "text": " ves",
+  "startMs": 11391,
+  "endMs": 11601,
+  "timestampMs": 11496,
+  "confidence": null
+ },
+ {
+  "text": " burbujas,",
+  "startMs": 11601,
+  "endMs": 12311,
+  "timestampMs": 11956,
+  "confidence": null
+ },
+ {
+  "text": " es",
+  "startMs": 12311,
+  "endMs": 12391,
+  "timestampMs": 12351,
+  "confidence": null
+ },
+ {
+  "text": " señal",
+  "startMs": 12531,
+  "endMs": 12841,
+  "timestampMs": 12686,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 12841,
+  "endMs": 12851,
+  "timestampMs": 12846,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 13111,
+  "endMs": 13221,
+  "timestampMs": 13166,
+  "confidence": null
+ },
+ {
+  "text": " está",
+  "startMs": 13221,
+  "endMs": 13521,
+  "timestampMs": 13371,
+  "confidence": null
+ },
+ {
+  "text": " vivo.",
+  "startMs": 13591,
+  "endMs": 13891,
+  "timestampMs": 13741,
+  "confidence": null
+ },
+ {
+  "text": " Y",
+  "startMs": 13961,
+  "endMs": 14050,
+  "timestampMs": 14006,
+  "confidence": null
+ },
+ {
+  "text": " sirve",
+  "startMs": 14050,
+  "endMs": 14301,
+  "timestampMs": 14176,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 14321,
+  "endMs": 14451,
+  "timestampMs": 14386,
+  "confidence": null
+ },
+ {
+  "text": " shot",
+  "startMs": 14451,
+  "endMs": 14731,
+  "timestampMs": 14591,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 14731,
+  "endMs": 14821,
+  "timestampMs": 14776,
+  "confidence": null
+ },
+ {
+  "text": " 30",
+  "startMs": 14901,
+  "endMs": 15281,
+  "timestampMs": 15091,
+  "confidence": null
+ },
+ {
+  "text": " mililitros.",
+  "startMs": 15501,
+  "endMs": 16251,
+  "timestampMs": 15876,
+  "confidence": null
+ },
+ {
+  "text": " Dos:",
+  "startMs": 16381,
+  "endMs": 16641,
+  "timestampMs": 16511,
+  "confidence": null
+ },
+ {
+  "text": " tómalo",
+  "startMs": 16641,
+  "endMs": 17091,
+  "timestampMs": 16866,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 17091,
+  "endMs": 17181,
+  "timestampMs": 17136,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 17261,
+  "endMs": 17391,
+  "timestampMs": 17326,
+  "confidence": null
+ },
+ {
+  "text": " mañana,",
+  "startMs": 17451,
+  "endMs": 18091,
+  "timestampMs": 17771,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 18111,
+  "endMs": 18311,
+  "timestampMs": 18211,
+  "confidence": null
+ },
+ {
+  "text": " ayunas,",
+  "startMs": 18311,
+  "endMs": 19141,
+  "timestampMs": 18726,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 19141,
+  "endMs": 19211,
+  "timestampMs": 19176,
+  "confidence": null
+ },
+ {
+  "text": " otro",
+  "startMs": 19211,
+  "endMs": 19511,
+  "timestampMs": 19361,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 19511,
+  "endMs": 19661,
+  "timestampMs": 19586,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 19661,
+  "endMs": 19811,
+  "timestampMs": 19736,
+  "confidence": null
+ },
+ {
+  "text": " noche.",
+  "startMs": 19811,
+  "endMs": 20351,
+  "timestampMs": 20081,
+  "confidence": null
+ },
+ {
+  "text": " Tres:",
+  "startMs": 20511,
+  "endMs": 20911,
+  "timestampMs": 20711,
+  "confidence": null
+ },
+ {
+  "text": " aumenta",
+  "startMs": 20911,
+  "endMs": 21441,
+  "timestampMs": 21176,
+  "confidence": null
+ },
+ {
+  "text": " poco",
+  "startMs": 21481,
+  "endMs": 21801,
+  "timestampMs": 21641,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 21801,
+  "endMs": 21821,
+  "timestampMs": 21811,
+  "confidence": null
+ },
+ {
+  "text": " poco,",
+  "startMs": 21881,
+  "endMs": 22361,
+  "timestampMs": 22121,
+  "confidence": null
+ },
+ {
+  "text": " según",
+  "startMs": 22361,
+  "endMs": 22701,
+  "timestampMs": 22531,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 22771,
+  "endMs": 22921,
+  "timestampMs": 22846,
+  "confidence": null
+ },
+ {
+  "text": " tolerancia.",
+  "startMs": 22921,
+  "endMs": 23894,
+  "timestampMs": 23408,
+  "confidence": null
+ },
+ {
+  "text": " ¿Quieres",
+  "startMs": 24171,
+  "endMs": 24441,
+  "timestampMs": 24306,
+  "confidence": null
+ },
+ {
+  "text": " variar?",
+  "startMs": 24461,
+  "endMs": 24961,
+  "timestampMs": 24711,
+  "confidence": null
+ },
+ {
+  "text": " Combínalo",
+  "startMs": 25121,
+  "endMs": 25651,
+  "timestampMs": 25386,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 25701,
+  "endMs": 25901,
+  "timestampMs": 25801,
+  "confidence": null
+ },
+ {
+  "text": " frutas,",
+  "startMs": 25901,
+  "endMs": 26381,
+  "timestampMs": 26141,
+  "confidence": null
+ },
+ {
+  "text": " cereales",
+  "startMs": 26801,
+  "endMs": 27101,
+  "timestampMs": 26951,
+  "confidence": null
+ },
+ {
+  "text": " o",
+  "startMs": 27101,
+  "endMs": 27171,
+  "timestampMs": 27136,
+  "confidence": null
+ },
+ {
+  "text": " frutos",
+  "startMs": 27171,
+  "endMs": 27621,
+  "timestampMs": 27396,
+  "confidence": null
+ },
+ {
+  "text": " secos.",
+  "startMs": 27621,
+  "endMs": 28071,
+  "timestampMs": 27846,
+  "confidence": null
+ },
+ {
+  "text": " Y",
+  "startMs": 29321,
+  "endMs": 29400,
+  "timestampMs": 29361,
+  "confidence": null
+ },
+ {
+  "text": " guárdalo",
+  "startMs": 29400,
+  "endMs": 29902,
+  "timestampMs": 29651,
+  "confidence": null
+ },
+ {
+  "text": " frío,",
+  "startMs": 29902,
+  "endMs": 30322,
+  "timestampMs": 30112,
+  "confidence": null
+ },
+ {
+  "text": " bien",
+  "startMs": 30422,
+  "endMs": 30572,
+  "timestampMs": 30497,
+  "confidence": null
+ },
+ {
+  "text": " cerrado",
+  "startMs": 30702,
+  "endMs": 31292,
+  "timestampMs": 30997,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 31292,
+  "endMs": 31372,
+  "timestampMs": 31332,
+  "confidence": null
+ },
+ {
+  "text": " lejos",
+  "startMs": 31372,
+  "endMs": 31772,
+  "timestampMs": 31572,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 31772,
+  "endMs": 31922,
+  "timestampMs": 31847,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 31932,
+  "endMs": 32092,
+  "timestampMs": 32012,
+  "confidence": null
+ },
+ {
+  "text": " luz.",
+  "startMs": 32092,
+  "endMs": 32682,
+  "timestampMs": 32387,
+  "confidence": null
+ },
+ {
+  "text": " Es",
+  "startMs": 32812,
+  "endMs": 32822,
+  "timestampMs": 32817,
+  "confidence": null
+ },
+ {
+  "text": " rico",
+  "startMs": 32822,
+  "endMs": 33092,
+  "timestampMs": 32957,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 33112,
+  "endMs": 33252,
+  "timestampMs": 33182,
+  "confidence": null
+ },
+ {
+  "text": " probióticos",
+  "startMs": 33252,
+  "endMs": 34042,
+  "timestampMs": 33647,
+  "confidence": null
+ },
+ {
+  "text": " vivos",
+  "startMs": 34042,
+  "endMs": 34282,
+  "timestampMs": 34162,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 34282,
+  "endMs": 34542,
+  "timestampMs": 34412,
+  "confidence": null
+ },
+ {
+  "text": " bajo",
+  "startMs": 34542,
+  "endMs": 34762,
+  "timestampMs": 34652,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 34762,
+  "endMs": 34902,
+  "timestampMs": 34832,
+  "confidence": null
+ },
+ {
+  "text": " lactosa.",
+  "startMs": 34902,
+  "endMs": 35722,
+  "timestampMs": 35312,
+  "confidence": null
+ },
+ {
+  "text": " Lo",
+  "startMs": 35852,
+  "endMs": 35882,
+  "timestampMs": 35867,
+  "confidence": null
+ },
+ {
+  "text": " tienes",
+  "startMs": 35882,
+  "endMs": 36382,
+  "timestampMs": 36132,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 36382,
+  "endMs": 36542,
+  "timestampMs": 36462,
+  "confidence": null
+ },
+ {
+  "text": " dos",
+  "startMs": 36542,
+  "endMs": 36792,
+  "timestampMs": 36667,
+  "confidence": null
+ },
+ {
+  "text": " tamaños,",
+  "startMs": 36792,
+  "endMs": 37562,
+  "timestampMs": 37177,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 37582,
+  "endMs": 37742,
+  "timestampMs": 37662,
+  "confidence": null
+ },
+ {
+  "text": " litro",
+  "startMs": 37742,
+  "endMs": 38212,
+  "timestampMs": 37977,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 38282,
+  "endMs": 38332,
+  "timestampMs": 38307,
+  "confidence": null
+ },
+ {
+  "text": " 475",
+  "startMs": 38332,
+  "endMs": 39292,
+  "timestampMs": 38812,
+  "confidence": null
+ },
+ {
+  "text": " mililitros.",
+  "startMs": 39662,
+  "endMs": 40822,
+  "timestampMs": 40242,
+  "confidence": null
+ },
+ {
+  "text": " Como",
+  "startMs": 40952,
+  "endMs": 41082,
+  "timestampMs": 41017,
+  "confidence": null
+ },
+ {
+  "text": " lo",
+  "startMs": 41082,
+  "endMs": 41212,
+  "timestampMs": 41147,
+  "confidence": null
+ },
+ {
+  "text": " hacemos",
+  "startMs": 41212,
+  "endMs": 41672,
+  "timestampMs": 41442,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 41672,
+  "endMs": 41832,
+  "timestampMs": 41752,
+  "confidence": null
+ },
+ {
+  "text": " lotes,",
+  "startMs": 41872,
+  "endMs": 42212,
+  "timestampMs": 42042,
+  "confidence": null
+ },
+ {
+  "text": " separa",
+  "startMs": 42632,
+  "endMs": 42692,
+  "timestampMs": 42662,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 42692,
+  "endMs": 42822,
+  "timestampMs": 42757,
+  "confidence": null
+ },
+ {
+  "text": " tuyo",
+  "startMs": 42822,
+  "endMs": 43082,
+  "timestampMs": 42952,
+  "confidence": null
+ },
+ {
+  "text": " hoy.",
+  "startMs": 43082,
+  "endMs": 43317,
+  "timestampMs": 43200,
+  "confidence": null
+ },
+ {
+  "text": " ¿Dudas",
+  "startMs": 44731,
+  "endMs": 45043,
+  "timestampMs": 44887,
+  "confidence": null
+ },
+ {
+  "text": " o",
+  "startMs": 45063,
+  "endMs": 45123,
+  "timestampMs": 45093,
+  "confidence": null
+ },
+ {
+  "text": " pedidos?",
+  "startMs": 45123,
+  "endMs": 45773,
+  "timestampMs": 45448,
+  "confidence": null
+ },
+ {
+  "text": " Escríbenos",
+  "startMs": 46003,
+  "endMs": 46883,
+  "timestampMs": 46443,
+  "confidence": null
+ },
+ {
+  "text": " al",
+  "startMs": 46893,
+  "endMs": 47013,
+  "timestampMs": 46953,
+  "confidence": null
+ },
+ {
+  "text": " 941",
+  "startMs": 47113,
+  "endMs": 47852,
+  "timestampMs": 47483,
+  "confidence": null
+ },
+ {
+  "text": " 462",
+  "startMs": 48033,
+  "endMs": 48923,
+  "timestampMs": 48478,
+  "confidence": null
+ },
+ {
+  "text": " 492.",
+  "startMs": 49122,
+  "endMs": 50039,
+  "timestampMs": 49581,
+  "confidence": null
+ },
+ {
+  "text": " TRIALFERI...",
+  "startMs": 50316,
+  "endMs": 50933,
+  "timestampMs": 50625,
+  "confidence": null
+ },
+ {
+  "text": " cuida",
+  "startMs": 50993,
+  "endMs": 51343,
+  "timestampMs": 51168,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 51343,
+  "endMs": 51353,
+  "timestampMs": 51348,
+  "confidence": null
+ },
+ {
+  "text": " salud",
+  "startMs": 51493,
+  "endMs": 51603,
+  "timestampMs": 51548,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 51603,
+  "endMs": 52073,
+  "timestampMs": 51838,
+  "confidence": null
+ },
+ {
+  "text": " nosotros.",
+  "startMs": 52073,
+  "endMs": 52873,
+  "timestampMs": 52473,
+  "confidence": null
+ }
+]

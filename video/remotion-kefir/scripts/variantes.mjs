@@ -11,5 +11,7 @@ export const VARIANTES = {
   'natural-vaca-cabra': {id: 'KefirNaturalVacaCabra', voz: 'voz-natural-vaca-cabra-espaciada', still: {segundo: 41.6, salida: 'out/natural-vaca-cabra-tabla.png', props: {subtitulos: false}}},
   // variante EcoCultivo (final con mapa y cierre de la tienda); la tabla es la misma del video base
   'natural-vaca-cabra-ecocultivo': {id: 'KefirNaturalVacaCabraEcocultivo', voz: 'voz-natural-vaca-cabra-ecocultivo-espaciada'},
+  // secuenciador VideoEscenas; el still es la portada: "¿PRIMERA VEZ CON KÉFIR?" con la botella grande (gancho)
+  'como-tomar-kefir': {id: 'KefirComoTomar', voz: 'voz-como-tomar-kefir-espaciada', still: {segundo: 1.6, salida: 'out/como-tomar-kefir-portada.png', props: {subtitulos: false}}},
 };
 export const NOMBRES = Object.keys(VARIANTES).join('|');

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {InicioCtx} from './anim';
 import {Corte} from './componentes/Corte';
-import {TransicionFranja, TransicionLeche} from './componentes/efectos/TransicionLeche';
+import {TransicionFranja, TransicionLeche, VENTANA_OLA_CORTA} from './componentes/efectos/TransicionLeche';
 import {OLA_FRAMES, OLA_PRE} from './componentes/Ola';
 import {Subtitulos} from './componentes/Subtitulos';
 import {VIDEOS_ESCENAS} from './datos/productos';
@@ -71,7 +71,7 @@ export const VideoEscenas: React.FC<VideoEscenasProps> = ({video, voz, musica, m
         );
       })}
       {V.escenas.map((e) =>
-        e.transicion === 'leche' ? <TransicionLeche key={e.id} t={t} en={e.inicio} semilla={e.id} />
+        e.transicion === 'leche' ? <TransicionLeche key={e.id} t={t} en={e.inicio} semilla={e.id} ventana={e.ola === 'corta' ? VENTANA_OLA_CORTA : undefined} />
         : e.transicion === 'franja' && e.franja ? <TransicionFranja key={e.id} t={t} en={e.inicio} color={e.color ?? '#121212'} x={e.franja} />
         : null,
       )}

@@ -35,6 +35,10 @@ const VOCES = {
   // del final suman 1.864 s para que el golpe de la música (77.433) caiga 0.31 s después de "…te cuida": 0.2 s antes de "Aquí
   // mismo" (el corte al mapa, en el golpe 57.082, queda 0.19 s antes de la palabra), 0.696 s antes de "Comenta" (el corte al
   // cierre, en el golpe 67.258, queda 0.2 s antes) y 0.968 s antes del último "Bio Tienda EcoCultivo"
+  // la voz trae sus pausas (con emociones): solo dos de 2 golpes (1.111 s a 108 BPM) para que ninguna escena dure < 2.5 s:
+  // antes de "Uno" (la promesa "3 PASOS"), antes de "Y guárdalo" (la segunda imagen de "variar") y antes de "¿Dudas o pedidos?"
+  // ("SEPARA EL TUYO HOY" se lee 1.84 s antes del corte al cierre, que cae en golpe)
+  'como-tomar-kefir': {voz: 'voz-como-tomar-kefir', frases: [['Uno', 5.51, 1.111], ['Y guárdalo', 26.97, 1.111], ['¿Dudas o pedidos?', 41.25, 1.111]]},
   'natural-vaca-cabra-ecocultivo': {voz: 'voz-natural-vaca-cabra', salida: 'voz-natural-vaca-cabra-ecocultivo', frases: [['¿Primera vez?', 37.99, 4.114], ['Con granola', 42.35, 1.071]],
     final: {voz: 'voz-natural-vaca-cabra-final-ecocultivo', tras: ['¿Y dónde los encuentras?', 50.2], frases: [['Aquí mismo', 1.55, 0.2], ['Comenta', 11.0, 0.696], ['Bio Tienda EcoCultivo', 17.6, 0.968]]}},
 };
